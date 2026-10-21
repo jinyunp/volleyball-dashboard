@@ -1,0 +1,949 @@
+{
+  "app": {
+    "title": "Volleyball Analytics",
+    "lastUpdated": "Last updated {{time}}",
+    "noData": "No data yet. Ask the analyst to run an update.",
+    "schemaMismatch": "Data format does not match this version. Ask the analyst to run \"Rebuild all\".",
+    "sampleTooSmall": "Small sample (n={{n}})",
+    "filterApplied": "Filtered",
+    "phaseNotApplied": "Phase filter not applied",
+    "estimated": "estimated",
+    "home": "Home",
+    "lastUpdatedNone": "not yet",
+    "loading": "Loading…"
+  },
+  "nav": {
+    "competition": "Competition",
+    "match": "Match",
+    "team": "Team",
+    "player": "Player",
+    "viewMatch": "View match",
+    "label": "Main menu"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
+  "lang": {
+    "ko": "Korean",
+    "en": "English",
+    "label": "Language",
+    "koShort": "KO",
+    "enShort": "EN"
+  },
+  "filter": {
+    "set": "Set",
+    "rotation": "Rotation",
+    "phase": {
+      "label": "Phase",
+      "all": "All",
+      "sideout": "Side-out",
+      "transition": "Transition"
+    },
+    "score": {
+      "label": "Score state",
+      "leading": "Leading",
+      "tied": "Tied",
+      "trailing": "Trailing",
+      "after20": "20+ points",
+      "deuce": "Deuce"
+    },
+    "opponent": "Opponent",
+    "period": "Period",
+    "all": "All",
+    "position": "Position",
+    "minAttempts": "Min. attempts",
+    "clear": "Reset",
+    "from": "From",
+    "to": "To",
+    "rotationN": "P{{n}}",
+    "setN": "Set {{n}}",
+    "label": "Filters"
+  },
+  "help": {
+    "filter": {
+      "rotation": {
+        "what": "Filters rallies by the analysed team’s rotation (setter position P1–P6).",
+        "formula": "Rotation number = court position of the setter",
+        "read": "Selecting several rotations combines them."
+      },
+      "phase": {
+        "what": "Splits attacks into after-reception (side-out) and all others (transition).",
+        "formula": "Side-out if the same possession contains a reception",
+        "read": "Not applied to serve and reception metrics."
+      },
+      "score": {
+        "what": "Filters rallies by the score before the rally.",
+        "formula": "20+ = either team has 20 or more; deuce = both 24+ (14+ in set 5)",
+        "read": "Use it to see clutch performance."
+      }
+    },
+    "serve": {
+      "eff": {
+        "what": "Whether serving gained or lost points overall.",
+        "formula": "(Aces − serve errors) ÷ serves",
+        "read": "Above 0 means serving won more points than it gave away. Aggressive servers have many aces and many errors."
+      },
+      "acePct": {
+        "what": "Share of serves that scored directly.",
+        "formula": "Aces ÷ serves",
+        "read": ""
+      },
+      "errPct": {
+        "what": "Share of serves that were errors.",
+        "formula": "Serve errors ÷ serves",
+        "read": "Read together with ace % to judge serving risk."
+      },
+      "n": {
+        "what": "Number of serves.",
+        "formula": "Count of S",
+        "read": ""
+      },
+      "ace": {
+        "what": "Points won directly by serving.",
+        "formula": "S #",
+        "read": ""
+      },
+      "err": {
+        "what": "Serve errors (points given away).",
+        "formula": "S =",
+        "read": ""
+      }
+    },
+    "reception": {
+      "positivePct": {
+        "what": "Share of passes good enough for the setter to run any play.",
+        "formula": "(Perfect # + positive +) ÷ receptions",
+        "read": "Higher means more quick and combination attacks are possible."
+      },
+      "perfectPct": {
+        "what": "Share of perfect passes.",
+        "formula": "Perfect # ÷ receptions",
+        "read": ""
+      },
+      "eff": {
+        "what": "Net reception quality after errors.",
+        "formula": "(Perfect + positive − errors − overpasses) ÷ receptions",
+        "read": "Conceding aces lowers efficiency even when accuracy is high."
+      },
+      "n": {
+        "what": "Number of serves received.",
+        "formula": "Count of R",
+        "read": ""
+      }
+    },
+    "attack": {
+      "killPct": {
+        "what": "Share of attacks that scored.",
+        "formula": "Kills ÷ attacks",
+        "read": "Ignores errors and blocks, so read it with attack efficiency."
+      },
+      "eff": {
+        "what": "Net points produced per attack.",
+        "formula": "(Kills − errors − blocked) ÷ attacks",
+        "read": "The main measure of attacking. Around 30%+ is good at men’s pro level."
+      },
+      "n": {
+        "what": "Number of attacks.",
+        "formula": "Count of A",
+        "read": ""
+      },
+      "kill": {
+        "what": "Points won by attacking.",
+        "formula": "A #",
+        "read": ""
+      },
+      "err": {
+        "what": "Attack errors (out, net, etc.).",
+        "formula": "A =",
+        "read": "Blocked attacks are counted separately."
+      },
+      "blocked": {
+        "what": "Attacks stopped by the opponent block.",
+        "formula": "A /",
+        "read": ""
+      }
+    },
+    "block": {
+      "perSet": {
+        "what": "Average block points per set.",
+        "formula": "Block points ÷ sets played",
+        "read": ""
+      },
+      "positive": {
+        "what": "Block touches that set up a counter-attack without scoring.",
+        "formula": "Count of blocks rated +",
+        "read": "More positive blocks mean more transition chances."
+      },
+      "point": {
+        "what": "Points won by blocking.",
+        "formula": "B #",
+        "read": ""
+      }
+    },
+    "dig": {
+      "successPct": {
+        "what": "Share of digs kept in play.",
+        "formula": "Digs not rated = ÷ digs",
+        "read": ""
+      },
+      "n": {
+        "what": "Attempts to dig an opponent attack.",
+        "formula": "Count of D",
+        "read": ""
+      }
+    },
+    "set": {
+      "assist": {
+        "what": "Sets immediately followed by a kill by the same team.",
+        "formula": "Set followed directly by the same team’s kill (A#)",
+        "read": ""
+      }
+    },
+    "sideout": {
+      "what": "Share of opponent-serve rallies won — getting the serve back.",
+      "formula": "Rallies won on opponent serve ÷ opponent-serve rallies",
+      "read": "Higher means stable reception and first attack."
+    },
+    "break": {
+      "what": "Share of own-serve rallies won — the ability to score runs.",
+      "formula": "Rallies won on own serve ÷ own-serve rallies",
+      "read": "Combines serving, blocking and transition attack."
+    },
+    "points": {
+      "what": "Points scored directly by the player.",
+      "formula": "Kills + block points + aces",
+      "read": ""
+    },
+    "summary": {
+      "totalPoints": {
+        "what": "Total points won in the match.",
+        "formula": "Attack + block + serve points + opponent errors",
+        "read": ""
+      },
+      "attackKillPct": {
+        "what": "Share of attacks that scored.",
+        "formula": "Kills ÷ attacks",
+        "read": ""
+      },
+      "attackPoints": {
+        "what": "Points won by attacks.",
+        "formula": "Rally-ending kills",
+        "read": ""
+      },
+      "blockPoints": {
+        "what": "Points won by blocks.",
+        "formula": "Rally-ending block points",
+        "read": ""
+      },
+      "servePoints": {
+        "what": "Points won by aces.",
+        "formula": "Aces",
+        "read": ""
+      },
+      "opponentErrors": {
+        "what": "Points gifted by opponent errors.",
+        "formula": "Rallies won without our own kill, block or ace",
+        "read": ""
+      },
+      "digSuccess": {
+        "what": "Digs kept in play.",
+        "formula": "Digs not rated =",
+        "read": ""
+      },
+      "receptionPositive": {
+        "what": "Positive receptions.",
+        "formula": "Perfect (#) + positive (+) receptions",
+        "read": ""
+      },
+      "setAssists": {
+        "what": "Sets that led directly to a kill.",
+        "formula": "Set followed by the same team’s kill",
+        "read": ""
+      },
+      "errors": {
+        "what": "Points given away by our errors.",
+        "formula": "The opponent’s “opponent errors”",
+        "read": ""
+      }
+    },
+    "card": {
+      "matchSummary": {
+        "what": "Compares the key numbers of both teams side by side.",
+        "formula": "Values with bars (bar = share of the larger of the two)",
+        "read": "Lower is better for errors."
+      },
+      "standings": {
+        "what": "Competition standings.",
+        "formula": "Wins → points → set ratio → point ratio. Points: 3 for 3-0/3-1, 2 for 3-2, 1 for 2-3",
+        "read": "Matches without a final result are excluded from W/L and points."
+      },
+      "teamRanking": {
+        "what": "Ranks teams by the chosen metric.",
+        "formula": "Recomputed from all attempts in the competition (not an average of match percentages)",
+        "read": ""
+      },
+      "soBpScatter": {
+        "what": "Puts the two core abilities of each team on one chart.",
+        "formula": "x = side-out %, y = break-point %",
+        "read": "Top-right teams are strongest."
+      },
+      "leaderboard": {
+        "what": "Players ranked by metric.",
+        "formula": "Rate metrics only include players above the minimum attempts",
+        "read": ""
+      },
+      "matchList": {
+        "what": "Results of the competition.",
+        "formula": "Click for summary, \"View match\" for details",
+        "read": "⚠ marks matches without a final result."
+      },
+      "scoreboard": {
+        "what": "Set score and points per set.",
+        "formula": "",
+        "read": ""
+      },
+      "scoreFlow": {
+        "what": "How the score margin moved rally by rally.",
+        "formula": "Margin = home − away. ▼ timeout, ◆ substitution, shaded = longest run",
+        "read": "Up means the home team leads."
+      },
+      "winProbability": {
+        "what": "How the home team’s chance of winning changed.",
+        "formula": "From score, set score, serve and each team’s side-out/break % in earlier matches",
+        "read": "Bigger dots are high-leverage rallies. This is a model estimate."
+      },
+      "teamBox": {
+        "what": "Skill-by-skill numbers for both teams.",
+        "formula": "Efficiency = (points − errors − blocked) ÷ attempts",
+        "read": ""
+      },
+      "pointSources": {
+        "what": "How points were won.",
+        "formula": "Share of attack / block / serve / opponent error",
+        "read": "A high opponent-error share means fewer self-made points."
+      },
+      "rotation": {
+        "what": "Side-out % and break % by setter position (P1–P6).",
+        "formula": "Side-out % and break % per rotation",
+        "read": "The lowest rotation is the weak spot. Numbers above bars are attempts."
+      },
+      "serveMap": {
+        "what": "Where serves started and landed.",
+        "formula": "Start → landing zone (opponent court), colour/shape = outcome",
+        "read": ""
+      },
+      "attackMap": {
+        "what": "Where attacks started and went.",
+        "formula": "Start zone (own court) → end zone (opponent court)",
+        "read": "Sub-zone positions are approximate."
+      },
+      "playerBox": {
+        "what": "Skill numbers per player.",
+        "formula": "",
+        "read": "Click a name to open the player page."
+      },
+      "runs": {
+        "what": "Runs of 3 or more consecutive points.",
+        "formula": "Who served, which opponent rotation was stuck, how it ended",
+        "read": ""
+      },
+      "timeouts": {
+        "what": "What happened right after each timeout.",
+        "formula": "Opponent run before, next rally, next 3 rallies",
+        "read": "Timeouts usually come when the opponent serves (a side-out chance), so the next-rally win rate is naturally high. Judge over many matches."
+      },
+      "rallyChain": {
+        "what": "How reception quality flows into points.",
+        "formula": "Reception rating → first attack → side-out won/lost",
+        "read": ""
+      },
+      "expectedValue": {
+        "what": "Side-out probability by reception rating.",
+        "formula": "Side-outs won ÷ receptions, per rating",
+        "read": "Read as the point value of one reception (e.g. 0.74)."
+      },
+      "rallyList": {
+        "what": "Rallies matching the filters.",
+        "formula": "",
+        "read": ""
+      },
+      "kpiTrend": {
+        "what": "Key metrics match by match.",
+        "formula": "Attack efficiency, positive pass %, side-out % (all %)",
+        "read": ""
+      },
+      "setterDistribution": {
+        "what": "Where the setter set the ball, by situation.",
+        "formula": "Situation (good/poor pass/transition) × target share",
+        "read": "If sets pile up on one side after poor passes, the block can read it."
+      },
+      "setterRotation": {
+        "what": "Setter choices in each rotation.",
+        "formula": "Rotation × target counts",
+        "read": ""
+      },
+      "unpredictability": {
+        "what": "How evenly the sets are spread (0–100).",
+        "formula": "Entropy of target shares ÷ log₂5 × 100",
+        "read": "Higher means harder to read."
+      },
+      "phase": {
+        "what": "Side-out attack vs transition attack.",
+        "formula": "Kill % and efficiency by phase",
+        "read": ""
+      },
+      "receivers": {
+        "what": "Who receives and how well.",
+        "formula": "Attempts, perfect %, positive %, errors per receiver",
+        "read": ""
+      },
+      "receptionZones": {
+        "what": "Where receptions were taken.",
+        "formula": "Count by reception zone",
+        "read": ""
+      },
+      "serveStrategy": {
+        "what": "Which receivers and zones were targeted, and the result.",
+        "formula": "Serves, aces, errors and opponent positive pass % per receiver",
+        "read": ""
+      },
+      "clutch": {
+        "what": "Performance at 20+ and deuce vs normal.",
+        "formula": "Rally win %, kill % and efficiency by score state",
+        "read": "Samples are small; read over a competition."
+      },
+      "scoutingMode": {
+        "what": "Summary built only from the chosen opponent’s matches.",
+        "formula": "Setter tendencies, main attackers, serve targets, weak rotations",
+        "read": ""
+      },
+      "insights": {
+        "what": "Key sentences generated from the data by rules.",
+        "formula": "",
+        "read": "Click a number to jump to the source chart."
+      },
+      "playerKpi": {
+        "what": "The player’s key numbers.",
+        "formula": "",
+        "read": ""
+      },
+      "playerTrend": {
+        "what": "Points and attack efficiency per match.",
+        "formula": "",
+        "read": ""
+      },
+      "blockers": {
+        "what": "Kill % by number of blockers.",
+        "formula": "Kills ÷ attacks for 0/1/2/3+ blockers",
+        "read": ""
+      },
+      "combos": {
+        "what": "Attempts and kill % by combination code.",
+        "formula": "",
+        "read": "Names come from each match file’s dictionary."
+      },
+      "quick": {
+        "what": "Kill % and efficiency of quick attacks (PW, PQ, PE, PU, XG).",
+        "formula": "Attacks with ball type Q",
+        "read": ""
+      },
+      "setterChoice": {
+        "what": "Setter target by reception rating.",
+        "formula": "",
+        "read": ""
+      },
+      "serveLanding": {
+        "what": "Distribution of serve landing zones.",
+        "formula": "Serves and outcomes by landing zone",
+        "read": ""
+      },
+      "setterCalls": {
+        "what": "Share of setter calls (quick-attack plans) chosen by the setter.",
+        "formula": "Sets per call ÷ all sets",
+        "read": "Heavy use of one call is easier for opponents to read."
+      },
+      "adminSettings": {
+        "what": "Drive folder and GitHub repository used by the update.",
+        "formula": "Stored only in this browser",
+        "read": "The GitHub token is not shown again after saving. Replace it when it expires."
+      },
+      "adminSync": {
+        "what": "Reads vsm files from Drive, recomputes only changed matches and commits to GitHub.",
+        "formula": "Preview → confirm → run (one commit)",
+        "read": "Cloudflare takes about a minute to deploy after the commit."
+      },
+      "adminWarnings": {
+        "what": "Per-file warnings: unreadable files, duplicate matches, no final result, unknown players.",
+        "formula": "",
+        "read": "They disappear after fixing the source file and updating again."
+      }
+    },
+    "standings": {
+      "rank": {
+        "what": "Rank.",
+        "formula": "Sorted by wins → points → set ratio → point ratio",
+        "read": "Matches without a final result are excluded from W/L and points."
+      },
+      "played": {
+        "what": "Matches with a final result.",
+        "formula": "W + L",
+        "read": "Matches without a final result are not counted."
+      },
+      "won": {
+        "what": "Matches won.",
+        "formula": "First to 3 sets",
+        "read": ""
+      },
+      "lost": {
+        "what": "Matches lost.",
+        "formula": "Opponent first to 3 sets",
+        "read": ""
+      },
+      "points": {
+        "what": "League points.",
+        "formula": "3:0/3:1 win 3, 3:2 win 2, 2:3 loss 1",
+        "read": "The rule can be changed in settings."
+      },
+      "sets": {
+        "what": "Sets won and lost.",
+        "formula": "Sum over all matches",
+        "read": "Includes matches without a final result."
+      },
+      "setRatio": {
+        "what": "Set ratio.",
+        "formula": "Sets won ÷ sets lost",
+        "read": "Above 1 means more sets won. – if no sets lost."
+      },
+      "score": {
+        "what": "Points for and against.",
+        "formula": "Sum of all set scores",
+        "read": "Includes matches without a final result."
+      },
+      "pointRatio": {
+        "what": "Point ratio.",
+        "formula": "Points for ÷ points against",
+        "read": "Above 1 means more points scored."
+      }
+    },
+    "leader": {
+      "position": {
+        "what": "Player position (estimated).",
+        "formula": "Temporary mapping of the source position code (libero list first)",
+        "read": "The code meaning is not confirmed, so this may be wrong."
+      },
+      "attempts": {
+        "what": "Attempts for this metric.",
+        "formula": "Attack = attacks, aces = serves, blocks = block attempts, reception = receptions",
+        "read": "Players below the minimum are hidden."
+      },
+      "sets": {
+        "what": "Sets played.",
+        "formula": "Sets in the lineup or with a recorded play",
+        "read": ""
+      }
+    }
+  },
+  "skill": {
+    "S": "Serve",
+    "R": "Reception",
+    "E": "Set",
+    "A": "Attack",
+    "B": "Block",
+    "D": "Dig",
+    "F": "Free ball"
+  },
+  "outcome": {
+    "kill": "Kill",
+    "error": "Error",
+    "blocked": "Blocked",
+    "continue": "In play",
+    "none": "No attack"
+  },
+  "effect": {
+    "#": "# Perfect/point",
+    "+": "+ Positive",
+    "!": "! OK",
+    "-": "- Poor",
+    "/": "/ Overpass·blocked",
+    "=": "= Error"
+  },
+  "target": {
+    "F": "Left",
+    "B": "Right",
+    "C": "Middle (quick)",
+    "P": "Pipe",
+    "S": "Setter"
+  },
+  "position": {
+    "OH": "Outside hitter",
+    "OP": "Opposite",
+    "MB": "Middle blocker",
+    "S": "Setter",
+    "L": "Libero",
+    "UNKNOWN": "Unknown"
+  },
+  "context": {
+    "recGood": "Good pass (#/+)",
+    "recPoor": "Poor pass (!/-)",
+    "transition": "Transition",
+    "all": "All"
+  },
+  "metric": {
+    "serve": {
+      "n": "Serves",
+      "ace": "Aces",
+      "err": "Serve errors",
+      "acePct": "Ace %",
+      "errPct": "Serve error %",
+      "eff": "Serve efficiency"
+    },
+    "reception": {
+      "n": "Receptions",
+      "perfectPct": "Perfect pass %",
+      "positivePct": "Positive pass %",
+      "err": "Reception errors",
+      "eff": "Reception efficiency"
+    },
+    "attack": {
+      "n": "Attacks",
+      "kill": "Kills",
+      "err": "Attack errors",
+      "blocked": "Blocked",
+      "killPct": "Kill %",
+      "eff": "Attack efficiency"
+    },
+    "block": {
+      "point": "Block points",
+      "positive": "Positive blocks",
+      "perSet": "Blocks per set"
+    },
+    "dig": {
+      "n": "Digs",
+      "successPct": "Dig success %"
+    },
+    "set": {
+      "n": "Sets",
+      "assist": "Assists"
+    },
+    "points": "Points",
+    "sideout": "Side-out %",
+    "break": "Break-point %"
+  },
+  "summary": {
+    "totalPoints": "Total points",
+    "attackKillPct": "Kill %",
+    "attackPoints": "Attack points",
+    "blockPoints": "Block points",
+    "servePoints": "Serve points",
+    "opponentErrors": "Opponent errors",
+    "digSuccess": "Successful digs",
+    "receptionPositive": "Positive receptions",
+    "setAssists": "Assists",
+    "errors": "Errors"
+  },
+  "card": {
+    "matchSummary": {
+      "title": "Match summary"
+    },
+    "standings": {
+      "title": "Standings"
+    },
+    "teamRanking": {
+      "title": "Team ranking"
+    },
+    "soBpScatter": {
+      "title": "Side-out × break"
+    },
+    "leaderboard": {
+      "title": "Player leaderboard"
+    },
+    "matchList": {
+      "title": "Match list"
+    },
+    "scoreboard": {
+      "title": "Scoreboard"
+    },
+    "scoreFlow": {
+      "title": "Score flow"
+    },
+    "winProbability": {
+      "title": "Win probability"
+    },
+    "teamBox": {
+      "title": "Team box score"
+    },
+    "pointSources": {
+      "title": "Point sources"
+    },
+    "rotation": {
+      "title": "Rotation analysis"
+    },
+    "serveMap": {
+      "title": "Serve map"
+    },
+    "attackMap": {
+      "title": "Attack direction map"
+    },
+    "playerBox": {
+      "title": "Player box score"
+    },
+    "runs": {
+      "title": "Scoring runs"
+    },
+    "timeouts": {
+      "title": "Timeout effect"
+    },
+    "rallyChain": {
+      "title": "Rally chain"
+    },
+    "expectedValue": {
+      "title": "Expected value by pass"
+    },
+    "rallyList": {
+      "title": "Rally list"
+    },
+    "kpiTrend": {
+      "title": "KPI trend"
+    },
+    "setterDistribution": {
+      "title": "Setter distribution"
+    },
+    "setterRotation": {
+      "title": "Setter distribution by rotation"
+    },
+    "unpredictability": {
+      "title": "Setter unpredictability"
+    },
+    "phase": {
+      "title": "Phase comparison"
+    },
+    "receivers": {
+      "title": "Receivers"
+    },
+    "receptionZones": {
+      "title": "Reception zones"
+    },
+    "serveStrategy": {
+      "title": "Serve strategy"
+    },
+    "clutch": {
+      "title": "Clutch"
+    },
+    "scoutingMode": {
+      "title": "Opponent scouting"
+    },
+    "insights": {
+      "title": "Insights"
+    },
+    "playerKpi": {
+      "title": "Player KPIs"
+    },
+    "playerTrend": {
+      "title": "Match trend"
+    },
+    "blockers": {
+      "title": "Attack vs blockers"
+    },
+    "combos": {
+      "title": "Attack combinations"
+    },
+    "quick": {
+      "title": "Quick attack"
+    },
+    "setterChoice": {
+      "title": "Choice by pass quality"
+    },
+    "serveLanding": {
+      "title": "Serve landing"
+    },
+    "setterCalls": {
+      "title": "Setter calls"
+    },
+    "adminSettings": {
+      "title": "Settings"
+    },
+    "adminSync": {
+      "title": "Update"
+    },
+    "adminWarnings": {
+      "title": "Warnings"
+    }
+  },
+  "warn": {
+    "MATCH_INCOMPLETE": "This match ends after {{sets}} sets ({{home}}:{{away}}), so the result is not final. The 5th set may be missing.",
+    "standingsIncomplete": "{{n}} match(es) without a final result are excluded from W/L and points.",
+    "UNKNOWN_PLAYER": "Unknown player number: {{team}} #{{no}}",
+    "DUPLICATE_MATCH": "Multiple files map to the same match. Using the latest: {{files}}",
+    "PARSE_ERROR": "Could not read file: {{file}} ({{reason}})",
+    "RALLY_WITHOUT_SERVE": "{{n}} rally(ies) have no serve recorded.",
+    "UNKNOWN_VERSION": "Unknown file version ({{version}}). Some values may be wrong."
+  },
+  "admin": {
+    "title": "Data management",
+    "driveFolder": "Drive root folder ID",
+    "repo": "GitHub repository (owner/repo)",
+    "branch": "Branch",
+    "token": "GitHub token",
+    "tokenSaved": "Saved",
+    "signIn": "Sign in with Google",
+    "preview": "Preview update",
+    "run": "Update",
+    "rebuild": "Rebuild all",
+    "rebuildConfirm": "This reprocesses every file. Continue?",
+    "added": "Added {{n}}",
+    "changed": "Changed {{n}}",
+    "removed": "Removed {{n}}",
+    "failed": "Failed {{n}}",
+    "progress": {
+      "download": "Downloading {{done}}/{{total}}",
+      "compute": "Computing",
+      "commit": "Saving to GitHub"
+    },
+    "done": "Done. The site updates in about a minute.",
+    "viewCommit": "View commit",
+    "noChanges": "No changes.",
+    "save": "Save",
+    "saved": "Saved.",
+    "clearToken": "Remove token",
+    "tokenMissing": "No token saved",
+    "tokenPlaceholder": "github_pat_… (not shown again after saving)",
+    "folderPlaceholder": "Drive folder ID or folder URL",
+    "clientIdMissing": "VITE_GOOGLE_CLIENT_ID is not set. Add the Google client ID to the deployment settings.",
+    "signedIn": "Signed in to Google",
+    "signOut": "Sign out",
+    "repoInvalid": "Use the owner/repo format.",
+    "needSettings": "Save the settings (folder ID, repository, token) and sign in to Google first.",
+    "unchanged": "Unchanged {{n}}",
+    "file": "File",
+    "competition": "Competition",
+    "status": "Status",
+    "statusLabel": {
+      "added": "Added",
+      "changed": "Changed",
+      "removed": "Removed",
+      "unchanged": "Unchanged"
+    },
+    "warnings": "Warnings",
+    "noWarnings": "No warnings.",
+    "currentData": "Currently deployed data",
+    "lastRun": "Result of the last run",
+    "error": "Failed: {{message}}",
+    "runConfirm": "Apply {{added}} added · {{changed}} changed · {{removed}} removed. Continue?",
+    "uploadProgress": "Uploading to GitHub {{done}}/{{total}}",
+    "working": "Checking…"
+  },
+  "page": {
+    "empty": "This page is not built yet.",
+    "notFound": "Page not found."
+  },
+  "info": {
+    "label": "Show explanation",
+    "what": "What",
+    "formula": "Formula",
+    "read": "How to read"
+  },
+  "court": {
+    "label": "Court",
+    "legend": "Legend",
+    "own": "Own court",
+    "opponent": "Opponent court",
+    "net": "Net",
+    "zone": "Zone {{zone}}",
+    "count": "{{n}} times",
+    "blockers": "{{n}} blockers"
+  },
+  "match": {
+    "notFound": "Match not found.",
+    "team": "Team",
+    "server": "Server",
+    "attacker": "Attacker",
+    "combo": "Combination",
+    "weakest": "Weakest side-out rotation: {{rot}} ({{pct}}%, {{won}}/{{n}})",
+    "weakTag": "Weak",
+    "setScores": "Set scores"
+  },
+  "flow": {
+    "diff": "Score diff (home − away)",
+    "rally": "{{score}} · point {{team}}",
+    "timeout": "Timeout · {{team}} · {{score}}",
+    "substitution": "Substitution · {{team}} · #{{in}} in, #{{out}} out · {{score}}",
+    "longestRun": "Longest run: {{team}} {{n}} points ({{from}} → {{to}})",
+    "legendTimeout": "▼ Timeout",
+    "legendSub": "◆ Substitution"
+  },
+  "box": {
+    "n": "Att",
+    "ace": "Aces",
+    "err": "Err",
+    "eff": "Eff",
+    "perfectPct": "Perf%",
+    "positivePct": "Pos%",
+    "kill": "Kills",
+    "blocked": "Blkd",
+    "killPct": "Kill%",
+    "point": "Pts",
+    "positive": "Pos",
+    "successPct": "Succ%",
+    "team": "Team"
+  },
+  "comp": {
+    "notFound": "Competition not found.",
+    "matchOf": "{{date}} · {{home}} vs {{away}}",
+    "teamMetric": "Metric",
+    "setsN": "{{n}} sets"
+  },
+  "standings": {
+    "rank": "Rank",
+    "played": "P",
+    "won": "W",
+    "lost": "L",
+    "points": "Pts",
+    "sets": "Sets (W/L)",
+    "setRatio": "Set ratio",
+    "score": "Points (for/against)",
+    "pointRatio": "Point ratio"
+  },
+  "leader": {
+    "position": "Position (est.)",
+    "attempts": "Att",
+    "empty": "No players match the conditions.",
+    "top": "Top {{n}}",
+    "sets": "Sets"
+  },
+  "matchList": {
+    "date": "Date",
+    "home": "Home",
+    "away": "Away",
+    "result": "Sets",
+    "sets": "Set scores",
+    "view": "View match →",
+    "incomplete": "No final result",
+    "selected": "Selected"
+  },
+  "team": {
+    "pick": "Team",
+    "scope": "Competition scope",
+    "allCompetitions": "All competitions",
+    "noMatches": "No matches in this scope.",
+    "vsAvg": "Competition avg {{v}}",
+    "above": "Above average",
+    "below": "Below average",
+    "same": "Same as average",
+    "matches": "{{n}} matches",
+    "receiver": "Receiver",
+    "loadingMatches": "Loading matches {{done}}/{{total}}"
+  },
+  "player": {
+    "pick": "Player",
+    "choose": "Choose a team and a player.",
+    "view": "Position view",
+    "position": "Position",
+    "notFound": "Player not found.",
+    "blockersN": "{{n}} blockers",
+    "blockers3": "3+ blockers",
+    "noCombo": "No combination"
+  }
+}

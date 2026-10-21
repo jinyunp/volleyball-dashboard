@@ -1,0 +1,949 @@
+{
+  "app": {
+    "title": "배구 분석 대시보드",
+    "lastUpdated": "마지막 업데이트 {{time}}",
+    "noData": "데이터가 없습니다. 관리자에게 업데이트를 요청하세요.",
+    "schemaMismatch": "데이터 형식이 이 버전과 맞지 않습니다. 관리자에게 \"전체 다시 만들기\"를 요청하세요.",
+    "sampleTooSmall": "표본 부족 (n={{n}})",
+    "filterApplied": "필터 적용됨",
+    "phaseNotApplied": "페이즈 필터 미적용",
+    "estimated": "추정",
+    "home": "홈으로",
+    "lastUpdatedNone": "아직 없음",
+    "loading": "불러오는 중…"
+  },
+  "nav": {
+    "competition": "대회",
+    "match": "경기",
+    "team": "팀",
+    "player": "선수",
+    "viewMatch": "경기 보기",
+    "label": "주요 메뉴"
+  },
+  "theme": {
+    "light": "라이트",
+    "dark": "다크",
+    "toDark": "다크 모드로 전환",
+    "toLight": "라이트 모드로 전환"
+  },
+  "lang": {
+    "ko": "한국어",
+    "en": "English",
+    "label": "언어",
+    "koShort": "KO",
+    "enShort": "EN"
+  },
+  "filter": {
+    "set": "세트",
+    "rotation": "로테이션",
+    "phase": {
+      "label": "페이즈",
+      "all": "전체",
+      "sideout": "사이드아웃",
+      "transition": "트랜지션"
+    },
+    "score": {
+      "label": "점수 상황",
+      "leading": "리드",
+      "tied": "동점",
+      "trailing": "열세",
+      "after20": "20점 이후",
+      "deuce": "듀스"
+    },
+    "opponent": "상대팀",
+    "period": "기간",
+    "all": "전체",
+    "position": "포지션",
+    "minAttempts": "최소 시도",
+    "clear": "초기화",
+    "from": "시작일",
+    "to": "종료일",
+    "rotationN": "P{{n}}",
+    "setN": "{{n}}세트",
+    "label": "필터"
+  },
+  "help": {
+    "filter": {
+      "rotation": {
+        "what": "분석 대상 팀의 로테이션(세터 위치 P1~P6)으로 랠리를 거릅니다.",
+        "formula": "세터가 서 있는 코트 위치 = 로테이션 번호",
+        "read": "여러 개를 고르면 합산합니다."
+      },
+      "phase": {
+        "what": "공격을 리시브 후 공격(사이드아웃)과 그 외(트랜지션)로 나눕니다.",
+        "formula": "같은 공격권 안에 리시브가 있으면 사이드아웃",
+        "read": "서브·리시브 지표에는 적용되지 않습니다."
+      },
+      "score": {
+        "what": "랠리 시작 전 점수로 랠리를 거릅니다.",
+        "formula": "20점 이후 = 한 팀이라도 20점 이상, 듀스 = 양 팀 24점 이상 (5세트 14점)",
+        "read": "클러치 상황 성적을 볼 때 씁니다."
+      }
+    },
+    "serve": {
+      "eff": {
+        "what": "서브가 득점과 실점 중 어느 쪽에 기여했는지.",
+        "formula": "(에이스 − 서브 범실) ÷ 서브 시도",
+        "read": "0보다 크면 서브로 얻은 점수가 잃은 점수보다 많습니다. 강서브 팀은 에이스와 범실이 함께 많습니다."
+      },
+      "acePct": {
+        "what": "서브 중 바로 득점한 비율.",
+        "formula": "에이스 ÷ 서브 시도",
+        "read": ""
+      },
+      "errPct": {
+        "what": "서브 중 범실 비율.",
+        "formula": "서브 범실 ÷ 서브 시도",
+        "read": "에이스율과 함께 봐야 공격적인 서브인지 판단할 수 있습니다."
+      },
+      "n": {
+        "what": "서브한 횟수.",
+        "formula": "S 개수",
+        "read": ""
+      },
+      "ace": {
+        "what": "서브로 바로 얻은 점수.",
+        "formula": "S #",
+        "read": ""
+      },
+      "err": {
+        "what": "서브 범실 (상대에게 준 점수).",
+        "formula": "S =",
+        "read": ""
+      }
+    },
+    "reception": {
+      "positivePct": {
+        "what": "세터가 원하는 공격을 고를 수 있을 만큼 정확한 리시브 비율.",
+        "formula": "(완벽 # + 좋음 +) ÷ 리시브 시도",
+        "read": "높을수록 속공·콤비 공격이 가능해집니다."
+      },
+      "perfectPct": {
+        "what": "완벽한 리시브 비율.",
+        "formula": "완벽 # ÷ 리시브 시도",
+        "read": ""
+      },
+      "eff": {
+        "what": "리시브 품질에서 범실을 뺀 순효율.",
+        "formula": "(완벽 + 좋음 − 범실 − 오버패스) ÷ 리시브 시도",
+        "read": "에이스를 많이 허용하면 정확도가 높아도 효율이 떨어집니다."
+      },
+      "n": {
+        "what": "상대 서브를 받은 횟수.",
+        "formula": "R 개수",
+        "read": ""
+      }
+    },
+    "attack": {
+      "killPct": {
+        "what": "공격 중 득점한 비율.",
+        "formula": "공격 득점 ÷ 공격 시도",
+        "read": "범실·차단은 반영하지 않으므로 공격 효율과 함께 봅니다."
+      },
+      "eff": {
+        "what": "공격이 순수하게 만들어낸 점수 비율.",
+        "formula": "(공격 득점 − 공격 범실 − 차단당함) ÷ 공격 시도",
+        "read": "배구 공격력의 대표 지표입니다. 남자 프로 기준 30% 이상이면 좋은 편입니다."
+      },
+      "n": {
+        "what": "공격한 횟수.",
+        "formula": "A 개수",
+        "read": ""
+      },
+      "kill": {
+        "what": "공격으로 얻은 점수.",
+        "formula": "A #",
+        "read": ""
+      },
+      "err": {
+        "what": "공격 범실 (아웃·네트 등).",
+        "formula": "A =",
+        "read": "차단당함은 따로 셉니다."
+      },
+      "blocked": {
+        "what": "상대 블로킹에 막혀 잃은 공격.",
+        "formula": "A /",
+        "read": ""
+      }
+    },
+    "block": {
+      "perSet": {
+        "what": "세트마다 블로킹으로 얻은 평균 점수.",
+        "formula": "블로킹 득점 ÷ 출전 세트 수",
+        "read": ""
+      },
+      "positive": {
+        "what": "득점은 아니지만 우리 쪽 반격으로 이어진 블로킹 터치.",
+        "formula": "블로킹 평가 + 의 개수",
+        "read": "유효 블로킹이 많으면 트랜지션 기회가 늘어납니다."
+      },
+      "point": {
+        "what": "블로킹으로 얻은 점수.",
+        "formula": "B #",
+        "read": ""
+      }
+    },
+    "dig": {
+      "successPct": {
+        "what": "디그 중 공을 살려낸 비율.",
+        "formula": "범실(=)이 아닌 디그 ÷ 디그 시도",
+        "read": ""
+      },
+      "n": {
+        "what": "상대 공격을 받아낸 시도.",
+        "formula": "D 개수",
+        "read": ""
+      }
+    },
+    "set": {
+      "assist": {
+        "what": "세트(토스) 직후 같은 팀 공격이 득점한 횟수.",
+        "formula": "세트 바로 다음 플레이가 같은 팀의 공격 득점(A#)인 경우",
+        "read": ""
+      }
+    },
+    "sideout": {
+      "what": "상대가 서브한 랠리를 이긴 비율. 서브권을 되찾는 능력입니다.",
+      "formula": "상대 서브 랠리 중 승리 ÷ 상대 서브 랠리",
+      "read": "높을수록 리시브·1차 공격이 안정적입니다."
+    },
+    "break": {
+      "what": "우리가 서브한 랠리를 이긴 비율. 연속 득점을 만드는 능력입니다.",
+      "formula": "우리 서브 랠리 중 승리 ÷ 우리 서브 랠리",
+      "read": "서브·블로킹·트랜지션 공격의 종합 결과입니다."
+    },
+    "points": {
+      "what": "선수가 직접 만든 득점.",
+      "formula": "공격 득점 + 블로킹 득점 + 서브 득점",
+      "read": ""
+    },
+    "summary": {
+      "totalPoints": {
+        "what": "경기에서 얻은 전체 점수.",
+        "formula": "공격 + 블로킹 + 서브 득점 + 상대 범실",
+        "read": ""
+      },
+      "attackKillPct": {
+        "what": "공격 중 득점한 비율.",
+        "formula": "공격 득점 ÷ 공격 시도",
+        "read": ""
+      },
+      "attackPoints": {
+        "what": "공격으로 얻은 점수.",
+        "formula": "랠리를 끝낸 공격 득점 수",
+        "read": ""
+      },
+      "blockPoints": {
+        "what": "블로킹으로 얻은 점수.",
+        "formula": "랠리를 끝낸 블로킹 득점 수",
+        "read": ""
+      },
+      "servePoints": {
+        "what": "서브 에이스로 얻은 점수.",
+        "formula": "서브 에이스 수",
+        "read": ""
+      },
+      "opponentErrors": {
+        "what": "상대 범실로 얻은 점수.",
+        "formula": "우리가 이긴 랠리 중 우리 공격·블로킹·서브 득점이 아닌 랠리",
+        "read": ""
+      },
+      "digSuccess": {
+        "what": "살려낸 디그 수.",
+        "formula": "범실(=)이 아닌 디그",
+        "read": ""
+      },
+      "receptionPositive": {
+        "what": "정확한 리시브 수.",
+        "formula": "리시브 완벽(#) + 좋음(+)",
+        "read": ""
+      },
+      "setAssists": {
+        "what": "득점으로 이어진 세트 수.",
+        "formula": "세트 바로 다음 같은 팀 공격 득점",
+        "read": ""
+      },
+      "errors": {
+        "what": "우리 범실로 상대에게 준 점수.",
+        "formula": "상대 팀의 \"상대 범실\" 값",
+        "read": ""
+      }
+    },
+    "card": {
+      "matchSummary": {
+        "what": "두 팀의 핵심 기록을 나란히 비교합니다.",
+        "formula": "항목별 값과 막대 (막대 = 두 팀 중 큰 값 대비 비율)",
+        "read": "범실은 적을수록 좋습니다."
+      },
+      "standings": {
+        "what": "대회 순위.",
+        "formula": "승 → 승점 → 세트득실률 → 점수득실률 순. 승점: 3:0·3:1 승 3점, 3:2 승 2점, 2:3 패 1점",
+        "read": "승패 미확정 경기는 승패·승점에서 제외됩니다."
+      },
+      "teamRanking": {
+        "what": "선택한 지표로 팀을 줄 세웁니다.",
+        "formula": "대회 전체 시도 수로 다시 합산한 값 (경기별 비율의 평균이 아님)",
+        "read": ""
+      },
+      "soBpScatter": {
+        "what": "팀의 두 핵심 능력을 한 그림에 놓습니다.",
+        "formula": "x = 사이드아웃%, y = 브레이크%",
+        "read": "오른쪽 위일수록 강팀입니다."
+      },
+      "leaderboard": {
+        "what": "지표별 선수 순위.",
+        "formula": "비율 지표는 최소 시도 수 이상인 선수만",
+        "read": ""
+      },
+      "matchList": {
+        "what": "대회의 경기 결과.",
+        "formula": "클릭하면 경기 요약, \"경기 보기\"로 경기 화면",
+        "read": "⚠ 표시는 승패 미확정 경기입니다."
+      },
+      "scoreboard": {
+        "what": "세트 스코어와 세트별 점수.",
+        "formula": "",
+        "read": ""
+      },
+      "scoreFlow": {
+        "what": "랠리마다 두 팀의 점수 차가 어떻게 변했는지.",
+        "formula": "점수 차 = 홈 점수 − 원정 점수. ▼ 타임아웃, ◆ 교체, 음영 = 최장 연속득점",
+        "read": "위로 갈수록 홈 리드."
+      },
+      "winProbability": {
+        "what": "경기 중 홈팀이 이길 확률의 변화.",
+        "formula": "점수·세트 스코어·서브권과 팀별 사이드아웃/브레이크%(이전 경기 기준)로 계산한 확률",
+        "read": "점이 클수록 승패에 큰 영향을 준 랠리(승부처)입니다. 모델 추정치입니다."
+      },
+      "teamBox": {
+        "what": "기술별 기록을 두 팀 나란히.",
+        "formula": "효율 = (득점 − 범실 − 차단) ÷ 시도",
+        "read": ""
+      },
+      "pointSources": {
+        "what": "점수를 어떻게 얻었는지.",
+        "formula": "공격 / 블로킹 / 서브 / 상대 범실 비율",
+        "read": "상대 범실 비중이 높으면 우리 힘으로 만든 점수가 적다는 뜻입니다."
+      },
+      "rotation": {
+        "what": "세터 위치(P1~P6)별 사이드아웃%와 브레이크%.",
+        "formula": "로테이션별 사이드아웃%·브레이크%",
+        "read": "가장 낮은 로테이션이 약점입니다. 막대 위 숫자는 시도 수."
+      },
+      "serveMap": {
+        "what": "서브가 어디서 출발해 어디로 떨어졌는지.",
+        "formula": "시작 위치 → 낙하 구역(상대 코트), 색·모양 = 결과",
+        "read": ""
+      },
+      "attackMap": {
+        "what": "공격이 어디서 어디로 향했는지.",
+        "formula": "시작 구역(자기 코트) → 도착 구역(상대 코트)",
+        "read": "세부구역 위치는 근사치입니다."
+      },
+      "playerBox": {
+        "what": "선수별 기술 기록.",
+        "formula": "",
+        "read": "이름을 누르면 선수 화면으로 이동합니다."
+      },
+      "runs": {
+        "what": "3점 이상 연속 득점 구간.",
+        "formula": "누가 서브할 때, 상대 어느 로테이션이 막혔는지, 어떻게 끊겼는지",
+        "read": ""
+      },
+      "timeouts": {
+        "what": "타임아웃 직후 흐름.",
+        "formula": "직전 상대 연속득점, 다음 랠리 승패, 다음 3랠리 득실",
+        "read": "타임아웃은 대개 상대 서브(=우리 사이드아웃 기회) 때 부르므로 직후 승률이 원래 높습니다. 대회 누적으로 판단하세요."
+      },
+      "rallyChain": {
+        "what": "리시브 질이 득점까지 어떻게 이어지는지.",
+        "formula": "리시브 평가 → 1차 공격 결과 → 사이드아웃 성공/실패",
+        "read": ""
+      },
+      "expectedValue": {
+        "what": "리시브 평가별 사이드아웃 확률.",
+        "formula": "리시브 평가별 사이드아웃 성공 ÷ 건수",
+        "read": "리시브 1개의 득점 기대값으로 읽습니다 (예: 0.74점)."
+      },
+      "rallyList": {
+        "what": "필터에 맞는 랠리 목록.",
+        "formula": "",
+        "read": ""
+      },
+      "kpiTrend": {
+        "what": "경기별 핵심 지표 변화.",
+        "formula": "공격 효율, 리시브 정확도, 사이드아웃% (모두 %)",
+        "read": ""
+      },
+      "setterDistribution": {
+        "what": "상황별로 세터가 어디로 토스했는지.",
+        "formula": "상황(리시브 좋음/나쁨/트랜지션) × 타깃 비율",
+        "read": "리시브가 나쁠 때 한쪽으로 몰리면 상대 블로킹이 미리 대비합니다."
+      },
+      "setterRotation": {
+        "what": "로테이션마다 세터 선택.",
+        "formula": "로테이션 × 타깃 개수",
+        "read": ""
+      },
+      "unpredictability": {
+        "what": "배분이 얼마나 고르게 퍼져 있는지 (0~100).",
+        "formula": "타깃 분포 엔트로피 ÷ log₂5 × 100",
+        "read": "높을수록 읽기 어려운 세터입니다."
+      },
+      "phase": {
+        "what": "리시브 후 공격과 트랜지션 공격의 차이.",
+        "formula": "페이즈별 공격 성공률·효율",
+        "read": ""
+      },
+      "receivers": {
+        "what": "누가 얼마나 받고 얼마나 정확한지.",
+        "formula": "리시버별 시도, 완벽%, 정확도, 범실",
+        "read": ""
+      },
+      "receptionZones": {
+        "what": "어느 구역에서 리시브했는지.",
+        "formula": "리시브 시작 구역별 건수",
+        "read": ""
+      },
+      "serveStrategy": {
+        "what": "어느 리시버·구역을 노렸고 결과가 어땠는지.",
+        "formula": "상대 리시버별 서브 수, 에이스, 범실, 상대 리시브 정확도",
+        "read": ""
+      },
+      "clutch": {
+        "what": "20점 이후·듀스 상황 성적을 평상시와 비교.",
+        "formula": "점수 상황별 랠리 승률, 공격 성공률·효율",
+        "read": "표본이 작으니 대회 누적으로 보세요."
+      },
+      "scoutingMode": {
+        "what": "선택한 상대 팀의 경기만 모은 요약.",
+        "formula": "세터 배분, 주 공격수, 서브 타깃, 약한 로테이션",
+        "read": ""
+      },
+      "insights": {
+        "what": "데이터에서 규칙으로 뽑은 핵심 문장.",
+        "formula": "",
+        "read": "숫자를 누르면 근거 차트로 이동합니다."
+      },
+      "playerKpi": {
+        "what": "선수의 핵심 기록.",
+        "formula": "",
+        "read": ""
+      },
+      "playerTrend": {
+        "what": "경기마다 득점과 공격 효율.",
+        "formula": "",
+        "read": ""
+      },
+      "blockers": {
+        "what": "블로커가 몇 명 붙었을 때 공격 성공률.",
+        "formula": "블로커 0/1/2/3명+ 별 공격 득점 ÷ 시도",
+        "read": ""
+      },
+      "combos": {
+        "what": "공격 콤비 코드별 시도와 성공률.",
+        "formula": "",
+        "read": "콤비 이름은 경기 파일의 사전을 따릅니다."
+      },
+      "quick": {
+        "what": "속공(PW·PQ·PE·PU·XG) 성공률과 효율.",
+        "formula": "볼 타입이 Q 인 공격",
+        "read": ""
+      },
+      "setterChoice": {
+        "what": "리시브 평가별 세터의 타깃 선택.",
+        "formula": "",
+        "read": ""
+      },
+      "serveLanding": {
+        "what": "서브가 떨어진 상대 코트 구역 분포.",
+        "formula": "낙하 구역별 서브 수와 결과",
+        "read": ""
+      },
+      "setterCalls": {
+        "what": "세터가 고른 세터 콜(속공 약속) 비율.",
+        "formula": "세터 콜별 세트 수 ÷ 전체 세트",
+        "read": "한 콜에 치우치면 상대가 읽기 쉽습니다."
+      },
+      "adminSettings": {
+        "what": "업데이트에 필요한 Drive 폴더와 GitHub 저장소 설정.",
+        "formula": "이 브라우저에만 저장됩니다",
+        "read": "GitHub 토큰은 저장 후 다시 보이지 않습니다. 만료되면 새 토큰을 넣으세요."
+      },
+      "adminSync": {
+        "what": "Drive 의 vsm 파일을 읽어 바뀐 경기만 다시 계산하고 GitHub 에 커밋합니다.",
+        "formula": "미리보기 → 확인 → 실행 (커밋 1개)",
+        "read": "커밋 후 Cloudflare 배포까지 약 1분 걸립니다."
+      },
+      "adminWarnings": {
+        "what": "파일별 경고: 읽지 못한 파일, 중복 경기, 승패 미확정, 명단에 없는 선수 등.",
+        "formula": "",
+        "read": "원본 파일을 고친 뒤 다시 업데이트하면 사라집니다."
+      }
+    },
+    "standings": {
+      "rank": {
+        "what": "순위.",
+        "formula": "승 → 승점 → 세트득실률 → 점수득실률 순으로 정렬",
+        "read": "승패 미확정 경기는 승·패·승점에서 뺍니다."
+      },
+      "played": {
+        "what": "승패가 정해진 경기 수.",
+        "formula": "승 + 패",
+        "read": "승패 미확정 경기는 세지 않습니다."
+      },
+      "won": {
+        "what": "이긴 경기 수.",
+        "formula": "3세트를 먼저 딴 경기",
+        "read": ""
+      },
+      "lost": {
+        "what": "진 경기 수.",
+        "formula": "상대가 3세트를 먼저 딴 경기",
+        "read": ""
+      },
+      "points": {
+        "what": "승점.",
+        "formula": "3:0·3:1 승 3점, 3:2 승 2점, 2:3 패 1점",
+        "read": "규칙은 설정에서 바꿀 수 있습니다."
+      },
+      "sets": {
+        "what": "딴 세트와 잃은 세트.",
+        "formula": "모든 경기의 세트 합계",
+        "read": "승패 미확정 경기도 포함합니다."
+      },
+      "setRatio": {
+        "what": "세트 득실 비율.",
+        "formula": "딴 세트 ÷ 잃은 세트",
+        "read": "1보다 크면 딴 세트가 많습니다. 잃은 세트가 없으면 –."
+      },
+      "score": {
+        "what": "얻은 점수와 잃은 점수.",
+        "formula": "모든 세트 점수 합계",
+        "read": "승패 미확정 경기도 포함합니다."
+      },
+      "pointRatio": {
+        "what": "점수 득실 비율.",
+        "formula": "얻은 점수 ÷ 잃은 점수",
+        "read": "1보다 크면 얻은 점수가 많습니다."
+      }
+    },
+    "leader": {
+      "position": {
+        "what": "선수 포지션 (추정).",
+        "formula": "원본 포지션 코드를 임시 매핑 (리베로 명단 우선)",
+        "read": "포지션 코드 의미가 확정되지 않아 틀릴 수 있습니다."
+      },
+      "attempts": {
+        "what": "이 지표의 시도 수.",
+        "formula": "공격 = 공격 시도, 에이스 = 서브 시도, 블로킹 = 블로킹 시도, 리시브 = 리시브 시도",
+        "read": "최소 시도 미만인 선수는 빠집니다."
+      },
+      "sets": {
+        "what": "코트에 선 세트 수.",
+        "formula": "라인업에 있었거나 플레이 기록이 있는 세트",
+        "read": ""
+      }
+    }
+  },
+  "skill": {
+    "S": "서브",
+    "R": "리시브",
+    "E": "세트",
+    "A": "공격",
+    "B": "블로킹",
+    "D": "디그",
+    "F": "프리볼"
+  },
+  "outcome": {
+    "kill": "득점",
+    "error": "범실",
+    "blocked": "차단당함",
+    "continue": "연결",
+    "none": "공격 없음"
+  },
+  "effect": {
+    "#": "# 완벽/득점",
+    "+": "+ 좋음",
+    "!": "! 보통",
+    "-": "- 나쁨",
+    "/": "/ 오버패스·차단",
+    "=": "= 범실"
+  },
+  "target": {
+    "F": "레프트",
+    "B": "라이트",
+    "C": "센터(속공)",
+    "P": "파이프",
+    "S": "세터"
+  },
+  "position": {
+    "OH": "아웃사이드 히터",
+    "OP": "아포짓",
+    "MB": "미들 블로커",
+    "S": "세터",
+    "L": "리베로",
+    "UNKNOWN": "미확인"
+  },
+  "context": {
+    "recGood": "리시브 좋음 (#/+)",
+    "recPoor": "리시브 나쁨 (!/-)",
+    "transition": "트랜지션",
+    "all": "전체"
+  },
+  "metric": {
+    "serve": {
+      "n": "서브 시도",
+      "ace": "에이스",
+      "err": "서브 범실",
+      "acePct": "에이스율",
+      "errPct": "서브 범실률",
+      "eff": "서브 효율"
+    },
+    "reception": {
+      "n": "리시브 시도",
+      "perfectPct": "리시브 완벽%",
+      "positivePct": "리시브 정확도",
+      "err": "리시브 범실",
+      "eff": "리시브 효율"
+    },
+    "attack": {
+      "n": "공격 시도",
+      "kill": "공격 득점",
+      "err": "공격 범실",
+      "blocked": "차단당함",
+      "killPct": "공격 성공률",
+      "eff": "공격 효율"
+    },
+    "block": {
+      "point": "블로킹 득점",
+      "positive": "유효 블로킹",
+      "perSet": "세트당 블로킹"
+    },
+    "dig": {
+      "n": "디그 시도",
+      "successPct": "디그 성공률"
+    },
+    "set": {
+      "n": "세트 시도",
+      "assist": "세트 성공"
+    },
+    "points": "득점",
+    "sideout": "사이드아웃%",
+    "break": "브레이크%"
+  },
+  "summary": {
+    "totalPoints": "전체득점",
+    "attackKillPct": "공격 성공률",
+    "attackPoints": "공격 득점",
+    "blockPoints": "블로킹 득점",
+    "servePoints": "서브 득점",
+    "opponentErrors": "상대 범실",
+    "digSuccess": "디그 성공",
+    "receptionPositive": "리시브 정확",
+    "setAssists": "세트 성공",
+    "errors": "범실"
+  },
+  "card": {
+    "matchSummary": {
+      "title": "경기 요약"
+    },
+    "standings": {
+      "title": "순위표"
+    },
+    "teamRanking": {
+      "title": "팀 랭킹"
+    },
+    "soBpScatter": {
+      "title": "사이드아웃 × 브레이크"
+    },
+    "leaderboard": {
+      "title": "선수 리더보드"
+    },
+    "matchList": {
+      "title": "경기 목록"
+    },
+    "scoreboard": {
+      "title": "스코어보드"
+    },
+    "scoreFlow": {
+      "title": "득점 흐름"
+    },
+    "winProbability": {
+      "title": "승리확률"
+    },
+    "teamBox": {
+      "title": "팀 비교 박스스코어"
+    },
+    "pointSources": {
+      "title": "득점 원천"
+    },
+    "rotation": {
+      "title": "로테이션 분석"
+    },
+    "serveMap": {
+      "title": "서브 맵"
+    },
+    "attackMap": {
+      "title": "공격 방향 맵"
+    },
+    "playerBox": {
+      "title": "선수 박스스코어"
+    },
+    "runs": {
+      "title": "런 분석"
+    },
+    "timeouts": {
+      "title": "타임아웃 효과"
+    },
+    "rallyChain": {
+      "title": "랠리 체인"
+    },
+    "expectedValue": {
+      "title": "리시브 질별 기대값"
+    },
+    "rallyList": {
+      "title": "랠리 리스트"
+    },
+    "kpiTrend": {
+      "title": "KPI 추이"
+    },
+    "setterDistribution": {
+      "title": "세터 배분"
+    },
+    "setterRotation": {
+      "title": "로테이션별 세터 배분"
+    },
+    "unpredictability": {
+      "title": "세터 예측 불가 지수"
+    },
+    "phase": {
+      "title": "페이즈 비교"
+    },
+    "receivers": {
+      "title": "리시버별 리시브"
+    },
+    "receptionZones": {
+      "title": "리시브 구역"
+    },
+    "serveStrategy": {
+      "title": "서브 전략"
+    },
+    "clutch": {
+      "title": "클러치"
+    },
+    "scoutingMode": {
+      "title": "상대 스카우팅"
+    },
+    "insights": {
+      "title": "자동 인사이트"
+    },
+    "playerKpi": {
+      "title": "선수 KPI"
+    },
+    "playerTrend": {
+      "title": "경기별 추이"
+    },
+    "blockers": {
+      "title": "블로커 수별 공격"
+    },
+    "combos": {
+      "title": "콤비별 공격"
+    },
+    "quick": {
+      "title": "속공 효율"
+    },
+    "setterChoice": {
+      "title": "리시브 질에 따른 선택"
+    },
+    "serveLanding": {
+      "title": "서브 낙하점"
+    },
+    "setterCalls": {
+      "title": "세터 콜 사용"
+    },
+    "adminSettings": {
+      "title": "설정"
+    },
+    "adminSync": {
+      "title": "업데이트"
+    },
+    "adminWarnings": {
+      "title": "경고 목록"
+    }
+  },
+  "warn": {
+    "MATCH_INCOMPLETE": "이 경기는 {{sets}}세트({{home}}:{{away}})로 기록이 끝나 승패가 확정되지 않았습니다. 5세트 기록이 빠졌을 수 있습니다.",
+    "standingsIncomplete": "승패 미확정 경기 {{n}}건은 승패·승점에서 제외했습니다.",
+    "UNKNOWN_PLAYER": "명단에 없는 선수 번호가 있습니다: {{team}} #{{no}}",
+    "DUPLICATE_MATCH": "같은 경기로 보이는 파일이 여러 개입니다. 최신 파일을 사용합니다: {{files}}",
+    "PARSE_ERROR": "파일을 읽지 못했습니다: {{file}} ({{reason}})",
+    "RALLY_WITHOUT_SERVE": "서브 기록이 없는 랠리가 {{n}}개 있습니다.",
+    "UNKNOWN_VERSION": "알 수 없는 파일 버전({{version}})입니다. 일부 값이 틀릴 수 있습니다."
+  },
+  "admin": {
+    "title": "데이터 관리",
+    "driveFolder": "Drive 루트 폴더 ID",
+    "repo": "GitHub 저장소 (owner/repo)",
+    "branch": "브랜치",
+    "token": "GitHub 토큰",
+    "tokenSaved": "저장됨",
+    "signIn": "Google 로그인",
+    "preview": "업데이트 미리보기",
+    "run": "업데이트",
+    "rebuild": "전체 다시 만들기",
+    "rebuildConfirm": "모든 파일을 다시 처리합니다. 계속할까요?",
+    "added": "추가 {{n}}",
+    "changed": "변경 {{n}}",
+    "removed": "삭제 {{n}}",
+    "failed": "실패 {{n}}",
+    "progress": {
+      "download": "다운로드 {{done}}/{{total}}",
+      "compute": "계산 중",
+      "commit": "GitHub에 저장 중"
+    },
+    "done": "완료되었습니다. 약 1분 뒤 사이트에 반영됩니다.",
+    "viewCommit": "커밋 보기",
+    "noChanges": "바뀐 파일이 없습니다.",
+    "save": "저장",
+    "saved": "저장했습니다.",
+    "clearToken": "토큰 지우기",
+    "tokenMissing": "저장된 토큰 없음",
+    "tokenPlaceholder": "github_pat_… (저장 후 다시 표시되지 않음)",
+    "folderPlaceholder": "Drive 폴더 ID 또는 폴더 주소",
+    "clientIdMissing": "VITE_GOOGLE_CLIENT_ID 환경변수가 없습니다. 배포 설정에 Google 클라이언트 ID 를 넣어 주세요.",
+    "signedIn": "Google 로그인됨",
+    "signOut": "로그아웃",
+    "repoInvalid": "owner/repo 형식으로 입력하세요.",
+    "needSettings": "설정(폴더 ID·저장소·토큰)을 저장하고 Google 로그인을 해야 합니다.",
+    "unchanged": "그대로 {{n}}",
+    "file": "파일",
+    "competition": "대회",
+    "status": "상태",
+    "statusLabel": {
+      "added": "추가",
+      "changed": "변경",
+      "removed": "삭제",
+      "unchanged": "그대로"
+    },
+    "warnings": "경고 목록",
+    "noWarnings": "경고가 없습니다.",
+    "currentData": "현재 배포된 데이터 기준",
+    "lastRun": "방금 실행한 결과 기준",
+    "error": "실패했습니다: {{message}}",
+    "runConfirm": "추가 {{added}} · 변경 {{changed}} · 삭제 {{removed}} 을(를) 반영합니다. 계속할까요?",
+    "uploadProgress": "GitHub 업로드 {{done}}/{{total}}",
+    "working": "확인 중…"
+  },
+  "page": {
+    "empty": "준비 중인 화면입니다.",
+    "notFound": "페이지를 찾을 수 없습니다."
+  },
+  "info": {
+    "label": "설명 보기",
+    "what": "무엇",
+    "formula": "계산",
+    "read": "읽는 법"
+  },
+  "court": {
+    "label": "코트",
+    "legend": "범례",
+    "own": "우리 코트",
+    "opponent": "상대 코트",
+    "net": "네트",
+    "zone": "{{zone}}구역",
+    "count": "{{n}}회",
+    "blockers": "블로커 {{n}}명"
+  },
+  "match": {
+    "notFound": "경기를 찾을 수 없습니다.",
+    "team": "분석 팀",
+    "server": "서버",
+    "attacker": "공격수",
+    "combo": "콤비",
+    "weakest": "가장 약한 사이드아웃 로테이션: {{rot}} ({{pct}}%, {{won}}/{{n}})",
+    "weakTag": "약점",
+    "setScores": "세트별 점수"
+  },
+  "flow": {
+    "diff": "점수 차 (홈 − 원정)",
+    "rally": "{{score}} · {{team}} 득점",
+    "timeout": "타임아웃 · {{team}} · {{score}}",
+    "substitution": "교체 · {{team}} · #{{in}} 투입, #{{out}} 교대 · {{score}}",
+    "longestRun": "최장 연속득점: {{team}} {{n}}점 ({{from}} → {{to}})",
+    "legendTimeout": "▼ 타임아웃",
+    "legendSub": "◆ 교체"
+  },
+  "box": {
+    "n": "시도",
+    "ace": "에이스",
+    "err": "범실",
+    "eff": "효율",
+    "perfectPct": "완벽%",
+    "positivePct": "정확%",
+    "kill": "득점",
+    "blocked": "차단",
+    "killPct": "성공률",
+    "point": "득점",
+    "positive": "유효",
+    "successPct": "성공%",
+    "team": "팀"
+  },
+  "comp": {
+    "notFound": "대회를 찾을 수 없습니다.",
+    "matchOf": "{{date}} · {{home}} vs {{away}}",
+    "teamMetric": "지표",
+    "setsN": "{{n}}세트"
+  },
+  "standings": {
+    "rank": "순위",
+    "played": "경기",
+    "won": "승",
+    "lost": "패",
+    "points": "승점",
+    "sets": "세트 (딴/잃은)",
+    "setRatio": "세트득실률",
+    "score": "점수 (얻은/잃은)",
+    "pointRatio": "점수득실률"
+  },
+  "leader": {
+    "position": "포지션(추정)",
+    "attempts": "시도",
+    "empty": "조건에 맞는 선수가 없습니다.",
+    "top": "상위 {{n}}명",
+    "sets": "출전 세트"
+  },
+  "matchList": {
+    "date": "날짜",
+    "home": "홈",
+    "away": "원정",
+    "result": "세트",
+    "sets": "세트별 점수",
+    "view": "경기 보기 →",
+    "incomplete": "승패 미확정",
+    "selected": "선택됨"
+  },
+  "team": {
+    "pick": "팀",
+    "scope": "대회 범위",
+    "allCompetitions": "전체 대회",
+    "noMatches": "이 범위에 경기가 없습니다.",
+    "vsAvg": "대회 평균 {{v}}",
+    "above": "평균보다 높음",
+    "below": "평균보다 낮음",
+    "same": "평균과 같음",
+    "matches": "{{n}}경기",
+    "receiver": "리시버",
+    "loadingMatches": "경기 불러오는 중 {{done}}/{{total}}"
+  },
+  "player": {
+    "pick": "선수",
+    "choose": "팀과 선수를 고르세요.",
+    "view": "포지션 뷰",
+    "position": "포지션",
+    "notFound": "선수를 찾을 수 없습니다.",
+    "blockersN": "블로커 {{n}}명",
+    "blockers3": "블로커 3명 이상",
+    "noCombo": "콤비 없음"
+  }
+}

@@ -1,0 +1,60 @@
+/* 가로 스크롤은 표 안에서만 (docs/01 C-10) */
+.scroll {
+  overflow-x: auto;
+  margin: 0 -4px;
+}
+
+.table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: 6px 6px;
+  border-bottom: 1px solid var(--grid);
+  white-space: nowrap;
+}
+
+.table thead th {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.group {
+  text-align: center;
+  border-bottom: 1px solid var(--axis) !important;
+  border-left: 1px solid var(--grid);
+}
+
+.name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  text-align: left;
+  font-weight: 600;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.th {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.start {
+  border-left: 1px solid var(--grid);
+}
+
+.table tbody tr:hover td,
+.table tbody tr:hover th {
+  background: color-mix(in srgb, var(--grid) 50%, var(--surface));
+}

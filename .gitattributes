@@ -1,0 +1,4 @@
+# 줄바꿈은 LF 로 고정 (Prettier·CI 와 같게)
+* text=auto eol=lf
+*.png binary
+*.vsm binary

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+public/data-dev/
+__pycache__/
+*.pyc
+.env*
+!.env.example
+test-results/
+playwright-report/
+
+# 원본 vsm 은 저장소에 넣지 않는다 (docs/02 §6). 테스트 픽스처 1개만 예외
+2026 Friendlymatch/
+*.vsm
+!tests/fixtures/*.vsm

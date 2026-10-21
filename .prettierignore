@@ -1,0 +1,12 @@
+node_modules
+dist
+public/data
+public/data-dev
+reference
+docs
+tests/fixtures
+tests/golden
+2026 Friendlymatch
+volleyball-dashboard-kit
+package-lock.json
+*.md

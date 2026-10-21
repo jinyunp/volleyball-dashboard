@@ -1,0 +1,10 @@
+.value {
+  font-variant-numeric: tabular-nums;
+}
+
+.small {
+  color: var(--muted);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}

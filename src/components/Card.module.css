@@ -1,0 +1,82 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  grid-column: span 12;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.card[data-span='4'] {
+  grid-column: span 4;
+}
+.card[data-span='6'] {
+  grid-column: span 6;
+}
+.card[data-span='8'] {
+  grid-column: span 8;
+}
+
+/* 태블릿: 4칸 카드도 반 폭 (2열), 모바일: 1열 */
+@media (max-width: 1023px) {
+  .card[data-span='4'],
+  .card[data-span='8'] {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 767px) {
+  .card[data-span] {
+    grid-column: span 12;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chip {
+  padding: 1px 8px;
+  border: 1px solid var(--team-home);
+  border-radius: 99px;
+  color: var(--team-home);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.muted {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.desc {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.body {
+  margin-top: 12px;
+  min-width: 0;
+}

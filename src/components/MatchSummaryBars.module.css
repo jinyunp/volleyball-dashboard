@@ -1,0 +1,132 @@
+.root {
+  --label-w: 96px;
+  --value-w: 44px;
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.team {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.left {
+  text-align: right;
+}
+
+.right {
+  text-align: left;
+}
+
+.total {
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.headLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+/* 행: [막대(홈)] [값] [라벨] [값] [막대(원정)] */
+.row {
+  display: grid;
+  grid-template-columns: 1fr var(--value-w) var(--label-w) var(--value-w) 1fr;
+  align-items: center;
+  height: 28px;
+}
+
+.track {
+  display: flex;
+  justify-content: flex-end; /* 홈 막대는 오른쪽 끝(라벨 쪽)에서 왼쪽으로 자란다 */
+  height: 8px;
+  border-radius: 2px;
+  background: var(--grid);
+}
+
+.trackRight {
+  justify-content: flex-start; /* 원정 막대는 왼쪽 끝에서 오른쪽으로 */
+}
+
+.bar {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.barHome {
+  background: var(--team-home);
+}
+
+.barAway {
+  background: var(--team-away);
+}
+
+.value {
+  padding: 0 6px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.valueLeft {
+  text-align: right;
+}
+
+.bold {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: var(--ink);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 모바일: 막대 최대 길이만 줄인다 */
+@media (max-width: 767px) {
+  .root {
+    --label-w: 92px;
+    --value-w: 34px;
+  }
+  .row {
+    height: auto;
+    min-height: 28px;
+    padding: 2px 0;
+  }
+  .label {
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+  .value {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .total {
+    font-size: 20px;
+  }
+  .team {
+    font-size: 13px;
+  }
+}

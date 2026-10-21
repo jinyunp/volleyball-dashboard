@@ -1,0 +1,9 @@
+.title {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.note {
+  color: var(--muted);
+  margin: 0;
+}

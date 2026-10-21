@@ -1,0 +1,74 @@
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 10px 0;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.seg {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.seg button {
+  min-width: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.seg button:hover {
+  border-color: var(--axis);
+}
+
+.seg .on {
+  border-color: var(--team-home);
+  background: color-mix(in srgb, var(--team-home) 12%, var(--surface));
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.select {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.dash {
+  color: var(--muted);
+}
+
+.reset {
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--team-home);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배구 분석 대시보드 예시</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+:root{
+  color-scheme: light;
+  --page:#f9f9f7; --surface:#fcfcfb; --card:#ffffff;
+  --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
+  --home:#2a78d6; --away:#eb6834;
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --critical:#d03b3b; --neutral:#b9b8b0;
+  --accent-wash:#eef4fc; --tag:#f0efec;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --page:#0d0d0d; --surface:#1a1a19; --card:#1a1a19;
+    --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
+    --home:#3987e5; --away:#d95926; --neutral:#5a5955;
+    --accent-wash:#1c2738; --tag:#2c2c2a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0d0d0d; --surface:#1a1a19; --card:#1a1a19;
+  --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
+  --home:#3987e5; --away:#d95926; --neutral:#5a5955;
+  --accent-wash:#1c2738; --tag:#2c2c2a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--ring)}
+.bar{max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;margin-right:8px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:transparent;color:var(--ink2);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+nav button:hover{background:var(--tag)}
+nav button.on{background:var(--accent-wash);color:var(--ink);font-weight:600}
+.crumb{margin-left:auto;color:var(--muted);font-size:13px}
+main{max-width:1280px;margin:0 auto;padding:20px 16px 60px}
+.page{display:none}.page.on{display:block}
+h2{font-size:20px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:12px;padding:16px;min-width:0}
+.card h3{font-size:14px;margin:0 0 2px}
+.card .desc{color:var(--muted);font-size:12px;margin:0 0 10px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media (max-width:900px){.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+.tile .lab{color:var(--ink2);font-size:12px}
+.tile .val{font-size:26px;font-weight:700;margin-top:2px}
+.tile .note{color:var(--muted);font-size:12px}
+.chart{width:100%;height:280px}
+.chart.tall{height:340px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{color:var(--ink2);font-weight:600;font-size:12px}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+td{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.mock{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fdf1d6;color:#7a5200;margin-left:6px;vertical-align:middle}
+:root[data-theme="dark"] .mock{background:#3a2e10;color:#f5cf7a}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .mock{background:#3a2e10;color:#f5cf7a}}
+.real{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#e3f2e3;color:#0b5d0b;margin-left:6px;vertical-align:middle}
+:root[data-theme="dark"] .real{background:#16301a;color:#7fd97f}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .real{background:#16301a;color:#7fd97f}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;align-items:center}
+.filters label{font-size:12px;color:var(--ink2)}
+select,.seg button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--ring);border-radius:8px;padding:6px 10px}
+.seg{display:inline-flex;gap:0}
+.seg button{border-radius:0;cursor:pointer;margin-left:-1px}
+.seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button.on{background:var(--accent-wash);font-weight:600}
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.score .team{font-size:20px;font-weight:700}
+.score .big{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.sets{display:flex;gap:6px;flex-wrap:wrap}
+.sets span{background:var(--tag);border-radius:6px;padding:4px 8px;font-size:12px;font-variant-numeric:tabular-nums}
+.sets span b{font-weight:700}
+.pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;background:var(--tag);color:var(--ink2)}
+.insight{border-left:3px solid var(--home);background:var(--accent-wash);padding:10px 12px;border-radius:0 8px 8px 0;margin:0 0 8px;font-size:13px}
+.court-wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.court-wrap figure{margin:0;text-align:center}
+.court-wrap figcaption{font-size:12px;color:var(--ink2);margin-top:4px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);justify-content:center;margin-top:8px}
+.foot{color:var(--muted);font-size:12px;margin-top:24px}
+.icon{font-weight:700;margin-right:4px}
+#themeBtn{border:1px solid var(--ring);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">🏐 Volley Dashboard <span class="pill">예시</span></div>
+  <nav id="nav">
+    <button data-p="comp">대회</button>
+    <button data-p="match" class="on">경기</button>
+    <button data-p="team">팀</button>
+    <button data-p="player">선수</button>
+  </nav>
+  <div class="crumb" id="crumb"></div>
+  <button id="themeBtn" title="라이트/다크 전환">테마 전환</button>
+</div></header>
+
+<main>
+<!-- ================= 대회 ================= -->
+<section class="page" id="p-comp">
+  <h2>대회 대시보드 <span class="mock">예시 데이터</span></h2>
+  <p class="sub">파일이 1경기뿐이라 순위·랭킹은 가상 값입니다. 경기 목록의 46번 경기만 실제 데이터이며, 클릭하면 경기 화면으로 이동합니다.</p>
+  <div class="grid">
+    <div class="card tile c3"><div class="lab">분석된 경기</div><div class="val">48</div><div class="note">vsm 파일 48개 (예시)</div></div>
+    <div class="card tile c3"><div class="lab">참가 팀</div><div class="val">6</div><div class="note">팀 코드 기준 자동 식별</div></div>
+    <div class="card tile c3"><div class="lab">경기당 평균 세트</div><div class="val">3.8</div><div class="note">풀세트 비율 21%</div></div>
+    <div class="card tile c3"><div class="lab">리그 평균 사이드아웃%</div><div class="val">64.2%</div><div class="note">브레이크% 35.8</div></div>
+
+    <div class="card c7"><h3>순위표</h3><p class="desc">승패 → 승점 → 세트 득실률 순 정렬</p>
+      <div class="scroll"><table id="standings"></table></div></div>
+    <div class="card c5"><h3>팀 랭킹 · 사이드아웃% vs 브레이크%</h3><p class="desc">오른쪽 위일수록 강팀. 점의 크기 = 승수</p>
+      <div class="chart" id="c-comp-scatter"></div></div>
+
+    <div class="card c6"><h3>득점 리더보드</h3><p class="desc">포지션 필터: <select id="lbPos"><option value="">전체</option><option>OH</option><option>OP</option><option>MB</option></select></p>
+      <div class="chart" id="c-comp-leader"></div></div>
+    <div class="card c6"><h3>경기 목록</h3><p class="desc">행을 클릭하면 경기 대시보드로 이동</p>
+      <div class="scroll"><table id="matchList"></table></div></div>
+  </div>
+</section>
+
+<!-- ================= 경기 ================= -->
+<section class="page on" id="p-match">
+  <h2>경기 대시보드 <span class="real">실제 데이터</span></h2>
+  <p class="sub" id="matchSub"></p>
+  <div class="grid">
+    <div class="card c12"><div class="score" id="scoreboard"></div></div>
+
+    <div class="card c12"><h3>경기 승리확률 곡선</h3>
+      <p class="desc">세트 스코어·랠리 점수·서브권 기준 마르코프 모델(홈 기준). 점 크기 = 그 랠리의 승리확률 변동폭(승부처). 파라미터는 이 경기 사이드아웃/브레이크% 사용</p>
+      <div class="chart tall" id="c-wp"></div>
+      <div id="wpTop"></div></div>
+
+    <div class="card c8"><h3>세트별 점수 흐름</h3>
+      <p class="desc">점수차(홈−원정)의 랠리별 추이. ▼ 타임아웃, ◆ 교체</p>
+      <div class="filters" style="margin:0 0 6px"><div class="seg" id="setSeg"></div></div>
+      <div class="chart" id="c-flow"></div></div>
+    <div class="card c4"><h3>득점 원천</h3><p class="desc">각 팀 득점이 어디서 나왔나</p>
+      <div class="chart" id="c-src"></div></div>
+
+    <div class="card c6"><h3>팀 비교 박스스코어</h3><p class="desc">효율 = (득점 − 범실 − 차단) ÷ 시도</p>
+      <div class="scroll"><table id="teamCmp"></table></div></div>
+    <div class="card c6"><h3>로테이션별 사이드아웃% / 브레이크%</h3>
+      <p class="desc">세터 위치(P1~P6) 기준. 막대 위 숫자는 시도 수</p>
+      <div class="filters" style="margin:0 0 6px"><div class="seg" id="rotSeg"></div></div>
+      <div class="chart" id="c-rot"></div></div>
+
+    <div class="card c7"><h3>랠리 체인 · 리시브 → 1차 공격 → 사이드아웃</h3>
+      <p class="desc">리시브 질이 최종 득점까지 어떻게 이어지는지</p>
+      <div class="filters" style="margin:0 0 6px"><div class="seg" id="chainSeg"></div></div>
+      <div class="chart tall" id="c-chain"></div></div>
+    <div class="card c5"><h3>리시브 질별 기대값</h3><p class="desc">이 표가 득점 기대값(Expected Point) 모델의 기초</p>
+      <div class="scroll"><table id="chainTbl"></table></div>
+      <p class="desc" style="margin-top:10px">예: 홈팀은 리시브 #일 때 사이드아웃 기대값이 R-일 때보다 약 0.2점 높음</p></div>
+
+    <div class="card c6"><h3>런(3연속 이상 득점) 분석</h3><p class="desc">누가 서브할 때, 상대 어느 로테이션이 막혔는지, 어떻게 끊겼는지</p>
+      <div class="scroll"><table id="runTbl"></table></div></div>
+    <div class="card c6"><h3>타임아웃 효과</h3>
+      <p class="desc">직전 상대 연속득점, 타임아웃 후 첫 랠리와 3랠리 득실. 표본이 작아 대회 누적으로 판단 필요</p>
+      <div class="scroll"><table id="toTbl"></table></div>
+      <div id="toInsight" style="margin-top:10px"></div></div>
+
+    <div class="card c12"><h3>선수 박스스코어</h3><p class="desc">선수 이름을 클릭하면 선수 대시보드로 이동</p>
+      <div class="filters" style="margin:0 0 6px"><div class="seg" id="boxSeg"></div></div>
+      <div class="scroll"><table id="boxTbl"></table></div></div>
+  </div>
+</section>
+
+<!-- ================= 팀 ================= -->
+<section class="page" id="p-team">
+  <h2>팀 대시보드</h2>
+  <p class="sub">세터 배분·리시버 분석은 이 경기 실제 데이터, 경기별 추이는 여러 경기가 필요해 예시 데이터입니다.</p>
+  <div class="filters"><label>팀</label><div class="seg" id="teamSeg"></div></div>
+  <div class="grid">
+    <div class="card tile c3"><div class="lab">공격 효율</div><div class="val" id="tk1"></div><div class="note" id="tk1n"></div></div>
+    <div class="card tile c3"><div class="lab">리시브 정확도 (#+)</div><div class="val" id="tk2"></div><div class="note" id="tk2n"></div></div>
+    <div class="card tile c3"><div class="lab">사이드아웃%</div><div class="val" id="tk3"></div><div class="note" id="tk3n"></div></div>
+    <div class="card tile c3"><div class="lab">브레이크%</div><div class="val" id="tk4"></div><div class="note" id="tk4n"></div></div>
+
+    <div class="card c7"><h3>세터 배분 · 리시브 질별 <span class="real">실제</span></h3>
+      <p class="desc">상황별로 세터가 어디로 올렸나(비율). 상대 스카우팅의 핵심</p>
+      <div class="chart tall" id="c-dist"></div></div>
+    <div class="card c5"><h3>세터 예측 가능성 <span class="real">실제</span></h3>
+      <p class="desc">배분의 엔트로피를 0~100으로 환산. 높을수록 읽기 어려운 세터</p>
+      <div id="entropy"></div></div>
+
+    <div class="card c6"><h3>리시버별 리시브 <span class="real">실제</span></h3><p class="desc">시도 · 완벽(#)% · 정확도(#+)% · 범실</p>
+      <div class="chart" id="c-recv"></div></div>
+    <div class="card c6"><h3>경기별 KPI 추이 <span class="mock">예시 데이터</span></h3><p class="desc">공격 효율과 리시브 정확도 — 같은 % 단위라 한 축 사용</p>
+      <div class="chart" id="c-trend"></div></div>
+
+    <div class="card c12"><h3>자동 인사이트 <span class="real">실제</span></h3><p class="desc">데이터에서 규칙 기반으로 생성한 문장 (향후 기능 예시)</p>
+      <div id="teamInsight"></div></div>
+  </div>
+</section>
+
+<!-- ================= 선수 ================= -->
+<section class="page" id="p-player">
+  <h2>선수 대시보드 <span class="real">실제 데이터</span></h2>
+  <p class="sub">팀과 선수를 고르면 이 경기 기준 기록과 코트 맵이 바뀝니다.</p>
+  <div class="filters"><label>팀</label><div class="seg" id="pTeamSeg"></div><label>선수</label><select id="pSel"></select></div>
+  <div class="grid">
+    <div class="card tile c3"><div class="lab">득점</div><div class="val" id="pk1"></div><div class="note" id="pk1n"></div></div>
+    <div class="card tile c3"><div class="lab">공격 성공률 / 효율</div><div class="val" id="pk2"></div><div class="note" id="pk2n"></div></div>
+    <div class="card tile c3"><div class="lab">리시브 정확도</div><div class="val" id="pk3"></div><div class="note" id="pk3n"></div></div>
+    <div class="card tile c3"><div class="lab">서브</div><div class="val" id="pk4"></div><div class="note" id="pk4n"></div></div>
+
+    <div class="card c8"><h3>공격 방향 · 서브 코스 맵</h3>
+      <p class="desc">아래쪽이 자기 코트, 위쪽이 상대 코트. 세부구역 위치는 근사치</p>
+      <div class="court-wrap"><figure><div id="attCourt"></div><figcaption>공격 방향</figcaption></figure>
+        <figure><div id="srvCourt"></div><figcaption>서브 코스</figcaption></figure></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--good)"></span><span class="icon">✓</span>득점(#)</span>
+        <span><span class="dot" style="background:var(--neutral)"></span>연결(+ ! -)</span>
+        <span><span class="dot" style="background:var(--serious)"></span><span class="icon">▣</span>차단(/)</span>
+        <span><span class="dot" style="background:var(--critical)"></span><span class="icon">✕</span>범실(=)</span>
+      </div></div>
+    <div class="card c4"><h3>블로커 수별 공격 성공률</h3><p class="desc">블로커가 붙을수록 얼마나 떨어지나. 막대 옆 숫자는 시도 수</p>
+      <div class="chart" id="c-blk"></div></div>
+
+    <div class="card c6"><h3>콤비별 공격</h3><p class="desc">공격 콤비 코드별 시도·득점</p>
+      <div class="scroll"><table id="comboTbl"></table></div></div>
+    <div class="card c6"><h3>포지션별 맞춤 뷰</h3><p class="desc">포지션에 따라 보여줄 지표를 바꾸는 규칙(예시)</p>
+      <div id="posView"></div></div>
+  </div>
+</section>
+
+<p class="foot" id="foot"></p>
+</main>
+
+<script>
+const D = {"meta": {"date": "2026-10-09T06:30:00.000Z", "home": "HYUNDAI", "away": "TIANJIN", "home_short": "HYU", "away_short": "TIA", "sets": [[18, 25], [25, 16], [25, 23], [19, 25]], "rallies": 176}, "team_stats": {"home": {"serve": {"n": 87, "ace": 3, "err": 9, "eff": -6.9}, "rec": {"n": 68, "perf": 27.9, "pos": 44.1, "err": 5}, "att": {"n": 97, "kill": 44, "err": 8, "blk": 16, "kp": 45.4, "eff": 20.6}, "block": 8, "dig": 46, "pts": 55}, "away": {"serve": {"n": 89, "ace": 4, "err": 21, "eff": -19.1}, "rec": {"n": 78, "perf": 16.7, "pos": 38.5, "err": 4}, "att": {"n": 109, "kill": 50, "err": 11, "blk": 8, "kp": 45.9, "eff": 28.4}, "block": 16, "dig": 41, "pts": 70}}, "players": {"home": [{"no": 16, "name": "Leyva Leonardo", "pos": "OH", "serve": {"n": 9, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 18, "perf": 33.3, "pos": 44.4, "err": 2}, "att": {"n": 24, "kill": 18, "err": 2, "blk": 0, "kp": 75.0, "eff": 66.7}, "block": 1, "dig": 5, "pts": 19}, {"no": 12, "name": "Hong Dongseon", "pos": "OH", "serve": {"n": 20, "ace": 1, "err": 1, "eff": 0.0}, "rec": {"n": 11, "perf": 18.2, "pos": 27.3, "err": 3}, "att": {"n": 30, "kill": 7, "err": 2, "blk": 9, "kp": 23.3, "eff": -13.3}, "block": 1, "dig": 4, "pts": 9}, {"no": 6, "name": "Kim Myeonggwan", "pos": "S", "serve": {"n": 11, "ace": 0, "err": 3, "eff": -27.3}, "rec": {"n": 0, "perf": 0.0, "pos": 0.0, "err": 0}, "att": {"n": 17, "kill": 7, "err": 3, "blk": 4, "kp": 41.2, "eff": 0.0}, "block": 1, "dig": 9, "pts": 8}, {"no": 11, "name": "Choi Minho", "pos": "MB", "serve": {"n": 15, "ace": 0, "err": 2, "eff": -13.3}, "rec": {"n": 4, "perf": 25.0, "pos": 75.0, "err": 0}, "att": {"n": 5, "kill": 3, "err": 0, "blk": 1, "kp": 60.0, "eff": 40.0}, "block": 4, "dig": 3, "pts": 7}, {"no": 10, "name": "Kim Jinyoung", "pos": "MB", "serve": {"n": 10, "ace": 1, "err": 1, "eff": 0.0}, "rec": {"n": 0, "perf": 0.0, "pos": 0.0, "err": 0}, "att": {"n": 7, "kill": 4, "err": 0, "blk": 1, "kp": 57.1, "eff": 42.9}, "block": 0, "dig": 1, "pts": 5}, {"no": 23, "name": "Lee Seungjun", "pos": "OH", "serve": {"n": 3, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 4, "perf": 25.0, "pos": 25.0, "err": 0}, "att": {"n": 9, "kill": 3, "err": 0, "blk": 1, "kp": 33.3, "eff": 22.2}, "block": 1, "dig": 1, "pts": 4}, {"no": 33, "name": "Bae Junsol", "pos": "S", "serve": {"n": 5, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 0, "perf": 0.0, "pos": 0.0, "err": 0}, "att": {"n": 2, "kill": 1, "err": 1, "blk": 0, "kp": 50.0, "eff": 0.0}, "block": 0, "dig": 4, "pts": 1}, {"no": 20, "name": "Lee Junhyeop", "pos": "S", "serve": {"n": 10, "ace": 1, "err": 2, "eff": -10.0}, "rec": {"n": 0, "perf": 0.0, "pos": 0.0, "err": 0}, "att": {"n": 0, "kill": 0, "err": 0, "blk": 0, "kp": 0.0, "eff": 0.0}, "block": 0, "dig": 6, "pts": 1}, {"no": 71, "name": "Song Wongeun", "pos": "MB", "serve": {"n": 4, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 1, "perf": 100.0, "pos": 100.0, "err": 0}, "att": {"n": 3, "kill": 1, "err": 0, "blk": 0, "kp": 33.3, "eff": 33.3}, "block": 0, "dig": 1, "pts": 1}, {"no": 67, "name": "Jang Ahsung", "pos": "L", "serve": {"n": 0, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 5, "perf": 20.0, "pos": 40.0, "err": 0}, "att": {"n": 0, "kill": 0, "err": 0, "blk": 0, "kp": 0.0, "eff": 0.0}, "block": 0, "dig": 3, "pts": 0}, {"no": 56, "name": "Lee Siwoo", "pos": "OH", "serve": {"n": 0, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 6, "perf": 16.7, "pos": 16.7, "err": 0}, "att": {"n": 0, "kill": 0, "err": 0, "blk": 0, "kp": 0.0, "eff": 0.0}, "block": 0, "dig": 2, "pts": 0}, {"no": 14, "name": "Oh Eunyeol", "pos": "L", "serve": {"n": 0, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 19, "perf": 31.6, "pos": 57.9, "err": 0}, "att": {"n": 0, "kill": 0, "err": 0, "blk": 0, "kp": 0.0, "eff": 0.0}, "block": 0, "dig": 7, "pts": 0}], "away": [{"no": 21, "name": "Lin Junnan", "pos": "OH", "serve": {"n": 10, "ace": 0, "err": 2, "eff": -20.0}, "rec": {"n": 28, "perf": 14.3, "pos": 42.9, "err": 1}, "att": {"n": 32, "kill": 10, "err": 3, "blk": 4, "kp": 31.2, "eff": 9.4}, "block": 1, "dig": 2, "pts": 11}, {"no": 4, "name": "Yuan Dangyi", "pos": "OH", "serve": {"n": 8, "ace": 1, "err": 1, "eff": 0.0}, "rec": {"n": 20, "perf": 30.0, "pos": 45.0, "err": 1}, "att": {"n": 15, "kill": 8, "err": 3, "blk": 0, "kp": 53.3, "eff": 33.3}, "block": 2, "dig": 6, "pts": 11}, {"no": 2, "name": "Zhai Haonan", "pos": "OP", "serve": {"n": 8, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 0, "perf": 0.0, "pos": 0.0, "err": 0}, "att": {"n": 16, "kill": 8, "err": 2, "blk": 2, "kp": 50.0, "eff": 25.0}, "block": 1, "dig": 4, "pts": 9}, {"no": 20, "name": "Kuai Yanrui", "pos": "OH", "serve": {"n": 6, "ace": 0, "err": 4, "eff": -66.7}, "rec": {"n": 17, "perf": 11.8, "pos": 23.5, "err": 2}, "att": {"n": 15, "kill": 9, "err": 1, "blk": 0, "kp": 60.0, "eff": 53.3}, "block": 0, "dig": 3, "pts": 9}, {"no": 14, "name": "Jin Dongchen", "pos": "MB", "serve": {"n": 10, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 2, "perf": 0.0, "pos": 50.0, "err": 0}, "att": {"n": 7, "kill": 1, "err": 1, "blk": 1, "kp": 14.3, "eff": -14.3}, "block": 7, "dig": 4, "pts": 8}, {"no": 1, "name": "Yin Jixun", "pos": "MB", "serve": {"n": 4, "ace": 0, "err": 2, "eff": -50.0}, "rec": {"n": 2, "perf": 0.0, "pos": 50.0, "err": 0}, "att": {"n": 8, "kill": 6, "err": 0, "blk": 0, "kp": 75.0, "eff": 75.0}, "block": 1, "dig": 1, "pts": 7}, {"no": 24, "name": "Zhang Jinfu", "pos": "OP", "serve": {"n": 9, "ace": 1, "err": 3, "eff": -22.2}, "rec": {"n": 0, "perf": 0.0, "pos": 0.0, "err": 0}, "att": {"n": 9, "kill": 4, "err": 1, "blk": 1, "kp": 44.4, "eff": 22.2}, "block": 2, "dig": 1, "pts": 7}, {"no": 15, "name": "Han Wenhao", "pos": "S", "serve": {"n": 9, "ace": 2, "err": 2, "eff": 0.0}, "rec": {"n": 0, "perf": 0.0, "pos": 0.0, "err": 0}, "att": {"n": 1, "kill": 0, "err": 0, "blk": 0, "kp": 0.0, "eff": 0.0}, "block": 1, "dig": 2, "pts": 3}, {"no": 7, "name": "Chen Longhai", "pos": "MB", "serve": {"n": 8, "ace": 0, "err": 1, "eff": -12.5}, "rec": {"n": 0, "perf": 0.0, "pos": 0.0, "err": 0}, "att": {"n": 3, "kill": 2, "err": 0, "blk": 0, "kp": 66.7, "eff": 66.7}, "block": 0, "dig": 0, "pts": 2}, {"no": 16, "name": "Bai Haochen", "pos": "MB", "serve": {"n": 11, "ace": 0, "err": 2, "eff": -18.2}, "rec": {"n": 1, "perf": 0.0, "pos": 100.0, "err": 0}, "att": {"n": 1, "kill": 1, "err": 0, "blk": 0, "kp": 100.0, "eff": 100.0}, "block": 1, "dig": 0, "pts": 2}, {"no": 9, "name": "Wang Zhanhao", "pos": "S", "serve": {"n": 6, "ace": 0, "err": 4, "eff": -66.7}, "rec": {"n": 0, "perf": 0.0, "pos": 0.0, "err": 0}, "att": {"n": 2, "kill": 1, "err": 0, "blk": 0, "kp": 50.0, "eff": 50.0}, "block": 0, "dig": 6, "pts": 1}, {"no": 11, "name": "Yi Tenglong", "pos": "L", "serve": {"n": 0, "ace": 0, "err": 0, "eff": 0.0}, "rec": {"n": 8, "perf": 12.5, "pos": 25.0, "err": 0}, "att": {"n": 0, "kill": 0, "err": 0, "blk": 0, "kp": 0.0, "eff": 0.0}, "block": 0, "dig": 12, "pts": 0}]}, "src": {"home": {"상대 범실": 32, "공격": 44, "블로킹": 8, "서브": 3}, "away": {"공격": 50, "상대 범실": 19, "블로킹": 16, "서브": 4}}, "rot": {"home": [{"rot": 1, "so_n": 19, "so": 63.2, "bp_n": 15, "bp": 33.3}, {"rot": 2, "so_n": 14, "so": 64.3, "bp_n": 14, "bp": 35.7}, {"rot": 3, "so_n": 15, "so": 60.0, "bp_n": 11, "bp": 18.2}, {"rot": 4, "so_n": 12, "so": 83.3, "bp_n": 12, "bp": 16.7}, {"rot": 5, "so_n": 14, "so": 71.4, "bp_n": 15, "bp": 26.7}, {"rot": 6, "so_n": 15, "so": 73.3, "bp_n": 20, "bp": 40.0}], "away": [{"rot": 1, "so_n": 16, "so": 62.5, "bp_n": 15, "bp": 40.0}, {"rot": 2, "so_n": 10, "so": 80.0, "bp_n": 11, "bp": 27.3}, {"rot": 3, "so_n": 9, "so": 88.9, "bp_n": 12, "bp": 25.0}, {"rot": 4, "so_n": 12, "so": 83.3, "bp_n": 17, "bp": 35.3}, {"rot": 5, "so_n": 22, "so": 54.5, "bp_n": 22, "bp": 45.5}, {"rot": 6, "so_n": 18, "so": 72.2, "bp_n": 12, "bp": 0.0}]}, "SO": {"home": 0.6853932584269663, "away": 0.7011494252873564}, "BP": {"home": 0.2988505747126437, "away": 0.3146067415730337}, "q0": 0.45011780202769264, "wp": [{"set": 1, "x": "1S 0:0", "wp": 40.2, "lev": 0}, {"set": 1, "x": "1S 0:1", "wp": 38.9, "lev": 4.5}, {"set": 1, "x": "1S 0:2", "wp": 35.9, "lev": 4.3}, {"set": 1, "x": "1S 1:2", "wp": 37.1, "lev": 4.0}, {"set": 1, "x": "1S 1:3", "wp": 35.8, "lev": 4.4}, {"set": 1, "x": "1S 1:4", "wp": 33.0, "lev": 4.0}, {"set": 1, "x": "1S 1:5", "wp": 30.7, "lev": 3.5}, {"set": 1, "x": "1S 2:5", "wp": 31.6, "lev": 2.8}, {"set": 1, "x": "1S 2:6", "wp": 30.5, "lev": 3.5}, {"set": 1, "x": "1S 2:7", "wp": 28.5, "lev": 2.9}, {"set": 1, "x": "1S 3:7", "wp": 29.2, "lev": 2.2}, {"set": 1, "x": "1S 3:8", "wp": 28.4, "lev": 2.9}, {"set": 1, "x": "1S 4:8", "wp": 29.0, "lev": 2.1}, {"set": 1, "x": "1S 5:8", "wp": 31.0, "lev": 2.9}, {"set": 1, "x": "1S 5:9", "wp": 29.9, "lev": 3.7}, {"set": 1, "x": "1S 6:9", "wp": 30.8, "lev": 2.9}, {"set": 1, "x": "1S 6:10", "wp": 29.7, "lev": 3.7}, {"set": 1, "x": "1S 7:10", "wp": 30.6, "lev": 2.9}, {"set": 1, "x": "1S 7:11", "wp": 29.5, "lev": 3.8}, {"set": 1, "x": "1S 7:12", "wp": 27.6, "lev": 2.8}, {"set": 1, "x": "1S 7:13", "wp": 26.2, "lev": 2.0}, {"set": 1, "x": "1S 8:13", "wp": 26.6, "lev": 1.2}, {"set": 1, "x": "1S 8:14", "wp": 26.0, "lev": 1.9}, {"set": 1, "x": "1S 9:14", "wp": 26.4, "lev": 1.2}, {"set": 1, "x": "1S 9:15", "wp": 25.9, "lev": 1.8}, {"set": 1, "x": "1S 9:16", "wp": 25.1, "lev": 1.1}, {"set": 1, "x": "1S 10:16", "wp": 25.3, "lev": 0.5}, {"set": 1, "x": "1S 10:17", "wp": 25.0, "lev": 1.0}, {"set": 1, "x": "1S 11:17", "wp": 25.2, "lev": 0.5}, {"set": 1, "x": "1S 11:18", "wp": 24.9, "lev": 0.9}, {"set": 1, "x": "1S 11:19", "wp": 24.6, "lev": 0.4}, {"set": 1, "x": "1S 12:19", "wp": 24.7, "lev": 0.1}, {"set": 1, "x": "1S 13:19", "wp": 24.9, "lev": 0.3}, {"set": 1, "x": "1S 13:20", "wp": 24.7, "lev": 0.6}, {"set": 1, "x": "1S 14:20", "wp": 24.8, "lev": 0.2}, {"set": 1, "x": "1S 14:21", "wp": 24.6, "lev": 0.5}, {"set": 1, "x": "1S 14:22", "wp": 24.5, "lev": 0.1}, {"set": 1, "x": "1S 14:23", "wp": 24.5, "lev": 0.0}, {"set": 1, "x": "1S 15:23", "wp": 24.5, "lev": 0.0}, {"set": 1, "x": "1S 16:23", "wp": 24.5, "lev": 0.0}, {"set": 1, "x": "1S 17:23", "wp": 24.5, "lev": 0.0}, {"set": 1, "x": "1S 17:24", "wp": 24.5, "lev": 0.1}, {"set": 1, "x": "1S 18:24", "wp": 24.5, "lev": 0.0}, {"set": 1, "x": "1S 18:25", "wp": 24.5, "lev": 0.0}, {"set": 2, "x": "2S 0:0", "wp": 25.3, "lev": 0}, {"set": 2, "x": "2S 1:0", "wp": 26.6, "lev": 4.1}, {"set": 2, "x": "2S 1:1", "wp": 25.4, "lev": 4.2}, {"set": 2, "x": "2S 2:1", "wp": 26.7, "lev": 4.2}, {"set": 2, "x": "2S 3:1", "wp": 29.7, "lev": 4.3}, {"set": 2, "x": "2S 4:1", "wp": 32.6, "lev": 4.1}, {"set": 2, "x": "2S 5:1", "wp": 35.2, "lev": 3.8}, {"set": 2, "x": "2S 5:2", "wp": 34.2, "lev": 3.2}, {"set": 2, "x": "2S 6:2", "wp": 35.4, "lev": 3.8}, {"set": 2, "x": "2S 6:3", "wp": 34.5, "lev": 3.2}, {"set": 2, "x": "2S 7:3", "wp": 35.7, "lev": 3.8}, {"set": 2, "x": "2S 7:4", "wp": 34.7, "lev": 3.2}, {"set": 2, "x": "2S 8:4", "wp": 35.9, "lev": 3.9}, {"set": 2, "x": "2S 9:4", "wp": 38.2, "lev": 3.3}, {"set": 2, "x": "2S 9:5", "wp": 37.5, "lev": 2.5}, {"set": 2, "x": "2S 10:5", "wp": 38.5, "lev": 3.3}, {"set": 2, "x": "2S 11:5", "wp": 40.2, "lev": 2.5}, {"set": 2, "x": "2S 12:5", "wp": 41.4, "lev": 1.7}, {"set": 2, "x": "2S 12:6", "wp": 41.1, "lev": 1.1}, {"set": 2, "x": "2S 13:6", "wp": 41.6, "lev": 1.7}, {"set": 2, "x": "2S 13:7", "wp": 41.3, "lev": 1.0}, {"set": 2, "x": "2S 14:7", "wp": 41.8, "lev": 1.6}, {"set": 2, "x": "2S 14:8", "wp": 41.5, "lev": 0.9}, {"set": 2, "x": "2S 15:8", "wp": 42.0, "lev": 1.5}, {"set": 2, "x": "2S 16:8", "wp": 42.6, "lev": 0.8}, {"set": 2, "x": "2S 16:9", "wp": 42.4, "lev": 0.4}, {"set": 2, "x": "2S 17:9", "wp": 42.7, "lev": 0.7}, {"set": 2, "x": "2S 17:10", "wp": 42.6, "lev": 0.3}, {"set": 2, "x": "2S 18:10", "wp": 42.8, "lev": 0.6}, {"set": 2, "x": "2S 18:11", "wp": 42.7, "lev": 0.3}, {"set": 2, "x": "2S 19:11", "wp": 42.9, "lev": 0.5}, {"set": 2, "x": "2S 20:11", "wp": 43.0, "lev": 0.2}, {"set": 2, "x": "2S 20:12", "wp": 43.0, "lev": 0.1}, {"set": 2, "x": "2S 21:12", "wp": 43.0, "lev": 0.1}, {"set": 2, "x": "2S 21:13", "wp": 43.0, "lev": 0.0}, {"set": 2, "x": "2S 22:13", "wp": 43.0, "lev": 0.1}, {"set": 2, "x": "2S 22:14", "wp": 43.0, "lev": 0.0}, {"set": 2, "x": "2S 23:14", "wp": 43.0, "lev": 0.0}, {"set": 2, "x": "2S 23:15", "wp": 43.0, "lev": 0.0}, {"set": 2, "x": "2S 23:16", "wp": 43.0, "lev": 0.0}, {"set": 2, "x": "2S 24:16", "wp": 43.0, "lev": 0.1}, {"set": 2, "x": "2S 25:16", "wp": 43.0, "lev": 0.0}, {"set": 3, "x": "3S 0:0", "wp": 41.9, "lev": 0}, {"set": 3, "x": "3S 1:0", "wp": 46.1, "lev": 6.1}, {"set": 3, "x": "3S 2:0", "wp": 50.5, "lev": 6.2}, {"set": 3, "x": "3S 2:1", "wp": 48.7, "lev": 5.9}, {"set": 3, "x": "3S 2:2", "wp": 44.4, "lev": 6.3}, {"set": 3, "x": "3S 2:3", "wp": 40.0, "lev": 6.3}, {"set": 3, "x": "3S 3:3", "wp": 41.9, "lev": 6.1}, {"set": 3, "x": "3S 3:4", "wp": 40.0, "lev": 6.5}, {"set": 3, "x": "3S 3:5", "wp": 35.7, "lev": 6.2}, {"set": 3, "x": "3S 4:5", "wp": 37.5, "lev": 5.6}, {"set": 3, "x": "3S 5:5", "wp": 42.0, "lev": 6.4}, {"set": 3, "x": "3S 5:6", "wp": 39.9, "lev": 6.8}, {"set": 3, "x": "3S 6:6", "wp": 42.0, "lev": 6.5}, {"set": 3, "x": "3S 6:7", "wp": 39.9, "lev": 7.0}, {"set": 3, "x": "3S 6:8", "wp": 35.3, "lev": 6.7}, {"set": 3, "x": "3S 7:8", "wp": 37.2, "lev": 6.0}, {"set": 3, "x": "3S 7:9", "wp": 35.1, "lev": 6.9}, {"set": 3, "x": "3S 8:9", "wp": 37.1, "lev": 6.1}, {"set": 3, "x": "3S 8:10", "wp": 34.9, "lev": 7.1}, {"set": 3, "x": "3S 9:10", "wp": 36.9, "lev": 6.3}, {"set": 3, "x": "3S 9:11", "wp": 34.7, "lev": 7.3}, {"set": 3, "x": "3S 10:11", "wp": 36.8, "lev": 6.4}, {"set": 3, "x": "3S 11:11", "wp": 42.0, "lev": 7.5}, {"set": 3, "x": "3S 12:11", "wp": 47.8, "lev": 8.2}, {"set": 3, "x": "3S 13:11", "wp": 53.6, "lev": 8.2}, {"set": 3, "x": "3S 13:12", "wp": 51.3, "lev": 7.5}, {"set": 3, "x": "3S 13:13", "wp": 45.5, "lev": 8.5}, {"set": 3, "x": "3S 14:13", "wp": 48.3, "lev": 8.9}, {"set": 3, "x": "3S 14:14", "wp": 45.6, "lev": 8.9}, {"set": 3, "x": "3S 15:14", "wp": 48.5, "lev": 9.3}, {"set": 3, "x": "3S 15:15", "wp": 45.8, "lev": 9.3}, {"set": 3, "x": "3S 16:15", "wp": 48.8, "lev": 9.8}, {"set": 3, "x": "3S 16:16", "wp": 45.9, "lev": 9.7}, {"set": 3, "x": "3S 17:16", "wp": 49.2, "lev": 10.3}, {"set": 3, "x": "3S 18:16", "wp": 56.3, "lev": 10.2}, {"set": 3, "x": "3S 18:17", "wp": 53.8, "lev": 8.6}, {"set": 3, "x": "3S 19:17", "wp": 57.2, "lev": 10.8}, {"set": 3, "x": "3S 19:18", "wp": 54.5, "lev": 8.9}, {"set": 3, "x": "3S 20:18", "wp": 58.1, "lev": 11.5}, {"set": 3, "x": "3S 20:19", "wp": 55.4, "lev": 9.1}, {"set": 3, "x": "3S 21:19", "wp": 59.3, "lev": 12.4}, {"set": 3, "x": "3S 21:20", "wp": 56.6, "lev": 9.2}, {"set": 3, "x": "3S 22:20", "wp": 60.8, "lev": 13.4}, {"set": 3, "x": "3S 22:21", "wp": 58.1, "lev": 9.1}, {"set": 3, "x": "3S 23:21", "wp": 62.7, "lev": 14.8}, {"set": 3, "x": "3S 23:22", "wp": 60.2, "lev": 8.7}, {"set": 3, "x": "3S 24:22", "wp": 65.5, "lev": 17.0}, {"set": 3, "x": "3S 24:23", "wp": 63.5, "lev": 6.9}, {"set": 3, "x": "3S 25:23", "wp": 70.3, "lev": 21.8}, {"set": 4, "x": "4S 0:0", "wp": 71.6, "lev": 0}, {"set": 4, "x": "4S 1:0", "wp": 73.7, "lev": 6.6}, {"set": 4, "x": "4S 1:1", "wp": 71.7, "lev": 6.7}, {"set": 4, "x": "4S 2:1", "wp": 73.8, "lev": 6.8}, {"set": 4, "x": "4S 2:2", "wp": 71.8, "lev": 6.8}, {"set": 4, "x": "4S 2:3", "wp": 67.0, "lev": 6.9}, {"set": 4, "x": "4S 3:3", "wp": 69.1, "lev": 6.6}, {"set": 4, "x": "4S 3:4", "wp": 67.0, "lev": 7.1}, {"set": 4, "x": "4S 4:4", "wp": 69.1, "lev": 6.8}, {"set": 4, "x": "4S 4:5", "wp": 67.0, "lev": 7.2}, {"set": 4, "x": "4S 4:6", "wp": 62.2, "lev": 6.9}, {"set": 4, "x": "4S 4:7", "wp": 57.9, "lev": 6.3}, {"set": 4, "x": "4S 5:7", "wp": 59.6, "lev": 5.3}, {"set": 4, "x": "4S 5:8", "wp": 57.7, "lev": 6.4}, {"set": 4, "x": "4S 5:9", "wp": 54.0, "lev": 5.4}, {"set": 4, "x": "4S 5:10", "wp": 51.1, "lev": 4.2}, {"set": 4, "x": "4S 5:11", "wp": 49.1, "lev": 3.0}, {"set": 4, "x": "4S 5:12", "wp": 47.7, "lev": 2.0}, {"set": 4, "x": "4S 6:12", "wp": 48.1, "lev": 1.2}, {"set": 4, "x": "4S 6:13", "wp": 47.5, "lev": 1.9}, {"set": 4, "x": "4S 7:13", "wp": 47.8, "lev": 1.1}, {"set": 4, "x": "4S 8:13", "wp": 49.1, "lev": 1.8}, {"set": 4, "x": "4S 8:14", "wp": 48.3, "lev": 2.8}, {"set": 4, "x": "4S 9:14", "wp": 48.8, "lev": 1.7}, {"set": 4, "x": "4S 9:15", "wp": 48.0, "lev": 2.7}, {"set": 4, "x": "4S 9:16", "wp": 46.9, "lev": 1.6}, {"set": 4, "x": "4S 10:16", "wp": 47.2, "lev": 0.8}, {"set": 4, "x": "4S 11:16", "wp": 48.2, "lev": 1.4}, {"set": 4, "x": "4S 11:17", "wp": 47.5, "lev": 2.4}, {"set": 4, "x": "4S 12:17", "wp": 47.9, "lev": 1.3}, {"set": 4, "x": "4S 12:18", "wp": 47.2, "lev": 2.2}, {"set": 4, "x": "4S 12:19", "wp": 46.5, "lev": 1.1}, {"set": 4, "x": "4S 12:20", "wp": 46.2, "lev": 0.4}, {"set": 4, "x": "4S 12:21", "wp": 46.1, "lev": 0.1}, {"set": 4, "x": "4S 13:21", "wp": 46.1, "lev": 0.0}, {"set": 4, "x": "4S 14:21", "wp": 46.1, "lev": 0.1}, {"set": 4, "x": "4S 15:21", "wp": 46.3, "lev": 0.2}, {"set": 4, "x": "4S 15:22", "wp": 46.1, "lev": 0.5}, {"set": 4, "x": "4S 15:23", "wp": 46.1, "lev": 0.1}, {"set": 4, "x": "4S 16:23", "wp": 46.1, "lev": 0.0}, {"set": 4, "x": "4S 16:24", "wp": 46.0, "lev": 0.1}, {"set": 4, "x": "4S 17:24", "wp": 46.0, "lev": 0.0}, {"set": 4, "x": "4S 18:24", "wp": 46.1, "lev": 0.0}, {"set": 4, "x": "4S 19:24", "wp": 46.1, "lev": 0.1}, {"set": 4, "x": "4S 19:25", "wp": 46.0, "lev": 0.2}], "runs": [{"set": 1, "team": "away", "len": 3, "from": [1, 2], "to": [1, 5], "server": 2, "opp_rot": 6, "ended": {"how": "상대 범실", "to": true}, "i0": 4, "i1": 6}, {"set": 1, "team": "away", "len": 3, "from": [7, 10], "to": [7, 13], "server": 7, "opp_rot": 1, "ended": {"how": "상대 범실", "to": false}, "i0": 18, "i1": 20}, {"set": 1, "team": "away", "len": 3, "from": [14, 20], "to": [14, 23], "server": 7, "opp_rot": 1, "ended": {"how": "상대 범실", "to": false}, "i0": 35, "i1": 37}, {"set": 1, "team": "home", "len": 3, "from": [14, 23], "to": [17, 23], "server": 12, "opp_rot": 5, "ended": {"how": "공격 득점", "to": false}, "i0": 38, "i1": 40}, {"set": 2, "team": "home", "len": 4, "from": [1, 1], "to": [5, 1], "server": 11, "opp_rot": 5, "ended": {"how": "공격 득점", "to": true}, "i0": 3, "i1": 6}, {"set": 2, "team": "home", "len": 3, "from": [9, 5], "to": [12, 5], "server": 20, "opp_rot": 1, "ended": {"how": "상대 범실", "to": false}, "i0": 15, "i1": 17}, {"set": 3, "team": "away", "len": 3, "from": [2, 0], "to": [2, 3], "server": 14, "opp_rot": 1, "ended": {"how": "상대 범실", "to": false}, "i0": 3, "i1": 5}, {"set": 3, "team": "home", "len": 4, "from": [9, 11], "to": [13, 11], "server": 12, "opp_rot": 5, "ended": {"how": "공격 득점", "to": true}, "i0": 21, "i1": 24}, {"set": 4, "team": "away", "len": 3, "from": [4, 4], "to": [4, 7], "server": 16, "opp_rot": 3, "ended": {"how": "상대 범실", "to": true}, "i0": 9, "i1": 11}, {"set": 4, "team": "away", "len": 5, "from": [5, 7], "to": [5, 12], "server": 15, "opp_rot": 2, "ended": {"how": "공격 득점", "to": false}, "i0": 13, "i1": 17}, {"set": 4, "team": "away", "len": 4, "from": [12, 17], "to": [12, 21], "server": 16, "opp_rot": 3, "ended": {"how": "상대 범실", "to": false}, "i0": 30, "i1": 33}, {"set": 4, "team": "home", "len": 3, "from": [12, 21], "to": [15, 21], "server": 71, "opp_rot": 5, "ended": {"how": "상대 범실", "to": false}, "i0": 34, "i1": 36}, {"set": 4, "team": "home", "len": 3, "from": [16, 24], "to": [19, 24], "server": 12, "opp_rot": 6, "ended": {"how": "상대 범실", "to": false}, "i0": 41, "i1": 43}], "tos": [{"set": 1, "team": "home", "score": [1, 5], "opp_run": 3, "next1": true, "next3": -1}, {"set": 1, "team": "home", "score": [9, 16], "opp_run": 2, "next1": true, "next3": 1}, {"set": 2, "team": "away", "score": [5, 1], "opp_run": 4, "next1": true, "next3": 1}, {"set": 2, "team": "away", "score": [20, 11], "opp_run": 2, "next1": true, "next3": 1}, {"set": 3, "team": "away", "score": [13, 11], "opp_run": 4, "next1": true, "next3": 1}, {"set": 3, "team": "away", "score": [18, 16], "opp_run": 2, "next1": true, "next3": 1}, {"set": 4, "team": "home", "score": [4, 7], "opp_run": 3, "next1": true, "next3": -1}, {"set": 4, "team": "home", "score": [9, 16], "opp_run": 2, "next1": true, "next3": 1}], "chain": {"home": [{"source": "R- 나쁨", "target": "1차공격 연결", "value": 4}, {"source": "1차공격 연결", "target": "사이드아웃 실패", "value": 7}, {"source": "R! 보통", "target": "1차공격 연결", "value": 7}, {"source": "R# 완벽", "target": "1차공격 범실", "value": 3}, {"source": "1차공격 범실", "target": "사이드아웃 실패", "value": 6}, {"source": "R- 나쁨", "target": "1차공격 득점", "value": 6}, {"source": "1차공격 득점", "target": "사이드아웃 성공", "value": 30}, {"source": "R# 완벽", "target": "1차공격 연결", "value": 3}, {"source": "1차공격 연결", "target": "사이드아웃 성공", "value": 9}, {"source": "R- 나쁨", "target": "공격 없음", "value": 2}, {"source": "공격 없음", "target": "사이드아웃 성공", "value": 1}, {"source": "R- 나쁨", "target": "1차공격 차단됨", "value": 5}, {"source": "1차공격 차단됨", "target": "사이드아웃 실패", "value": 8}, {"source": "R+ 좋음", "target": "1차공격 범실", "value": 1}, {"source": "R! 보통", "target": "1차공격 득점", "value": 5}, {"source": "R= 범실", "target": "공격 없음", "value": 4}, {"source": "공격 없음", "target": "사이드아웃 실패", "value": 7}, {"source": "R# 완벽", "target": "1차공격 득점", "value": 13}, {"source": "R+ 좋음", "target": "1차공격 득점", "value": 6}, {"source": "R+ 좋음", "target": "1차공격 차단됨", "value": 2}, {"source": "R! 보통", "target": "1차공격 범실", "value": 2}, {"source": "R/ 오버패스", "target": "공격 없음", "value": 1}, {"source": "R+ 좋음", "target": "1차공격 연결", "value": 2}, {"source": "R! 보통", "target": "공격 없음", "value": 1}, {"source": "R! 보통", "target": "1차공격 차단됨", "value": 1}], "away": [{"source": "R! 보통", "target": "1차공격 득점", "value": 13}, {"source": "1차공격 득점", "target": "사이드아웃 성공", "value": 33}, {"source": "R# 완벽", "target": "1차공격 득점", "value": 10}, {"source": "R! 보통", "target": "1차공격 연결", "value": 11}, {"source": "1차공격 연결", "target": "사이드아웃 실패", "value": 11}, {"source": "R# 완벽", "target": "1차공격 연결", "value": 3}, {"source": "1차공격 연결", "target": "사이드아웃 성공", "value": 18}, {"source": "R+ 좋음", "target": "1차공격 득점", "value": 8}, {"source": "R- 나쁨", "target": "1차공격 차단됨", "value": 3}, {"source": "1차공격 차단됨", "target": "사이드아웃 실패", "value": 4}, {"source": "R= 범실", "target": "공격 없음", "value": 3}, {"source": "공격 없음", "target": "사이드아웃 실패", "value": 6}, {"source": "R! 보통", "target": "1차공격 범실", "value": 2}, {"source": "1차공격 범실", "target": "사이드아웃 실패", "value": 5}, {"source": "R+ 좋음", "target": "1차공격 범실", "value": 3}, {"source": "R- 나쁨", "target": "공격 없음", "value": 3}, {"source": "R+ 좋음", "target": "1차공격 연결", "value": 5}, {"source": "R- 나쁨", "target": "1차공격 연결", "value": 10}, {"source": "공격 없음", "target": "사이드아웃 성공", "value": 1}, {"source": "R/ 오버패스", "target": "공격 없음", "value": 1}, {"source": "R- 나쁨", "target": "1차공격 득점", "value": 2}, {"source": "R+ 좋음", "target": "1차공격 차단됨", "value": 1}]}, "chain_tbl": {"home": [{"q": "R# 완벽", "n": 19, "so": 73.7, "kill": 68.4, "quick": 26.3}, {"q": "R+ 좋음", "n": 11, "so": 72.7, "kill": 54.5, "quick": 18.2}, {"q": "R! 보통", "n": 16, "so": 56.2, "kill": 33.3, "quick": 26.7}, {"q": "R- 나쁨", "n": 17, "so": 52.9, "kill": 40.0, "quick": 0.0}, {"q": "R/ 오버패스", "n": 1, "so": 0.0, "kill": 0.0, "quick": 0.0}, {"q": "R= 범실", "n": 4, "so": 0.0, "kill": 0.0, "quick": 0.0}], "away": [{"q": "R# 완벽", "n": 13, "so": 92.3, "kill": 76.9, "quick": 23.1}, {"q": "R+ 좋음", "n": 17, "so": 70.6, "kill": 47.1, "quick": 17.6}, {"q": "R! 보통", "n": 26, "so": 73.1, "kill": 50.0, "quick": 26.9}, {"q": "R- 나쁨", "n": 18, "so": 50.0, "kill": 13.3, "quick": 0.0}, {"q": "R/ 오버패스", "n": 1, "so": 0.0, "kill": 0.0, "quick": 0.0}, {"q": "R= 범실", "n": 3, "so": 0.0, "kill": 0.0, "quick": 0.0}]}, "dist": {"home": {"리시브 !/-": {"레프트": 22, "라이트": 5, "센터(속공)": 5, "파이프": 1}, "전체": {"레프트": 55, "라이트": 23, "센터(속공)": 14, "파이프": 6, "세터 공격": 2}, "리시브 #/+": {"라이트": 8, "센터(속공)": 7, "레프트": 12, "파이프": 1, "세터 공격": 2}, "트랜지션": {"파이프": 4, "레프트": 21, "라이트": 10, "센터(속공)": 2}}, "away": {"리시브 !/-": {"센터(속공)": 7, "파이프": 3, "라이트": 7, "레프트": 22, "세터 공격": 1}, "전체": {"센터(속공)": 18, "레프트": 55, "라이트": 22, "파이프": 7, "세터 공격": 2}, "트랜지션": {"레프트": 17, "라이트": 11, "센터(속공)": 5, "파이프": 1}, "리시브 #/+": {"센터(속공)": 6, "라이트": 4, "레프트": 16, "세터 공격": 1, "파이프": 3}}}, "pmaps": {"home": {"33": {"att": [[3, null, 8, "C", "#", "PP", 0], [3, null, 3, "B", "=", "PP", 0]], "srv": [[1, null, 5, "A", "!"], [6, null, 5, "B", "-"], [6, null, 5, "D", "-"], [6, null, 5, "A", "+"], [6, null, 5, "D", "-"]], "rec": []}, "67": {"att": [], "srv": [], "rec": [[1, "C", "-"], [6, "A", "-"], [6, "A", "#"], [1, "D", "+"], [5, "A", "-"]]}, "12": {"att": [[4, "C", 5, "C", "-", "PS", 2], [4, "C", 5, "B", "-", "PS", 3], [4, "C", 2, "B", "!", "PA", 2], [4, "C", 8, "B", "#", "PA", 2], [4, "C", 7, "C", "-", "PA", 2], [8, null, 1, "A", "#", "PB", 0], [4, "C", 1, "A", "#", "PS", 2], [4, "C", 7, "C", "!", "PA", 2], [4, "C", 5, "D", "#", "PS", 3], [4, "C", 7, "D", "#", "PA", 2], [4, "C", 7, "D", "-", "PA", 2], [4, "C", 2, "D", "!", "PA", 1], [3, null, 4, "A", "/", "P3", 3], [4, "C", 5, "C", "/", "PA", 1], [4, "C", 1, "D", "=", "PA", 1], [4, "C", 7, "A", "#", "PA", 1], [4, "C", 5, "B", "/", "PS", 3], [4, "C", 1, "B", "-", "PA", 2], [4, "C", 5, "A", "#", "PS", 3], [4, "C", 2, "D", "!", "PA", 2], [4, "C", 5, "C", "/", "PA", 2], [4, "C", 7, "C", "/", "PA", 2], [4, "C", 2, "A", "/", "PS", 3], [4, "C", 5, "C", "/", "PS", 3], [4, "C", 7, "C", "!", "PA", 2], [4, "C", 2, "D", "=", "PA", 2], [4, "C", 7, "D", "/", "PA", 2], [4, "C", 5, "D", "!", "PS", 3], [4, "C", 7, "D", "!", "PA", 2], [4, "C", 8, "D", "/", "PA", 2]], "srv": [[1, null, 5, "C", "-"], [1, null, 5, "A", "!"], [1, null, 5, "D", "#"], [1, null, 8, "C", "!"], [1, null, 6, "B", "-"], [1, null, 5, "C", "!"], [1, null, 7, "A", "!"], [1, null, 1, "A", "!"], [1, null, 5, "C", "="], [1, null, 7, "A", "-"], [1, null, 5, "C", "-"], [1, null, 8, "D", "+"], [1, null, 5, "A", "-"], [1, null, 5, "D", "+"], [1, null, 7, "B", "+"], [1, null, 6, "B", "+"], [1, null, 5, "A", "-"], [1, null, 6, "A", "+"], [1, null, 9, "A", "+"], [1, null, 5, "B", "!"]], "rec": [[5, "A", "+"], [5, "B", "!"], [1, "D", "#"], [1, "A", "#"], [5, "A", "!"], [7, "D", "!"], [5, "B", "="], [6, "D", "-"], [5, "D", "!"], [5, "D", "="], [5, "A", "="]]}, "16": {"att": [[4, "C", 5, "C", "-", "PA", 2], [4, "C", 1, "B", "#", "PS", 3], [4, "C", 1, "B", "-", "PS", 3], [4, "C", 7, "D", "#", "PS", 3], [8, "C", 5, "C", "#", "PX", 2], [4, "C", 7, "C", "-", "PA", 1], [4, "C", 7, "D", "#", "PA", 2], [4, "C", 7, "B", "#", "PA", 4], [4, "C", 7, "C", "#", "PA", 1], [4, "C", 7, "C", "#", "PA", 2], [4, "C", 7, "B", "#", "PA", 1], [8, "C", 6, "C", "#", "PX", 0], [4, "C", 7, "C", "#", "PA", 2], [4, "C", 1, "A", "#", "PA", 1], [4, "C", 7, "C", "=", "PA", 3], [8, "C", 5, "B", "#", "PX", 3], [9, "B", 6, "A", "#", "PC", 2], [4, "C", 5, "C", "#", "PS", 3], [4, "C", 7, "C", "#", "PA", 1], [4, "C", 7, "C", "#", "PA", 2], [4, "C", 1, "D", "-", "PA", 2], [4, "C", 7, "C", "=", "PA", 2], [8, "C", 8, "A", "#", "PX", 0], [4, "C", 6, "A", "#", "PA", 1]], "srv": [[1, null, 6, "D", "!"], [1, null, 6, "A", "-"], [1, null, 6, "A", "!"], [1, null, 5, "D", "+"], [1, null, 5, "D", "!"], [1, null, 5, "A", "+"], [1, null, 6, "D", "!"], [1, null, 5, "A", "+"], [1, null, 5, "A", "!"]], "rec": [[5, "B", "!"], [5, "C", "#"], [5, "D", "-"], [5, "C", "#"], [5, "D", "-"], [5, "D", "-"], [6, "D", "-"], [6, "D", "+"], [6, "D", "!"], [5, "D", "!"], [5, "D", "="], [5, "D", "-"], [5, "C", "#"], [6, "D", "#"], [5, "C", "/"], [5, "D", "#"], [5, "A", "+"], [5, "B", "#"]]}, "6": {"att": [[2, "B", 6, "D", "=", "PJ", 1], [2, "B", 5, "D", "/", "PK", 3], [2, "B", 5, "C", "=", "PJ", 2], [2, "B", 9, "B", "/", "PJ", 2], [9, "B", 5, "B", "=", "PC", 2], [2, "B", 9, "B", "#", "PJ", 1], [2, "B", 6, "A", "/", "PJ", 1], [2, "B", 9, "B", "-", "PK", 4], [9, "B", 5, "A", "!", "PN", 2], [2, "B", 9, "D", "#", "PJ", 1], [2, "B", 4, "B", "#", "PJ", 4], [2, "B", 4, "C", "!", "PJ", 4], [9, "B", 6, "A", "#", "PC", 0], [2, "B", 6, "D", "#", "PK", 2], [9, "B", 5, "A", "#", "PN", 2], [8, null, 6, "D", "/", "PB", 3], [2, "B", 1, "A", "#", "PK", 2]], "srv": [[1, null, 8, "C", "="], [6, null, 6, "D", "+"], [1, null, 6, "A", "-"], [6, null, 6, "D", "-"], [6, null, 5, "A", "-"], [1, null, 5, "B", "="], [1, null, 9, "A", "="], [1, null, 1, "C", "-"], [1, null, 6, "C", "+"], [1, null, 5, "B", "-"], [1, null, 5, "A", "-"]], "rec": []}, "11": {"att": [[3, "B", 7, "B", "#", "PW", 2], [3, "B", 7, "B", "#", "PW", 1], [3, null, 6, "C", "/", "P1", 1], [3, "B", 4, "A", "-", "PW", 2], [3, "C", 1, "B", "#", "PE", 1]], "srv": [[5, null, 5, "B", "!"], [5, null, 6, "A", "-"], [5, null, 5, "A", "="], [5, null, 5, "C", "-"], [5, null, 5, "C", "!"], [5, null, 8, "C", "+"], [5, null, 6, "C", "-"], [5, null, 8, "C", "-"], [5, null, 1, "B", "="], [5, null, 6, "B", "!"], [5, null, 6, "D", "-"], [5, null, 6, "B", "-"], [5, null, 5, "B", "-"], [5, null, 6, "A", "!"], [5, null, 8, "A", "+"]], "rec": [[7, "D", "#"], [7, "D", "-"], [7, "D", "+"], [7, "C", "+"]]}, "10": {"att": [[4, "B", 9, "B", "-", "PQ", 2], [3, null, 3, "A", "-", "P1", 1], [4, "B", 9, "D", "#", "PQ", 4], [4, "B", 8, "D", "/", "PQ", 1], [4, "B", 1, "D", "#", "PQ", 1], [3, "C", 9, "A", "#", "PE", 2], [3, "B", 5, "B", "#", "PW", 0]], "srv": [[1, null, 5, "C", "!"], [1, null, 5, "C", "+"], [1, null, 5, "C", "!"], [5, null, 5, "B", "+"], [1, null, 5, "B", "-"], [5, null, 5, "C", "!"], [5, null, 5, "A", "-"], [1, null, 5, "B", "#"], [5, null, 5, "C", "+"], [1, null, 5, "C", "="]], "rec": []}, "23": {"att": [[2, "B", 5, "A", "#", "PJ", 2], [9, "B", 6, "A", "#", "PC", 2], [9, "B", 1, "D", "-", "PC", 2], [9, "B", 5, "D", "-", "PN", 2], [9, "B", 5, "A", "-", "PC", 2], [4, "C", 2, "B", "!", "PA", 2], [4, "C", 2, "B", "!", "PA", 2], [4, "C", 5, "C", "/", "PS", 3], [4, "C", 5, "A", "#", "PS", 3]], "srv": [[1, null, 1, "B", "-"], [1, null, 6, "A", "!"], [1, null, 6, "A", "-"]], "rec": [[1, "A", "#"], [6, "A", "-"], [5, "D", "-"], [5, "C", "!"]]}, "56": {"att": [], "srv": [], "rec": [[1, "C", "#"], [8, "D", "-"], [1, "A", "!"], [1, "B", "!"], [9, "A", "-"], [1, "A", "-"]]}, "14": {"att": [], "srv": [], "rec": [[6, "D", "!"], [5, "A", "#"], [5, "B", "+"], [5, "A", "!"], [6, "A", "+"], [5, "B", "!"], [6, "D", "#"], [8, "D", "!"], [6, "A", "+"], [6, "D", "!"], [6, "D", "!"], [8, "A", "+"], [6, "C", "#"], [6, "D", "+"], [6, "B", "#"], [5, "A", "#"], [1, "D", "-"], [6, "D", "#"], [6, "D", "-"]]}, "20": {"att": [], "srv": [[1, null, 6, "D", "+"], [1, null, 5, "A", "/"], [1, null, 8, "A", "-"], [1, null, 6, "D", "!"], [1, null, 6, "A", "!"], [1, null, 1, "A", "#"], [1, null, 1, "C", "!"], [1, null, 1, "D", "!"], [1, null, 6, "B", "="], [1, null, 1, "B", "="]], "rec": []}, "71": {"att": [[2, "C", 9, "D", "!", "PU", 1], [3, "C", 7, "C", "#", "PE", 1], [3, "B", 9, "A", "+", "PW", 2]], "srv": [[5, null, 6, "C", "!"], [5, null, 5, "C", "!"], [5, null, 7, "D", "-"], [5, null, 5, "B", "-"]], "rec": [[6, "C", "#"]]}}, "away": {"11": {"att": [], "srv": [], "rec": [[5, "A", "!"], [8, "C", "-"], [6, "B", "!"], [8, "D", "-"], [6, "A", "!"], [5, "A", "#"], [6, "A", "+"], [6, "A", "-"]]}, "7": {"att": [[3, "B", 7, "A", "#", "PW", 1], [3, "B", 8, "B", "-", "PW", 1], [4, "B", 8, "C", "#", "PQ", 2]], "srv": [[5, null, 1, "C", "+"], [5, null, 6, "A", "="], [5, null, 6, "D", "+"], [5, null, 6, "D", "-"], [5, null, 6, "D", "!"], [5, null, 5, "A", "+"], [5, null, 5, "A", "-"], [5, null, 6, "D", "!"]], "rec": []}, "4": {"att": [[4, "C", 2, "A", "#", "PA", 2], [4, "C", 7, "D", "#", "PS", 2], [8, "C", 3, "A", "-", "PX", 2], [4, "C", 7, "C", "=", "PA", 4], [4, "C", 7, "D", "#", "PA", 2], [4, "C", 7, "D", "-", "PA", 2], [4, "C", 7, "C", "#", "PA", 4], [4, "C", 5, "D", "=", "PA", 2], [4, "C", 7, "D", "=", "PA", 1], [4, "C", 7, "C", "-", "PA", 4], [4, "C", 8, "B", "#", "PS", 2], [4, "C", 7, "D", "#", "PA", 2], [4, "C", 7, "C", "#", "PA", 4], [4, "C", 5, "D", "#", "PA", 2], [4, "C", 7, "A", "+", "PA", 1]], "srv": [[1, null, 5, "C", "-"], [6, null, 5, "D", "+"], [6, null, 5, "D", "#"], [6, null, 6, "A", "-"], [6, null, 1, "D", "-"], [1, null, 1, "A", "-"], [6, null, 5, "A", "!"], [6, null, 5, "C", "="]], "rec": [[5, "C", "#"], [5, "B", "!"], [6, "D", "!"], [6, "A", "#"], [5, "B", "+"], [5, "A", "!"], [1, "B", "#"], [6, "A", "!"], [5, "D", "#"], [5, "D", "="], [5, "C", "!"], [5, "C", "+"], [5, "C", "!"], [5, "B", "#"], [6, "D", "-"], [8, "A", "#"], [7, "A", "!"], [6, "D", "!"], [6, "A", "!"], [5, "A", "+"]]}, "1": {"att": [[4, "B", 7, "A", "#", "PQ", 0], [4, "B", 9, "D", "#", "PQ", 0], [4, "B", 8, "A", "#", "PQ", 1], [4, "B", 5, "D", "#", "PQ", 4], [3, "B", 9, "A", "#", "PW", 4], [4, "B", 7, "A", "+", "PQ", 2], [4, "B", 7, "B", "-", "PQ", 1], [4, "B", 9, "A", "#", "PQ", 1]], "srv": [[5, null, 5, "D", "+"], [5, null, 5, "D", "+"], [5, null, 1, "D", "="], [5, null, 7, "A", "="]], "rec": [[8, "C", "!"], [8, "C", "+"]]}, "2": {"att": [[9, "B", 5, "A", "/", "PC", 2], [9, "B", 6, "A", "-", "PC", 2], [2, "B", 9, "B", "#", "PJ", 2], [2, "B", 5, "C", "#", "PJ", 2], [9, "B", 6, "A", "#", "PC", 2], [2, "B", 4, "D", "+", "PJ", 2], [4, "C", 7, "D", "/", "PS", 3], [2, "B", 5, "C", "=", "PJ", 2], [2, "B", 9, "B", "#", "PJ", 2], [9, "B", 8, "C", "+", "PN", 2], [9, "B", 1, "C", "#", "PC", 4], [9, "B", 6, "C", "#", "PC", 2], [9, "B", 6, "A", "#", "PC", 1], [2, "B", 9, "A", "!", "PJ", 2], [2, "B", 5, "C", "=", "PJ", 2], [2, "B", 9, "A", "#", "PJ", 2]], "srv": [[1, null, 5, "B", "!"], [1, null, 5, "C", "-"], [6, null, 5, "D", "+"], [1, null, 5, "D", "!"], [5, null, 5, "A", "-"], [1, null, 5, "A", "!"], [1, null, 5, "C", "-"], [1, null, 1, "A", "-"]], "rec": []}, "21": {"att": [[4, "C", 5, "D", "#", "PA", 2], [4, "C", 5, "C", "#", "PA", 2], [8, "C", 5, "A", "!", "PX", 4], [4, "C", 2, "B", "!", "PA", 2], [4, "C", 1, "B", "#", "PA", 2], [4, "C", 7, "D", "#", "PA", 2], [4, "C", 5, "A", "+", "PA", 2], [4, "C", 5, "C", "/", "PA", 2], [8, "C", 3, "A", "-", "PX", 1], [8, "C", 1, "C", "=", "PX", 1], [4, "C", 5, "D", "/", "PS", 3], [4, "C", 1, "A", "=", "PS", 2], [4, "C", 7, "D", "-", "PS", 2], [4, "C", 9, "B", "-", "PA", 2], [4, "C", 7, "C", "=", "PA", 2], [4, "C", 5, "B", "+", "PA", 1], [4, "C", 2, "C", "!", "PA", 2], [4, "C", 5, "A", "-", "PS", 0], [4, "C", 2, "B", "-", "PA", 2], [4, "C", 5, "A", "/", "PS", 2], [4, "C", 1, "C", "#", "PA", 1], [4, "C", 5, "A", "#", "PA", 2], [4, "C", 1, "D", "+", "PA", 2], [4, "C", 5, "C", "#", "PA", 2], [4, "C", 6, "B", "#", "PS", 2], [4, "C", 9, "C", "-", "PS", 3], [4, "C", 1, "A", "+", "PS", 3], [4, "C", 1, "A", "#", "PA", 2], [4, null, 3, "A", "-", "PD", 1], [4, "C", 8, "D", "/", "PA", 2], [4, "C", 1, "D", "-", "PS", 0], [4, "C", 1, "A", "#", "PA", 2]], "srv": [[1, null, 6, "A", "+"], [1, null, 1, "D", "-"], [1, null, 5, "B", "!"], [1, null, 6, "A", "-"], [1, null, 5, "D", "="], [1, null, 9, "A", "="], [1, null, 8, "A", "-"], [1, null, 5, "A", "-"], [1, null, 6, "D", "+"], [1, null, 6, "C", "-"]], "rec": [[5, "C", "!"], [6, "A", "#"], [5, "C", "-"], [5, "C", "!"], [6, "B", "+"], [6, "C", "+"], [6, "D", "-"], [5, "D", "-"], [5, "B", "-"], [5, "A", "/"], [6, "A", "+"], [6, "D", "#"], [5, "D", "!"], [5, "C", "!"], [1, "A", "!"], [5, "A", "-"], [6, "D", "!"], [5, "C", "+"], [5, "D", "-"], [5, "B", "+"], [1, "C", "+"], [5, "A", "!"], [6, "C", "!"], [5, "B", "#"], [5, "A", "+"], [5, "B", "#"], [5, "D", "+"], [5, "B", "!"]]}, "9": {"att": [[3, null, 3, "D", "#", "PP", 0], [3, null, 4, "B", "-", "P1", 0]], "srv": [[6, null, 5, "C", "="], [6, null, 1, "C", "-"], [6, null, 6, "C", "="], [6, null, 7, "D", "-"], [6, null, 1, "B", "="], [6, null, 5, "A", "="]], "rec": []}, "14": {"att": [[4, "B", 7, "A", "#", "PQ", 2], [4, "B", 8, "A", "-", "PQ", 1], [3, "B", 3, "C", "!", "PW", 4], [3, "B", 3, "A", "!", "PW", 1], [3, null, 3, null, "!", "P3", 2], [4, "B", 8, "A", "=", "PQ", 2], [4, "B", 5, "C", "/", "PQ", 1]], "srv": [[5, null, 5, "B", "-"], [5, null, 5, "B", "!"], [5, null, 6, "D", "-"], [5, null, 7, "D", "+"], [5, null, 6, "D", "-"], [5, null, 8, "D", "!"], [5, null, 7, "D", "!"], [5, null, 6, "C", "-"], [5, null, 7, "C", "-"], [5, null, 5, "D", "+"]], "rec": [[7, "B", "-"], [7, "D", "+"]]}, "15": {"att": [[3, null, 5, "C", "-", "PP", 0]], "srv": [[1, null, 8, "D", "+"], [1, null, 6, "C", "="], [1, null, 1, "D", "+"], [1, null, 5, "D", "#"], [1, null, 6, "A", "+"], [1, null, 5, "A", "#"], [1, null, 6, "D", "-"], [1, null, 6, "D", "+"], [1, null, 5, "B", "="]], "rec": []}, "20": {"att": [[8, null, 1, "D", "-", "PB", 2], [8, "C", 5, "A", "#", "PX", 2], [4, "C", 6, "C", "#", "PA", 2], [4, "C", 1, "B", "#", "PA", 2], [4, null, 7, "A", "!", "PD", 1], [8, "C", 1, "A", "=", "PX", 1], [3, null, 8, "A", "#", "P3", 0], [4, "C", 7, "D", "!", "PS", 3], [3, null, 3, "B", "-", "P3", 0], [4, "C", 5, "D", "#", "PA", 2], [4, "C", 5, "B", "#", "PA", 2], [4, "C", 6, "C", "#", "PA", 2], [4, "C", 2, "B", "-", "PS", 2], [4, null, 7, "A", "#", "PD", 1], [4, "C", 1, "B", "#", "PA", 4]], "srv": [[6, null, 7, "D", "-"], [6, null, 6, "A", "="], [6, null, 1, "A", "="], [6, null, 6, "B", "-"], [6, null, 6, "D", "="], [6, null, 9, "D", "="]], "rec": [[1, "A", "="], [1, "C", "!"], [1, "D", "!"], [6, "D", "#"], [5, "A", "+"], [5, "A", "+"], [6, "B", "#"], [5, "A", "-"], [5, "B", "="], [5, "C", "-"], [6, "A", "!"], [6, "C", "-"], [5, "A", "-"], [6, "B", "-"], [8, "A", "-"], [5, "C", "!"], [9, "A", "-"]]}, "24": {"att": [[2, "B", 5, "A", "-", "PJ", 2], [3, null, 1, "C", "-", "P3", 1], [2, "B", 5, "D", "-", "PJ", 1], [2, "B", 1, "B", "#", "PJ", 2], [2, "B", 9, "A", "=", "PJ", 2], [2, "B", 4, "C", "#", "PK", 4], [3, null, 7, "A", "#", "P3", 1], [2, "B", 1, "C", "/", "PK", 2], [2, "C", 9, "C", "#", "PH", 0]], "srv": [[1, null, 6, "A", "-"], [1, null, 6, "D", "!"], [1, null, 6, "D", "!"], [1, null, 6, "B", "="], [1, null, 6, "D", "-"], [1, null, 5, "B", "#"], [1, null, 1, "B", "="], [1, null, 5, "C", "!"], [1, null, 5, "D", "="]], "rec": []}, "16": {"att": [[3, "C", 9, "B", "#", "PE", 1]], "srv": [[5, null, 5, "C", "/"], [5, null, 5, "D", "-"], [5, null, 5, "D", "="], [5, null, 5, "B", "-"], [5, null, 5, "A", "-"], [5, null, 5, "D", "!"], [5, null, 5, "C", "="], [5, null, 1, "A", "!"], [5, null, 1, "B", "!"], [5, null, 9, "A", "+"], [5, null, 1, "A", "+"]], "rec": [[7, "A", "+"]]}}}, "blk": {"home": {"12": {"2": {"n": 17, "kp": 17.6}, "3": {"n": 8, "kp": 25.0}, "0": {"n": 1, "kp": 100.0}, "1": {"n": 4, "kp": 25.0}}, "16": {"2": {"n": 9, "kp": 66.7}, "3": {"n": 7, "kp": 71.4}, "1": {"n": 6, "kp": 83.3}, "0": {"n": 2, "kp": 100.0}}, "6": {"1": {"n": 4, "kp": 50.0}, "3": {"n": 5, "kp": 20.0}, "2": {"n": 7, "kp": 42.9}, "0": {"n": 1, "kp": 100.0}}, "10": {"2": {"n": 2, "kp": 50.0}, "1": {"n": 3, "kp": 33.3}, "3": {"n": 1, "kp": 100.0}, "0": {"n": 1, "kp": 100.0}}, "23": {"2": {"n": 7, "kp": 28.6}, "3": {"n": 2, "kp": 50.0}}, "11": {"2": {"n": 2, "kp": 50.0}, "1": {"n": 3, "kp": 66.7}}, "33": {"0": {"n": 2, "kp": 50.0}}, "71": {"1": {"n": 2, "kp": 50.0}, "2": {"n": 1, "kp": 0.0}}}, "away": {"7": {"1": {"n": 2, "kp": 50.0}, "2": {"n": 1, "kp": 100.0}}, "4": {"2": {"n": 9, "kp": 66.7}, "3": {"n": 4, "kp": 50.0}, "1": {"n": 2, "kp": 0.0}}, "1": {"0": {"n": 2, "kp": 100.0}, "1": {"n": 3, "kp": 66.7}, "3": {"n": 2, "kp": 100.0}, "2": {"n": 1, "kp": 0.0}}, "21": {"2": {"n": 21, "kp": 42.9}, "3": {"n": 4, "kp": 0.0}, "1": {"n": 5, "kp": 20.0}, "0": {"n": 2, "kp": 0.0}}, "2": {"2": {"n": 13, "kp": 46.2}, "3": {"n": 2, "kp": 50.0}, "1": {"n": 1, "kp": 100.0}}, "9": {"0": {"n": 2, "kp": 50.0}}, "14": {"2": {"n": 3, "kp": 33.3}, "1": {"n": 3, "kp": 0.0}, "3": {"n": 1, "kp": 0.0}}, "15": {"0": {"n": 1, "kp": 0.0}}, "24": {"2": {"n": 4, "kp": 25.0}, "1": {"n": 3, "kp": 33.3}, "3": {"n": 1, "kp": 100.0}, "0": {"n": 1, "kp": 100.0}}, "20": {"2": {"n": 8, "kp": 75.0}, "1": {"n": 3, "kp": 33.3}, "0": {"n": 2, "kp": 50.0}, "3": {"n": 2, "kp": 50.0}}, "16": {"1": {"n": 1, "kp": 100.0}}}}, "flow": {"1": {"diff": [0, -1, -2, -1, -2, -3, -4, -3, -4, -5, -4, -5, -4, -3, -4, -3, -4, -3, -4, -5, -6, -5, -6, -5, -6, -7, -6, -7, -6, -7, -8, -7, -6, -7, -6, -7, -8, -9, -8, -7, -6, -7, -6, -7], "label": ["0:0", "0:1", "0:2", "1:2", "1:3", "1:4", "1:5", "2:5", "2:6", "2:7", "3:7", "3:8", "4:8", "5:8", "5:9", "6:9", "6:10", "7:10", "7:11", "7:12", "7:13", "8:13", "8:14", "9:14", "9:15", "9:16", "10:16", "10:17", "11:17", "11:18", "11:19", "12:19", "13:19", "13:20", "14:20", "14:21", "14:22", "14:23", "15:23", "16:23", "17:23", "17:24", "18:24", "18:25"], "events": [{"i": 6, "type": "TO", "team": "home", "txt": "타임아웃"}, {"i": 20, "type": "SUB", "team": "home", "txt": "교체 6→23"}, {"i": 25, "type": "TO", "team": "home", "txt": "타임아웃"}, {"i": 29, "type": "SUB", "team": "home", "txt": "교체 16→56"}, {"i": 34, "type": "SUB", "team": "home", "txt": "교체 23→6"}, {"i": 35, "type": "SUB", "team": "home", "txt": "교체 33→20"}, {"i": 38, "type": "SUB", "team": "home", "txt": "교체 56→16"}]}, "2": {"diff": [0, 1, 0, 1, 2, 3, 4, 3, 4, 3, 4, 3, 4, 5, 4, 5, 6, 7, 6, 7, 6, 7, 6, 7, 8, 7, 8, 7, 8, 7, 8, 9, 8, 9, 8, 9, 8, 9, 8, 7, 8, 9], "label": ["0:0", "1:0", "1:1", "2:1", "3:1", "4:1", "5:1", "5:2", "6:2", "6:3", "7:3", "7:4", "8:4", "9:4", "9:5", "10:5", "11:5", "12:5", "12:6", "13:6", "13:7", "14:7", "14:8", "15:8", "16:8", "16:9", "17:9", "17:10", "18:10", "18:11", "19:11", "20:11", "20:12", "21:12", "21:13", "22:13", "22:14", "23:14", "23:15", "23:16", "24:16", "25:16"], "events": [{"i": 6, "type": "TO", "team": "away", "txt": "타임아웃"}, {"i": 23, "type": "SUB", "team": "home", "txt": "교체 20→33"}, {"i": 25, "type": "SUB", "team": "home", "txt": "교체 6→23"}, {"i": 27, "type": "SUB", "team": "home", "txt": "교체 16→56"}, {"i": 27, "type": "SUB", "team": "away", "txt": "교체 9→15"}, {"i": 29, "type": "SUB", "team": "home", "txt": "교체 33→20"}, {"i": 30, "type": "SUB", "team": "home", "txt": "교체 23→6"}, {"i": 31, "type": "TO", "team": "away", "txt": "타임아웃"}, {"i": 33, "type": "SUB", "team": "home", "txt": "교체 56→16"}]}, "3": {"diff": [0, 1, 2, 1, 0, -1, 0, -1, -2, -1, 0, -1, 0, -1, -2, -1, -2, -1, -2, -1, -2, -1, 0, 1, 2, 1, 0, 1, 0, 1, 0, 1, 0, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2], "label": ["0:0", "1:0", "2:0", "2:1", "2:2", "2:3", "3:3", "3:4", "3:5", "4:5", "5:5", "5:6", "6:6", "6:7", "6:8", "7:8", "7:9", "8:9", "8:10", "9:10", "9:11", "10:11", "11:11", "12:11", "13:11", "13:12", "13:13", "14:13", "14:14", "15:14", "15:15", "16:15", "16:16", "17:16", "18:16", "18:17", "19:17", "19:18", "20:18", "20:19", "21:19", "21:20", "22:20", "22:21", "23:21", "23:22", "24:22", "24:23", "25:23"], "events": [{"i": 24, "type": "TO", "team": "away", "txt": "타임아웃"}, {"i": 25, "type": "SUB", "team": "away", "txt": "교체 9→15"}, {"i": 30, "type": "SUB", "team": "home", "txt": "교체 6→23"}, {"i": 34, "type": "TO", "team": "away", "txt": "타임아웃"}, {"i": 34, "type": "SUB", "team": "away", "txt": "교체 15→9"}, {"i": 36, "type": "SUB", "team": "home", "txt": "교체 23→6"}, {"i": 42, "type": "SUB", "team": "home", "txt": "교체 20→33"}, {"i": 47, "type": "SUB", "team": "home", "txt": "교체 16→56"}]}, "4": {"diff": [0, 1, 0, 1, 0, -1, 0, -1, 0, -1, -2, -3, -2, -3, -4, -5, -6, -7, -6, -7, -6, -5, -6, -5, -6, -7, -6, -5, -6, -5, -6, -7, -8, -9, -8, -7, -6, -7, -8, -7, -8, -7, -6, -5, -6], "label": ["0:0", "1:0", "1:1", "2:1", "2:2", "2:3", "3:3", "3:4", "4:4", "4:5", "4:6", "4:7", "5:7", "5:8", "5:9", "5:10", "5:11", "5:12", "6:12", "6:13", "7:13", "8:13", "8:14", "9:14", "9:15", "9:16", "10:16", "11:16", "11:17", "12:17", "12:18", "12:19", "12:20", "12:21", "13:21", "14:21", "15:21", "15:22", "15:23", "16:23", "16:24", "17:24", "18:24", "19:24", "19:25"], "events": [{"i": 11, "type": "TO", "team": "home", "txt": "타임아웃"}, {"i": 24, "type": "SUB", "team": "away", "txt": "교체 15→2"}, {"i": 25, "type": "TO", "team": "home", "txt": "타임아웃"}, {"i": 26, "type": "SUB", "team": "away", "txt": "교체 24→9"}, {"i": 30, "type": "SUB", "team": "home", "txt": "교체 23→56"}, {"i": 37, "type": "SUB", "team": "away", "txt": "교체 9→24"}, {"i": 37, "type": "SUB", "team": "away", "txt": "교체 2→15"}, {"i": 41, "type": "SUB", "team": "home", "txt": "교체 56→23"}]}}};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TEAM = {home: D.meta.home, away: D.meta.away};
+const charts = {};
+let curPage = 'match';
+
+/* ---------- theme ---------- */
+document.getElementById('themeBtn').onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+  renderAll();
+};
+
+function base(extra){
+  const ink2 = css('--ink2'), muted = css('--muted'), grid = css('--grid'), axis = css('--axis');
+  return Object.assign({
+    textStyle:{fontFamily:'system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif', color:ink2},
+    grid:{left:44,right:16,top:28,bottom:32,containLabel:true},
+    tooltip:{trigger:'axis', backgroundColor:css('--card'), borderColor:css('--ring'), textStyle:{color:css('--ink')}},
+    legend:{top:0, textStyle:{color:ink2}, itemWidth:10, itemHeight:10, icon:'roundRect'},
+  }, extra);
+}
+function axisStyle(o){return Object.assign({axisLine:{lineStyle:{color:css('--axis')}},axisTick:{show:false},axisLabel:{color:css('--muted')},splitLine:{lineStyle:{color:css('--grid')}}},o)}
+function mk(id, opt){
+  const el = document.getElementById(id);
+  if(!el) return;
+  if(charts[id]) charts[id].dispose();
+  const c = echarts.init(el, null, {renderer:'svg'});
+  c.setOption(opt); charts[id]=c; return c;
+}
+function seg(id, items, val, cb){
+  const el = document.getElementById(id); el.innerHTML='';
+  items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;if(v==val)b.className='on';
+    b.onclick=()=>{[...el.children].forEach(x=>x.className='');b.className='on';cb(v)};el.appendChild(b)});
+}
+const pct = v => (v==null||isNaN(v))?'–':v.toFixed(1)+'%';
+const teamDot = s => `<span class="dot" style="background:var(--${s})"></span>`;
+
+/* ================= 대회 (mock) ================= */
+const MOCK_TEAMS = [
+  {t:'HYUNDAI', w:12,l:4, sw:40,sl:22, so:66.8, bp:38.1},
+  {t:'TIANJIN', w:11,l:5, sw:37,sl:24, so:67.5, bp:36.4},
+  {t:'Team C', w:9,l:7, sw:32,sl:29, so:64.9, bp:35.0},
+  {t:'Team D', w:7,l:9, sw:28,sl:31, so:63.1, bp:34.2},
+  {t:'Team E', w:5,l:11, sw:22,sl:36, so:61.0, bp:33.3},
+  {t:'Team F', w:4,l:12, sw:19,sl:38, so:59.7, bp:31.5},
+];
+const MOCK_LEADERS = [
+  ['Leyva L. (HYU)','OH',312],['Zhai H. (TIA)','OP',298],['Wang Y. (Team C)','OP',276],['Hong D. (HYU)','OH',231],
+  ['Zhang J. (TIA)','OP',214],['Park S. (Team D)','OH',205],['Kim J. (HYU)','MB',142],['Chen L. (TIA)','MB',131],['Lee K. (Team E)','MB',119]];
+function renderComp(){
+  const st = document.getElementById('standings');
+  st.innerHTML = '<tr><th class="l">#</th><th class="l">팀</th><th>승</th><th>패</th><th>승점</th><th>세트득실률</th><th>사이드아웃%</th><th>브레이크%</th></tr>' +
+    MOCK_TEAMS.map((r,i)=>`<tr><td>${i+1}</td><td class="l"><b>${r.t}</b></td><td>${r.w}</td><td>${r.l}</td><td>${r.w*3-1}</td><td>${(r.sw/r.sl).toFixed(2)}</td><td>${r.so}</td><td>${r.bp}</td></tr>`).join('');
+  const cats = ['--home','--away','--neutral'];
+  mk('c-comp-scatter', base({
+    tooltip:{trigger:'item',formatter:p=>`${p.data[3]}<br>사이드아웃 ${p.data[0]}% · 브레이크 ${p.data[1]}%<br>${p.data[2]}승`},
+    grid:{left:44,right:16,top:16,bottom:36,containLabel:true},
+    xAxis:axisStyle({type:'value',name:'사이드아웃%',nameLocation:'middle',nameGap:26,min:58,max:69}),
+    yAxis:axisStyle({type:'value',name:'브레이크%',nameLocation:'middle',nameGap:30,min:30,max:40}),
+    series:[{type:'scatter',data:MOCK_TEAMS.map(r=>[r.so,r.bp,r.w,r.t]),
+      symbolSize:d=>8+d[2]*1.4,
+      itemStyle:{color:p=>p.data[3]==='HYUNDAI'?css('--home'):p.data[3]==='TIANJIN'?css('--away'):css('--neutral'),borderColor:css('--card'),borderWidth:2},
+      label:{show:true,formatter:p=>p.data[3],position:'right',color:css('--ink2'),fontSize:11}}]
+  }));
+  const pos = document.getElementById('lbPos').value;
+  const rows = MOCK_LEADERS.filter(r=>!pos||r[1]===pos).slice(0,8).reverse();
+  mk('c-comp-leader', base({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    grid:{left:8,right:40,top:8,bottom:8,containLabel:true},
+    xAxis:axisStyle({type:'value'}),
+    yAxis:axisStyle({type:'category',data:rows.map(r=>r[0]+' · '+r[1]),axisLine:{show:false}}),
+    series:[{type:'bar',data:rows.map(r=>r[2]),barWidth:14,itemStyle:{color:css('--home'),borderRadius:[0,4,4,0]},
+      label:{show:true,position:'right',color:css('--ink2')}}]
+  }));
+  const ml = document.getElementById('matchList');
+  const m = D.meta, sw = m.sets.filter(s=>s[0]>s[1]).length, sl = m.sets.length - sw;
+  ml.innerHTML = '<tr><th class="l">No</th><th class="l">날짜</th><th class="l">홈</th><th>세트</th><th class="l">원정</th><th class="l">데이터</th></tr>' +
+    `<tr style="cursor:pointer;background:var(--accent-wash)" onclick="go('match')"><td>46</td><td class="l">${m.date.slice(0,10)}</td><td class="l"><b>${m.home}</b></td><td><b>${sw} : ${sl}</b></td><td class="l">${m.away}</td><td class="l"><span class="real">실제</span></td></tr>` +
+    [['45','2026-10-07','Team C','3 : 1','Team D'],['44','2026-10-05','TIANJIN','3 : 2','Team E'],['43','2026-10-04','HYUNDAI','3 : 0','Team F'],['42','2026-10-02','Team D','1 : 3','TIANJIN']]
+      .map(r=>`<tr><td>${r[0]}</td><td class="l">${r[1]}</td><td class="l">${r[2]}</td><td>${r[3]}</td><td class="l">${r[4]}</td><td class="l"><span class="mock">예시</span></td></tr>`).join('');
+}
+document.getElementById('lbPos').onchange = renderComp;
+
+/* ================= 경기 ================= */
+let flowSet = 1, rotTeam = 'home', chainTeam = 'home', boxTeam = 'home';
+function renderMatch(){
+  const m = D.meta;
+  document.getElementById('matchSub').textContent = `${m.date.slice(0,10)} · ${m.home} vs ${m.away} · 랠리 ${m.rallies}개 분석`;
+  const sw = m.sets.filter(s=>s[0]>s[1]).length, sl = m.sets.length - sw;
+  document.getElementById('scoreboard').innerHTML =
+    `<span class="team">${teamDot('home')}${m.home}</span><span class="big">${sw} : ${sl}</span><span class="team">${m.away}${' '}${teamDot('away')}</span>
+     <div class="sets">${m.sets.map((s,i)=>`<span>${i+1}세트 <b>${s[0]}</b>:<b>${s[1]}</b></span>`).join('')}</div>
+     <span class="pill" style="margin-left:auto">4세트 종료 — 5세트 누락 여부 확인 필요</span>`;
+
+  /* win prob */
+  const wp = D.wp;
+  const setStarts = []; wp.forEach((p,i)=>{ if(p.x.endsWith(' 0:0')) setStarts.push(i); });
+  const bands = setStarts.map((s,k)=>[{xAxis:s, itemStyle:{color: k%2? 'rgba(128,128,128,0.06)':'rgba(0,0,0,0)'}, name:`${k+1}세트`},{xAxis:(setStarts[k+1]??wp.length)-1}]);
+  mk('c-wp', base({
+    grid:{left:40,right:16,top:28,bottom:36,containLabel:true},
+    tooltip:{trigger:'axis',formatter:ps=>{const p=wp[ps[0].dataIndex];return `${p.x}<br>${TEAM.home} 승리확률 <b>${p.wp}%</b><br>이 랠리 변동폭 ${p.lev}%p`}},
+    xAxis:axisStyle({type:'category',data:wp.map(p=>p.x),axisLabel:{color:css('--muted'),interval:i=>setStarts.includes(i),formatter:v=>v.split(' ')[0]}}),
+    yAxis:axisStyle({type:'value',min:0,max:100,axisLabel:{formatter:'{value}%',color:css('--muted')}}),
+    series:[{type:'line',name:TEAM.home+' 승리확률',data:wp.map(p=>p.wp),symbol:'circle',
+      symbolSize:(v,p)=>Math.max(0,(wp[p.dataIndex].lev-6))*1.2,showSymbol:true,
+      lineStyle:{width:2,color:css('--home')},itemStyle:{color:css('--home'),borderColor:css('--card'),borderWidth:2},
+      markLine:{silent:true,symbol:'none',lineStyle:{color:css('--axis'),type:'dashed'},data:[{yAxis:50}],label:{show:false}},
+      markArea:{silent:true,data:bands,label:{color:css('--muted'),position:'insideTop'}}}]
+  }));
+  const top = wp.map((p,i)=>({...p,i})).filter(p=>p.lev>0).sort((a,b)=>b.lev-a.lev).slice(0,5);
+  document.getElementById('wpTop').innerHTML = '<p class="desc" style="margin:8px 0 4px"><b>승부처 랠리 Top 5</b> (승리확률 변동폭 기준)</p>' +
+    top.map(p=>`<span class="pill" style="margin:0 6px 6px 0">${p.x} · ±${p.lev}%p</span>`).join('');
+
+  /* flow */
+  seg('setSeg', m.sets.map((s,i)=>[i+1,`${i+1}세트`]), flowSet, v=>{flowSet=v;drawFlow()});
+  drawFlow();
+
+  /* point source */
+  const keys = ['공격','블로킹','서브','상대 범실'];
+  mk('c-src', base({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    grid:{left:8,right:30,top:28,bottom:8,containLabel:true},
+    xAxis:axisStyle({type:'value'}),
+    yAxis:axisStyle({type:'category',data:keys.slice().reverse()}),
+    series:['home','away'].map(s=>({type:'bar',name:TEAM[s],data:keys.slice().reverse().map(k=>D.src[s][k]||0),barWidth:10,barGap:'30%',
+      itemStyle:{color:css('--'+s),borderRadius:[0,4,4,0]},label:{show:true,position:'right',color:css('--ink2'),fontSize:11}}))
+  }));
+
+  /* team compare */
+  const T = D.team_stats, h=T.home, a=T.away;
+  const row=(l,x,y,f=v=>v,better='hi')=>{const bx = better==='hi'? x>y : x<y; const by = better==='hi'? y>x: y<x;
+    return `<tr><td class="l">${l}</td><td style="${bx?'font-weight:700':''}">${f(x)}</td><td style="${by?'font-weight:700':''}">${f(y)}</td></tr>`};
+  document.getElementById('teamCmp').innerHTML = `<tr><th class="l">지표</th><th>${teamDot('home')}${m.home_short}</th><th>${teamDot('away')}${m.away_short}</th></tr>`+
+    row('총 득점(공격+블로킹+서브)',h.pts,a.pts)+row('서브 시도',h.serve.n,a.serve.n,v=>v,'none')+row('서브 에이스',h.serve.ace,a.serve.ace)+row('서브 범실',h.serve.err,a.serve.err,v=>v,'lo')+
+    row('리시브 완벽(#)%',h.rec.perf,a.rec.perf,pct)+row('리시브 정확도(#+)%',h.rec.pos,a.rec.pos,pct)+
+    row('공격 시도',h.att.n,a.att.n,v=>v,'none')+row('공격 성공률',h.att.kp,a.att.kp,pct)+row('공격 효율',h.att.eff,a.att.eff,pct)+
+    row('공격 범실 / 차단당함',h.att.err+h.att.blk,a.att.err+a.att.blk,v=>v,'lo')+row('블로킹 득점',h.block,a.block)+
+    row('사이드아웃%',D.SO.home*100,D.SO.away*100,pct)+row('브레이크%',D.BP.home*100,D.BP.away*100,pct);
+
+  /* rotation */
+  seg('rotSeg', [['home',m.home],['away',m.away]], rotTeam, v=>{rotTeam=v;drawRot()}); drawRot();
+  /* chain */
+  seg('chainSeg', [['home',m.home+' 리시브'],['away',m.away+' 리시브']], chainTeam, v=>{chainTeam=v;drawChain()}); drawChain();
+
+  /* runs */
+  const howTxt = h => h? ({'공격 득점':'공격 득점으로 끊음','블로킹':'블로킹으로 끊음','서브 에이스':'서브 에이스','상대 범실':'런 팀 범실로 끊김','기타':'기타'}[h.how]||h.how) + (h.to?' <span class="pill">타임아웃 후</span>':'') : '세트 종료';
+  document.getElementById('runTbl').innerHTML = '<tr><th class="l">세트</th><th class="l">팀</th><th>연속</th><th>점수 구간</th><th>주 서버</th><th>상대 막힌 로테이션</th><th class="l">종료 방법</th></tr>' +
+    D.runs.map(r=>`<tr><td class="l">${r.set}</td><td class="l">${teamDot(r.team)}${m[r.team+'_short']}</td><td><b>${r.len}</b></td><td>${r.from.join(':')} → ${r.to.join(':')}</td><td>#${r.server??'–'}</td><td>P${r.opp_rot}</td><td class="l">${howTxt(r.ended)}</td></tr>`).join('');
+
+  /* timeouts */
+  document.getElementById('toTbl').innerHTML = '<tr><th class="l">세트</th><th class="l">요청 팀</th><th>점수</th><th>직전 상대 연속득점</th><th>다음 랠리</th><th>3랠리 득실</th></tr>' +
+    D.tos.map(t=>`<tr><td class="l">${t.set}</td><td class="l">${teamDot(t.team)}${m[t.team+'_short']}</td><td>${t.score.join(':')}</td><td>${t.opp_run}</td><td>${t.next1?'<span style="color:var(--good)">✓ 득점</span>':'<span style="color:var(--critical)">✕ 실점</span>'}</td><td>${t.next3>0?'+':''}${t.next3}</td></tr>`).join('');
+  const n1 = D.tos.filter(t=>t.next1).length;
+  const soAll = ((D.SO.home+D.SO.away)/2*100).toFixed(1);
+  document.getElementById('toInsight').innerHTML = `<div class="insight">타임아웃 직후 첫 랠리 승률 <b>${n1}/${D.tos.length}</b> (${(n1/D.tos.length*100).toFixed(0)}%). 이 경기 평균 사이드아웃% ${soAll}%보다 높지만, 타임아웃은 대개 상대가 서브권을 가진 상황(=사이드아웃 기회)이라 기대치 자체가 높습니다. 대회 누적 시 '같은 상황·타임아웃 없음' 대조군과 비교합니다.</div>`;
+
+  seg('boxSeg', [['home',m.home],['away',m.away]], boxTeam, v=>{boxTeam=v;drawBox()}); drawBox();
+}
+function drawFlow(){
+  const f = D.flow[flowSet];
+  const lim = Math.max(4,...f.diff.map(Math.abs));
+  const mp = f.events.map(e=>({coord:[e.i, f.diff[e.i]], value:e.txt, symbol:e.type==='TO'?'triangle':'diamond', symbolRotate:e.type==='TO'?180:0, symbolSize:12,
+     itemStyle:{color:css('--'+e.team),borderColor:css('--card'),borderWidth:2}, label:{show:false}}));
+  mk('c-flow', base({
+    grid:{left:40,right:16,top:16,bottom:36,containLabel:true},
+    legend:{show:false},
+    tooltip:{trigger:'axis',formatter:ps=>{const i=ps[0].dataIndex; const ev=f.events.filter(e=>e.i===i).map(e=>`${e.txt} (${TEAM[e.team]})`).join('<br>');
+      return `${flowSet}세트 · ${f.label[i]}<br>점수차 ${f.diff[i]>0?'+':''}${f.diff[i]}${ev?'<br>'+ev:''}`}},
+    xAxis:axisStyle({type:'category',data:f.label,axisLabel:{color:css('--muted'),interval:4}}),
+    yAxis:axisStyle({type:'value',min:-lim,max:lim,axisLabel:{color:css('--muted'),formatter:v=>v>0?'+'+v:v}}),
+    series:[
+      {type:'line',name:'점수차',data:f.diff,step:'end',symbol:'none',lineStyle:{width:2,color:css('--ink2')},z:3,
+        markPoint:{data:mp,tooltip:{show:true,formatter:p=>p.value}},
+        markLine:{silent:true,symbol:'none',data:[{yAxis:0}],lineStyle:{color:css('--axis')},label:{show:false}}},
+      {type:'line',name:TEAM.home+' 리드',data:f.diff.map(v=>Math.max(0,v)),step:'end',symbol:'none',lineStyle:{width:0},areaStyle:{color:css('--home'),opacity:.25},silent:true,tooltip:{show:false}},
+      {type:'line',name:TEAM.away+' 리드',data:f.diff.map(v=>Math.min(0,v)),step:'end',symbol:'none',lineStyle:{width:0},areaStyle:{color:css('--away'),opacity:.25},silent:true,tooltip:{show:false}}],
+    graphic:[{type:'text',right:20,top:6,style:{text:`▲ ${TEAM.home} 리드`,fill:css('--muted'),fontSize:11}},{type:'text',right:20,bottom:44,style:{text:`▼ ${TEAM.away} 리드`,fill:css('--muted'),fontSize:11}}]
+  }));
+}
+function drawRot(){
+  const r = D.rot[rotTeam];
+  mk('c-rot', base({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>{const x=r[ps[0].dataIndex];return `P${x.rot}<br>사이드아웃 ${x.so}% (${x.so_n}회)<br>브레이크 ${x.bp}% (${x.bp_n}회)`}},
+    xAxis:axisStyle({type:'category',data:r.map(x=>'P'+x.rot)}),
+    yAxis:axisStyle({type:'value',max:100,axisLabel:{formatter:'{value}%',color:css('--muted')}}),
+    series:[
+      {type:'bar',name:'사이드아웃%',data:r.map(x=>x.so),barWidth:14,barGap:'20%',itemStyle:{color:css('--'+rotTeam),borderRadius:[4,4,0,0]},label:{show:true,position:'top',formatter:p=>r[p.dataIndex].so_n,color:css('--muted'),fontSize:10}},
+      {type:'bar',name:'브레이크%',data:r.map(x=>x.bp),barWidth:14,itemStyle:{color:css('--'+rotTeam),opacity:.45,borderRadius:[4,4,0,0]},label:{show:true,position:'top',formatter:p=>r[p.dataIndex].bp_n,color:css('--muted'),fontSize:10}}]
+  }));
+}
+function drawChain(){
+  const links = D.chain[chainTeam];
+  const names = [...new Set(links.flatMap(l=>[l.source,l.target]))];
+  const col = n => n.startsWith('R#')||n.startsWith('R+')? css('--good') : n.startsWith('R=')||n.startsWith('R/')? css('--critical'):
+    n.includes('성공')||n.includes('득점')? css('--good') : n.includes('실패')||n.includes('범실')||n.includes('차단')? css('--critical') : css('--neutral');
+  mk('c-chain', base({
+    tooltip:{trigger:'item',formatter:p=>p.dataType==='edge'?`${p.data.source} → ${p.data.target}<br><b>${p.data.value}</b>회`:`${p.name}`},
+    series:[{type:'sankey',left:8,right:110,top:10,bottom:10,nodeGap:10,nodeWidth:12,draggable:false,
+      data:names.map(n=>({name:n,itemStyle:{color:col(n),borderWidth:0}})),links,
+      lineStyle:{color:'gradient',opacity:.28,curveness:.5},label:{color:css('--ink2'),fontSize:11},emphasis:{focus:'adjacency'}}]
+  }));
+  const t = D.chain_tbl[chainTeam];
+  document.getElementById('chainTbl').innerHTML = '<tr><th class="l">리시브</th><th>건수</th><th>사이드아웃%</th><th>1차공격 성공률</th><th>속공 비율</th></tr>' +
+    t.map(r=>`<tr><td class="l">${r.q}</td><td>${r.n}</td><td><b>${pct(r.so)}</b></td><td>${pct(r.kill)}</td><td>${pct(r.quick)}</td></tr>`).join('');
+}
+function drawBox(){
+  const rows = D.players[boxTeam];
+  document.getElementById('boxTbl').innerHTML = '<tr><th class="l">No</th><th class="l">선수</th><th class="l">Pos</th><th>득점</th><th>공격 시도</th><th>득점</th><th>범실</th><th>차단</th><th>성공률</th><th>효율</th><th>블로킹</th><th>서브</th><th>에이스</th><th>서브범실</th><th>리시브</th><th>정확도</th><th>디그</th></tr>' +
+    rows.map(r=>`<tr><td class="l">${r.no}</td><td class="l"><a href="#" onclick="openPlayer('${boxTeam}',${r.no});return false" style="color:var(--home)">${r.name}</a></td><td class="l"><span class="pill">${r.pos}</span></td><td><b>${r.pts}</b></td><td>${r.att.n}</td><td>${r.att.kill}</td><td>${r.att.err}</td><td>${r.att.blk}</td><td>${r.att.n?pct(r.att.kp):'–'}</td><td>${r.att.n?pct(r.att.eff):'–'}</td><td>${r.block}</td><td>${r.serve.n}</td><td>${r.serve.ace}</td><td>${r.serve.err}</td><td>${r.rec.n}</td><td>${r.rec.n?pct(r.rec.pos):'–'}</td><td>${r.dig}</td></tr>`).join('');
+}
+
+/* ================= 팀 ================= */
+let teamSide = 'home';
+function entropyScore(c){const v=Object.values(c);const n=v.reduce((a,b)=>a+b,0);if(!n)return 0;const H=-v.reduce((s,x)=>s+(x?x/n*Math.log2(x/n):0),0);return H/Math.log2(5)*100}
+function renderTeam(){
+  const m = D.meta;
+  seg('teamSeg', [['home',m.home],['away',m.away]], teamSide, v=>{teamSide=v;renderTeam()});
+  const s = D.team_stats[teamSide], o = D.team_stats[teamSide==='home'?'away':'home'];
+  document.getElementById('tk1').textContent = pct(s.att.eff); document.getElementById('tk1n').textContent = `상대 ${pct(o.att.eff)} · 시도 ${s.att.n}`;
+  document.getElementById('tk2').textContent = pct(s.rec.pos); document.getElementById('tk2n').textContent = `상대 ${pct(o.rec.pos)} · 리시브 ${s.rec.n}`;
+  document.getElementById('tk3').textContent = pct(D.SO[teamSide]*100); document.getElementById('tk3n').textContent = '리시브 랠리 중 득점 비율';
+  document.getElementById('tk4').textContent = pct(D.BP[teamSide]*100); document.getElementById('tk4n').textContent = '서브 랠리 중 득점 비율';
+
+  const dist = D.dist[teamSide];
+  const groups = ['리시브 #/+','리시브 !/-','트랜지션','전체'].filter(g=>dist[g]);
+  const targets = ['레프트','라이트','센터(속공)','파이프','세터 공격'];
+  const cat = ['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4'];
+  const tot = g => targets.reduce((a,t)=>a+(dist[g][t]||0),0);
+  mk('c-dist', base({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>ps[0].name+'<br>'+ps.map(p=>`${p.marker}${p.seriesName} ${p.value.toFixed(0)}% (${dist[p.name][p.seriesName]||0}회)`).join('<br>')},
+    grid:{left:8,right:16,top:32,bottom:8,containLabel:true},
+    xAxis:axisStyle({type:'value',max:100,axisLabel:{formatter:'{value}%',color:css('--muted')}}),
+    yAxis:axisStyle({type:'category',data:groups.slice().reverse().map(g=>g),axisLabel:{color:css('--ink2'),formatter:g=>`${g}\n(${tot(g)}회)`}}),
+    series:targets.map((t,i)=>({type:'bar',name:t,stack:'a',barWidth:22,data:groups.slice().reverse().map(g=>(dist[g][t]||0)/tot(g)*100),
+      itemStyle:{color:cat[i],borderColor:css('--card'),borderWidth:2},
+      label:{show:true,formatter:p=>p.value>=12?p.value.toFixed(0)+'%':'',color:'#fff',fontSize:11}}))
+  }));
+  const ent = groups.map(g=>[g,entropyScore(dist[g])]);
+  document.getElementById('entropy').innerHTML = ent.map(([g,v])=>`<div style="margin:0 0 12px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)"><span>${g}</span><b style="color:var(--ink)">${v.toFixed(0)}</b></div>
+    <div style="height:8px;background:var(--tag);border-radius:4px;margin-top:4px"><div style="height:8px;width:${v}%;background:var(--${teamSide});border-radius:4px"></div></div></div>`).join('') +
+    `<div class="insight">리시브가 나쁠 때(!/-) 지수가 내려가면 '공이 나쁘면 레프트'처럼 패턴이 읽힌다는 뜻입니다. 상대 블로킹이 미리 대비할 수 있는 구간입니다.</div>`;
+
+  const rcv = D.players[teamSide].filter(r=>r.rec.n>=3).sort((a,b)=>b.rec.n-a.rec.n);
+  mk('c-recv', base({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>{const r=rcv[ps[0].dataIndex];return `${r.name}<br>리시브 ${r.rec.n}회<br>완벽 ${pct(r.rec.perf)} · 정확도 ${pct(r.rec.pos)}<br>범실 ${r.rec.err}`}},
+    grid:{left:8,right:16,top:32,bottom:8,containLabel:true},
+    xAxis:axisStyle({type:'category',data:rcv.map(r=>`#${r.no} ${r.name.split(' ')[0]}\n(${r.rec.n}회)`)}),
+    yAxis:axisStyle({type:'value',max:100,axisLabel:{formatter:'{value}%',color:css('--muted')}}),
+    series:[{type:'bar',name:'완벽(#)%',data:rcv.map(r=>r.rec.perf),barWidth:14,barGap:'20%',itemStyle:{color:css('--'+teamSide),opacity:.45,borderRadius:[4,4,0,0]}},
+            {type:'bar',name:'정확도(#+)%',data:rcv.map(r=>r.rec.pos),barWidth:14,itemStyle:{color:css('--'+teamSide),borderRadius:[4,4,0,0]}}]
+  }));
+  const games = ['42','43','44','45','46'];
+  const effT = teamSide==='home'? [18.2,31.5,24.0,27.3,s.att.eff] : [25.1,22.4,30.2,26.0,s.att.eff];
+  const recT = teamSide==='home'? [48.0,51.2,42.5,47.1,s.rec.pos] : [41.3,39.0,44.8,40.2,s.rec.pos];
+  mk('c-trend', base({
+    grid:{left:40,right:16,top:32,bottom:30,containLabel:true},
+    xAxis:axisStyle({type:'category',data:games.map(g=>g+'경기')}),
+    yAxis:axisStyle({type:'value',axisLabel:{formatter:'{value}%',color:css('--muted')}}),
+    series:[{type:'line',name:'공격 효율',data:effT,symbolSize:8,lineStyle:{width:2,color:'#2a78d6'},itemStyle:{color:'#2a78d6'},endLabel:{show:true,formatter:'{a}',color:css('--ink2'),fontSize:11}},
+            {type:'line',name:'리시브 정확도',data:recT,symbolSize:8,lineStyle:{width:2,color:'#eb6834'},itemStyle:{color:'#eb6834'},endLabel:{show:true,formatter:'{a}',color:css('--ink2'),fontSize:11}}],
+    grid:{left:40,right:90,top:32,bottom:30,containLabel:true}
+  }));
+  /* insights */
+  const rot = D.rot[teamSide];
+  const worstSO = rot.slice().sort((a,b)=>a.so-b.so)[0], bestBP = rot.slice().sort((a,b)=>b.bp-a.bp)[0];
+  const top = D.players[teamSide][0];
+  const chain = D.chain_tbl[teamSide]; const good = chain.find(c=>c.q.startsWith('R#')), bad = chain.find(c=>c.q.startsWith('R-'));
+  const myRuns = D.runs.filter(r=>r.team===teamSide).length, oppRuns = D.runs.filter(r=>r.team!==teamSide).length;
+  const lines = [
+    `사이드아웃이 가장 약한 로테이션은 <b>P${worstSO.rot}</b> (${worstSO.so}%, ${worstSO.so_n}회). 이 로테이션의 리시브 포메이션 점검 필요.`,
+    `브레이크가 가장 잘 된 로테이션은 <b>P${bestBP.rot}</b> (${bestBP.bp}%, ${bestBP.bp_n}회).`,
+    `최다 득점은 <b>#${top.no} ${top.name}</b> ${top.pts}점 (공격 성공률 ${pct(top.att.kp)}, 효율 ${pct(top.att.eff)}).`,
+    good&&bad ? `리시브 #일 때 사이드아웃 ${pct(good.so)}, R-일 때 ${pct(bad.so)} → 리시브 1개 품질 차이가 약 <b>${((good.so-bad.so)/100).toFixed(2)}점</b>의 기대값 차이.` : '',
+    `3연속 이상 런: 우리 ${myRuns}회 / 상대 ${oppRuns}회.`];
+  document.getElementById('teamInsight').innerHTML = lines.filter(Boolean).map(l=>`<div class="insight">${l}</div>`).join('');
+}
+
+/* ================= 선수 ================= */
+let pTeam='home', pNo=16;
+const COL = e => e==='#'?css('--good'): e==='='?css('--critical'): e==='/'?css('--serious'): css('--neutral');
+/* court geometry: width 180, own half y 210..390, opp half y 30..210, net y=210 */
+const CW=180, OFF=30, NET=OFF+180;
+const OWN = {4:[0,0],3:[1,0],2:[2,0],7:[0,1],8:[1,1],9:[2,1],5:[0,2],6:[1,2],1:[2,2]};
+const OPP = {2:[0,2],3:[1,2],4:[2,2],9:[0,1],8:[1,1],7:[2,1],1:[0,0],6:[1,0],5:[2,0]};
+const SUB = {A:[.72,.28],B:[.28,.28],C:[.28,.72],D:[.72,.72]};
+function pt(side,z,sz,jit){
+  if(!z) return null; const g=(side==='own'?OWN:OPP)[z]; if(!g) return null;
+  let [fx,fy] = SUB[sz]||[.5,.5];
+  if(side==='opp'){fx=1-fx; fy=1-fy}
+  const j = jit? (Math.random()-.5)*10 : 0;
+  return [OFF+(g[0]+fx)*60+j, (side==='own'?NET:OFF)+(g[1]+fy)*60+j];
+}
+function courtSVG(lines, serve){
+  const W=CW+OFF*2, H=420;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="코트 맵">`;
+  s+=`<rect x="${OFF}" y="${OFF}" width="${CW}" height="360" fill="var(--tag)" stroke="var(--axis)" stroke-width="1.5" rx="2"/>`;
+  for(let i=1;i<3;i++){s+=`<line x1="${OFF+i*60}" y1="${OFF}" x2="${OFF+i*60}" y2="${OFF+360}" stroke="var(--grid)" stroke-dasharray="3 3"/>`}
+  [OFF+60,OFF+120,NET+60,NET+120].forEach(y=>s+=`<line x1="${OFF}" y1="${y}" x2="${OFF+CW}" y2="${y}" stroke="var(--grid)" stroke-dasharray="3 3"/>`);
+  s+=`<line x1="${OFF-8}" y1="${NET}" x2="${OFF+CW+8}" y2="${NET}" stroke="var(--ink2)" stroke-width="3"/>`;
+  s+=`<text x="${OFF+CW/2}" y="${OFF-10}" text-anchor="middle" font-size="10" fill="var(--muted)">상대 코트</text><text x="${OFF+CW/2}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--muted)">자기 코트</text>`;
+  Object.entries(OWN).forEach(([z,[c,r]])=>s+=`<text x="${OFF+c*60+5}" y="${NET+r*60+13}" font-size="9" fill="var(--muted)">${z}</text>`);
+  Object.entries(OPP).forEach(([z,[c,r]])=>s+=`<text x="${OFF+c*60+5}" y="${OFF+r*60+13}" font-size="9" fill="var(--muted)">${z}</text>`);
+  lines.forEach(l=>{ if(!l.a||!l.b) return;
+    s+=`<line x1="${l.a[0]}" y1="${l.a[1]}" x2="${l.b[0]}" y2="${l.b[1]}" stroke="${COL(l.e)}" stroke-width="2" stroke-linecap="round" opacity=".85"><title>${l.t}</title></line>`;
+    s+=`<circle cx="${l.b[0]}" cy="${l.b[1]}" r="4.5" fill="${COL(l.e)}" stroke="var(--card)" stroke-width="2"><title>${l.t}</title></circle>`;});
+  if(!lines.length) s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--muted)" font-size="12">기록 없음</text>`;
+  return s+'</svg>';
+}
+function renderPlayer(){
+  const m = D.meta;
+  seg('pTeamSeg', [['home',m.home],['away',m.away]], pTeam, v=>{pTeam=v;pNo=D.players[v][0].no;renderPlayer()});
+  const sel = document.getElementById('pSel');
+  sel.innerHTML = D.players[pTeam].map(r=>`<option value="${r.no}" ${r.no==pNo?'selected':''}>#${r.no} ${r.name} (${r.pos})</option>`).join('');
+  sel.onchange = ()=>{pNo=+sel.value;renderPlayer()};
+  const r = D.players[pTeam].find(x=>x.no==pNo) || D.players[pTeam][0]; pNo=r.no;
+  const team = D.players[pTeam];
+  const rank = team.slice().sort((a,b)=>b.pts-a.pts).findIndex(x=>x.no==r.no)+1;
+  document.getElementById('pk1').textContent = r.pts; document.getElementById('pk1n').textContent = `팀 내 ${rank}위 · 공격 ${r.att.kill} / 블로킹 ${r.block} / 서브 ${r.serve.ace}`;
+  document.getElementById('pk2').textContent = r.att.n? `${r.att.kp.toFixed(0)}% / ${r.att.eff.toFixed(0)}%` : '–'; document.getElementById('pk2n').textContent = `시도 ${r.att.n} · 범실 ${r.att.err} · 차단 ${r.att.blk}`;
+  document.getElementById('pk3').textContent = r.rec.n? pct(r.rec.pos):'–'; document.getElementById('pk3n').textContent = r.rec.n? `리시브 ${r.rec.n} · 완벽 ${pct(r.rec.perf)} · 범실 ${r.rec.err}`:'리시브 기록 없음';
+  document.getElementById('pk4').textContent = `${r.serve.ace} / ${r.serve.err}`; document.getElementById('pk4n').textContent = `에이스 / 범실 · 시도 ${r.serve.n}`;
+
+  const mp = (D.pmaps[pTeam]||{})[r.no] || {att:[],srv:[],rec:[]};
+  const att = mp.att.map(a=>({a:pt('own',a[0],a[1],true),b:pt('opp',a[2],a[3],true),e:a[4],t:`${a[5]||''} ${a[0]}→${a[2]}${a[3]||''} (${a[4]}) 블로커 ${a[6]??'?'}명`}));
+  const srv = mp.srv.map(a=>{const sx = {1:OFF+150,6:OFF+90,5:OFF+30,7:OFF+30,8:OFF+90,9:OFF+150}[a[0]]||OFF+90; return {a:[sx+(Math.random()-.5)*10,OFF+360+18],b:pt('opp',a[2],a[3],true),e:a[4],t:`서브 ${a[0]}→${a[2]}${a[3]||''} (${a[4]})`}});
+  document.getElementById('attCourt').innerHTML = courtSVG(att);
+  document.getElementById('srvCourt').innerHTML = courtSVG(srv);
+
+  const b = (D.blk[pTeam]||{})[r.no] || {};
+  const ks = ['0','1','2','3'].filter(k=>b[k]);
+  mk('c-blk', base({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>`${ps[0].name}<br>성공률 ${ps[0].value}% (${b[ks[ps[0].dataIndex]].n}회)`},
+    grid:{left:8,right:40,top:16,bottom:8,containLabel:true},
+    xAxis:axisStyle({type:'value',max:100,axisLabel:{formatter:'{value}%',color:css('--muted')}}),
+    yAxis:axisStyle({type:'category',data:ks.map(k=>k==='3'?'블로커 3명+':`블로커 ${k}명`)}),
+    series:[{type:'bar',data:ks.map(k=>b[k].kp),barWidth:14,itemStyle:{color:css('--'+pTeam),borderRadius:[0,4,4,0]},
+      label:{show:true,position:'right',formatter:p=>`${b[ks[p.dataIndex]].n}회`,color:css('--muted'),fontSize:11}}],
+    graphic: ks.length?[]:[{type:'text',left:'center',top:'middle',style:{text:'공격 기록 없음',fill:css('--muted')}}]
+  }));
+  const combo = {};
+  mp.att.forEach(a=>{const k=a[5]||'-';combo[k]=combo[k]||{n:0,k:0,e:0};combo[k].n++;if(a[4]==='#')combo[k].k++;if(a[4]==='='||a[4]==='/')combo[k].e++});
+  const NAMES = {PA:'Left C',PS:'Left High Ball',PJ:'Right C',PK:'Right High',PC:'Right Backrow',PN:'Right Backrow High',PX:'Pipe',PB:'Pipe High',PQ:'B Quick',PW:'A Quick',PE:'Long A Quick',PU:'Back A Quick',PD:'Left C (Short)',PH:'Right C (Short)',PP:'Setter Tip',P1:'Direct',P3:'Front High'};
+  document.getElementById('comboTbl').innerHTML = '<tr><th class="l">콤비</th><th class="l">이름</th><th>시도</th><th>득점</th><th>범실+차단</th><th>성공률</th></tr>' +
+    (Object.entries(combo).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td class="l">${k}</td><td class="l">${NAMES[k]||''}</td><td>${v.n}</td><td>${v.k}</td><td>${v.e}</td><td>${pct(v.k/v.n*100)}</td></tr>`).join('') || '<tr><td class="l" colspan="6">공격 기록 없음</td></tr>');
+  const PV = {OH:['공격 방향 히트맵','블로커 수별 성공률','리시브 정확도·구역','파이프 활용도'],OP:['공격 방향 히트맵','블로커 수별 성공률','하이볼 처리율','서브 효율'],
+    MB:['속공(A/B/Back) 효율','블로킹 득점·유효 블로킹','미끼 역할(속공 콜 시 동료 성공률)','서브 효율'],S:['토스 배분·예측 가능성','콤비 선택 패턴','2단 공격(덤프) 성공률','블로킹·디그'],
+    L:['리시브 구역 히트맵','디그 성공률','2차 토스 정확도','커버 플레이']};
+  document.getElementById('posView').innerHTML = `<p style="margin:0 0 8px"><span class="pill">${r.pos}</span> 포지션 기본 지표</p>` +
+    (PV[r.pos]||[]).map(x=>`<div class="insight" style="border-left-color:var(--${pTeam})">${x}</div>`).join('');
+}
+function openPlayer(side,no){pTeam=side;pNo=no;go('player')}
+
+/* ---------- routing ---------- */
+const CRUMB = {comp:'대회 › 2026 예시 대회', match:`경기 › ${D.meta.home} vs ${D.meta.away}`, team:'팀', player:'선수'};
+function go(p){
+  curPage=p;
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  document.getElementById('crumb').textContent = CRUMB[p];
+  renderAll(); window.scrollTo(0,0);
+}
+function renderAll(){({comp:renderComp,match:renderMatch,team:renderTeam,player:renderPlayer})[curPage]()}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+addEventListener('resize',()=>Object.values(charts).forEach(c=>c&&!c.isDisposed()&&c.resize()));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',renderAll);
+document.getElementById('foot').textContent = `데이터: 46_HYUNDAI vs TIANJIN.vsm (${D.meta.rallies} 랠리). "예시 데이터" 표시가 있는 부분은 화면 구성을 보여주기 위한 가상 값입니다. 포지션 코드 매핑(0=L,1=OH,2=OP,3=MB,4=S)은 추정입니다.`;
+go('match');
+</script>
+</body>
+</html>

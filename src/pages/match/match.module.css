@@ -1,0 +1,274 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.teamPick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 팀 색 점: 팀 색은 팀을 따라간다 (홈 파랑, 원정 주황) */
+.teamDot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--team-home);
+}
+.teamDot[data-side='away'] {
+  background: var(--team-away);
+}
+
+/* 스코어보드 */
+.sb {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.sbTeam {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.sbAway {
+  align-items: flex-end;
+  text-align: right;
+}
+.sbHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.sbAway .sbHead {
+  flex-direction: row-reverse;
+}
+.sbName {
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sbTotal {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.sbTotal strong {
+  color: var(--ink);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.sbTotalLabel {
+  color: var(--muted);
+}
+.sbSets {
+  font-size: 36px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.win {
+  color: var(--ink);
+  font-weight: 800;
+}
+.colon {
+  margin: 0 4px;
+  color: var(--muted);
+}
+.setChips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.setChips li {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--grid);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.setNo {
+  margin-right: 6px;
+  color: var(--muted);
+}
+
+/* 득점 흐름 */
+.legendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.runSwatch {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--team-home) 25%, transparent);
+}
+.runSwatch[data-side='away'] {
+  background: color-mix(in srgb, var(--team-away) 25%, transparent);
+}
+
+/* 득점 원천 */
+.psList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.psHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.psTotal {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.psBar {
+  display: flex;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--grid);
+}
+.psSeg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2px;
+  color: var(--page);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.psSeg + .psSeg {
+  border-left: 2px solid var(--surface);
+}
+.psSeg[data-src='attack'],
+.psSwatch[data-src='attack'] {
+  background: var(--cat-3);
+}
+.psSeg[data-src='block'],
+.psSwatch[data-src='block'] {
+  background: var(--cat-4);
+}
+.psSeg[data-src='serve'],
+.psSwatch[data-src='serve'] {
+  background: var(--cat-5);
+}
+.psSeg[data-src='opponentError'],
+.psSwatch[data-src='opponentError'] {
+  background: var(--neutral);
+}
+.psSeg[data-src='opponentError'] {
+  color: var(--ink);
+}
+.psLegend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 12px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.psLegend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.psLegend strong {
+  margin-left: auto;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.psSwatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* 박스스코어 */
+.rowTeam {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.playerLink {
+  display: inline-flex;
+  gap: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.playerLink:hover {
+  text-decoration: underline;
+}
+.shirt {
+  min-width: 22px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  .sbName {
+    font-size: 15px;
+  }
+  .sbSets {
+    font-size: 26px;
+  }
+}

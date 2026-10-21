@@ -1,0 +1,4739 @@
+{
+ "_note": "reference/reference_metrics.py 로 생성. 수치 단위: % 는 소수 1자리.",
+ "meta": {
+  "date": "2026-10-09T06:30:00.000Z",
+  "home": "HYUNDAI",
+  "away": "TIANJIN",
+  "homeCode": "HYUN26",
+  "awayCode": "TJ",
+  "sets": [
+   [
+    18,
+    25
+   ],
+   [
+    25,
+    16
+   ],
+   [
+    25,
+    23
+   ],
+   [
+    19,
+    25
+   ]
+  ],
+  "rallies": 176,
+  "timeouts": 8,
+  "substitutions": 24
+ },
+ "warnings": [
+  {
+   "code": "MATCH_INCOMPLETE",
+   "sets": 4,
+   "setsWon": [
+    2,
+    2
+   ]
+  }
+ ],
+ "matchSummary": {
+  "home": {
+   "totalPoints": 87,
+   "attackKillPct": 45.4,
+   "attackPoints": 44,
+   "blockPoints": 8,
+   "servePoints": 3,
+   "opponentErrors": 32,
+   "digSuccess": 38,
+   "receptionPositive": 30,
+   "setAssists": 43,
+   "errors": 19
+  },
+  "away": {
+   "totalPoints": 89,
+   "attackKillPct": 45.9,
+   "attackPoints": 50,
+   "blockPoints": 16,
+   "servePoints": 4,
+   "opponentErrors": 19,
+   "digSuccess": 31,
+   "receptionPositive": 30,
+   "setAssists": 49,
+   "errors": 32
+  }
+ },
+ "pointSources": {
+  "home": {
+   "opponentError": 32,
+   "attack": 44,
+   "block": 8,
+   "serve": 3
+  },
+  "away": {
+   "attack": 50,
+   "opponentError": 19,
+   "block": 16,
+   "serve": 4
+  }
+ },
+ "teams": {
+  "home": {
+   "serve": {
+    "n": 87,
+    "ace": 3,
+    "err": 9,
+    "acePct": 3.4,
+    "errPct": 10.3,
+    "eff": -6.9
+   },
+   "reception": {
+    "n": 68,
+    "perfect": 19,
+    "positive": 30,
+    "err": 5,
+    "perfectPct": 27.9,
+    "positivePct": 44.1,
+    "eff": 36.8
+   },
+   "attack": {
+    "n": 97,
+    "kill": 44,
+    "err": 8,
+    "blocked": 16,
+    "killPct": 45.4,
+    "eff": 20.6
+   },
+   "block": {
+    "n": 50,
+    "point": 8,
+    "positive": 8,
+    "err": 24,
+    "perSet": 2.0
+   },
+   "dig": {
+    "n": 46,
+    "success": 38,
+    "successPct": 82.6
+   },
+   "set": {
+    "n": 106,
+    "assist": 43
+   },
+   "points": 55
+  },
+  "away": {
+   "serve": {
+    "n": 89,
+    "ace": 4,
+    "err": 21,
+    "acePct": 4.5,
+    "errPct": 23.6,
+    "eff": -19.1
+   },
+   "reception": {
+    "n": 78,
+    "perfect": 13,
+    "positive": 30,
+    "err": 4,
+    "perfectPct": 16.7,
+    "positivePct": 38.5,
+    "eff": 33.3
+   },
+   "attack": {
+    "n": 109,
+    "kill": 50,
+    "err": 11,
+    "blocked": 8,
+    "killPct": 45.9,
+    "eff": 28.4
+   },
+   "block": {
+    "n": 55,
+    "point": 16,
+    "positive": 10,
+    "err": 17,
+    "perSet": 4.0
+   },
+   "dig": {
+    "n": 41,
+    "success": 31,
+    "successPct": 75.6
+   },
+   "set": {
+    "n": 112,
+    "assist": 49
+   },
+   "points": 70
+  }
+ },
+ "players": {
+  "home": [
+   {
+    "shirtNumber": 16,
+    "code": "LLM-90",
+    "name": "Leyva Leonardo",
+    "positionCode": 1,
+    "serve": {
+     "n": 9,
+     "ace": 0,
+     "err": 0,
+     "acePct": 0.0,
+     "errPct": 0.0,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 18,
+     "perfect": 6,
+     "positive": 8,
+     "err": 2,
+     "perfectPct": 33.3,
+     "positivePct": 44.4,
+     "eff": 33.3
+    },
+    "attack": {
+     "n": 24,
+     "kill": 18,
+     "err": 2,
+     "blocked": 0,
+     "killPct": 75.0,
+     "eff": 66.7
+    },
+    "block": {
+     "n": 1,
+     "point": 1,
+     "positive": 0,
+     "err": 0
+    },
+    "dig": {
+     "n": 5,
+     "success": 5,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 2,
+     "assist": 0
+    },
+    "points": 19
+   },
+   {
+    "shirtNumber": 12,
+    "code": "HDS-01",
+    "name": "Hong Dongseon",
+    "positionCode": 1,
+    "serve": {
+     "n": 20,
+     "ace": 1,
+     "err": 1,
+     "acePct": 5.0,
+     "errPct": 5.0,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 11,
+     "perfect": 2,
+     "positive": 3,
+     "err": 3,
+     "perfectPct": 18.2,
+     "positivePct": 27.3,
+     "eff": 0.0
+    },
+    "attack": {
+     "n": 30,
+     "kill": 7,
+     "err": 2,
+     "blocked": 9,
+     "killPct": 23.3,
+     "eff": -13.3
+    },
+    "block": {
+     "n": 7,
+     "point": 1,
+     "positive": 2,
+     "err": 2
+    },
+    "dig": {
+     "n": 4,
+     "success": 3,
+     "successPct": 75.0
+    },
+    "set": {
+     "n": 2,
+     "assist": 0
+    },
+    "points": 9
+   },
+   {
+    "shirtNumber": 6,
+    "code": "KMG-97",
+    "name": "Kim Myeonggwan",
+    "positionCode": 4,
+    "serve": {
+     "n": 11,
+     "ace": 0,
+     "err": 3,
+     "acePct": 0.0,
+     "errPct": 27.3,
+     "eff": -27.3
+    },
+    "reception": {
+     "n": 0,
+     "perfect": 0,
+     "positive": 0,
+     "err": 0,
+     "perfectPct": null,
+     "positivePct": null,
+     "eff": null
+    },
+    "attack": {
+     "n": 17,
+     "kill": 7,
+     "err": 3,
+     "blocked": 4,
+     "killPct": 41.2,
+     "eff": 0.0
+    },
+    "block": {
+     "n": 9,
+     "point": 1,
+     "positive": 1,
+     "err": 6
+    },
+    "dig": {
+     "n": 9,
+     "success": 7,
+     "successPct": 77.8
+    },
+    "set": {
+     "n": 2,
+     "assist": 1
+    },
+    "points": 8
+   },
+   {
+    "shirtNumber": 11,
+    "code": "CMH-88",
+    "name": "Choi Minho",
+    "positionCode": 3,
+    "serve": {
+     "n": 15,
+     "ace": 0,
+     "err": 2,
+     "acePct": 0.0,
+     "errPct": 13.3,
+     "eff": -13.3
+    },
+    "reception": {
+     "n": 4,
+     "perfect": 1,
+     "positive": 3,
+     "err": 0,
+     "perfectPct": 25.0,
+     "positivePct": 75.0,
+     "eff": 75.0
+    },
+    "attack": {
+     "n": 5,
+     "kill": 3,
+     "err": 0,
+     "blocked": 1,
+     "killPct": 60.0,
+     "eff": 40.0
+    },
+    "block": {
+     "n": 17,
+     "point": 4,
+     "positive": 3,
+     "err": 4
+    },
+    "dig": {
+     "n": 3,
+     "success": 3,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 2,
+     "assist": 1
+    },
+    "points": 7
+   },
+   {
+    "shirtNumber": 10,
+    "code": "KJY-02",
+    "name": "Kim Jinyoung",
+    "positionCode": 3,
+    "serve": {
+     "n": 10,
+     "ace": 1,
+     "err": 1,
+     "acePct": 10.0,
+     "errPct": 10.0,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 0,
+     "perfect": 0,
+     "positive": 0,
+     "err": 0,
+     "perfectPct": null,
+     "positivePct": null,
+     "eff": null
+    },
+    "attack": {
+     "n": 7,
+     "kill": 4,
+     "err": 0,
+     "blocked": 1,
+     "killPct": 57.1,
+     "eff": 42.9
+    },
+    "block": {
+     "n": 6,
+     "point": 0,
+     "positive": 1,
+     "err": 4
+    },
+    "dig": {
+     "n": 1,
+     "success": 1,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 9,
+     "assist": 3
+    },
+    "points": 5
+   },
+   {
+    "shirtNumber": 23,
+    "code": "LSJ-00",
+    "name": "Lee Seungjun",
+    "positionCode": 1,
+    "serve": {
+     "n": 3,
+     "ace": 0,
+     "err": 0,
+     "acePct": 0.0,
+     "errPct": 0.0,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 4,
+     "perfect": 1,
+     "positive": 1,
+     "err": 0,
+     "perfectPct": 25.0,
+     "positivePct": 25.0,
+     "eff": 25.0
+    },
+    "attack": {
+     "n": 9,
+     "kill": 3,
+     "err": 0,
+     "blocked": 1,
+     "killPct": 33.3,
+     "eff": 22.2
+    },
+    "block": {
+     "n": 2,
+     "point": 1,
+     "positive": 1,
+     "err": 0
+    },
+    "dig": {
+     "n": 1,
+     "success": 1,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 1,
+     "assist": 0
+    },
+    "points": 4
+   },
+   {
+    "shirtNumber": 20,
+    "code": "LJH-01",
+    "name": "Lee Junhyeop",
+    "positionCode": 4,
+    "serve": {
+     "n": 10,
+     "ace": 1,
+     "err": 2,
+     "acePct": 10.0,
+     "errPct": 20.0,
+     "eff": -10.0
+    },
+    "reception": {
+     "n": 0,
+     "perfect": 0,
+     "positive": 0,
+     "err": 0,
+     "perfectPct": null,
+     "positivePct": null,
+     "eff": null
+    },
+    "attack": {
+     "n": 0,
+     "kill": 0,
+     "err": 0,
+     "blocked": 0,
+     "killPct": null,
+     "eff": null
+    },
+    "block": {
+     "n": 2,
+     "point": 0,
+     "positive": 0,
+     "err": 2
+    },
+    "dig": {
+     "n": 6,
+     "success": 6,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 44,
+     "assist": 23
+    },
+    "points": 1
+   },
+   {
+    "shirtNumber": 33,
+    "code": "BJS-06",
+    "name": "Bae Junsol",
+    "positionCode": 4,
+    "serve": {
+     "n": 5,
+     "ace": 0,
+     "err": 0,
+     "acePct": 0.0,
+     "errPct": 0.0,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 0,
+     "perfect": 0,
+     "positive": 0,
+     "err": 0,
+     "perfectPct": null,
+     "positivePct": null,
+     "eff": null
+    },
+    "attack": {
+     "n": 2,
+     "kill": 1,
+     "err": 1,
+     "blocked": 0,
+     "killPct": 50.0,
+     "eff": 0.0
+    },
+    "block": {
+     "n": 3,
+     "point": 0,
+     "positive": 0,
+     "err": 3
+    },
+    "dig": {
+     "n": 4,
+     "success": 3,
+     "successPct": 75.0
+    },
+    "set": {
+     "n": 37,
+     "assist": 12
+    },
+    "points": 1
+   },
+   {
+    "shirtNumber": 71,
+    "code": "SWG-97",
+    "name": "Song Wongeun",
+    "positionCode": 3,
+    "serve": {
+     "n": 4,
+     "ace": 0,
+     "err": 0,
+     "acePct": 0.0,
+     "errPct": 0.0,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 1,
+     "perfect": 1,
+     "positive": 1,
+     "err": 0,
+     "perfectPct": 100.0,
+     "positivePct": 100.0,
+     "eff": 100.0
+    },
+    "attack": {
+     "n": 3,
+     "kill": 1,
+     "err": 0,
+     "blocked": 0,
+     "killPct": 33.3,
+     "eff": 33.3
+    },
+    "block": {
+     "n": 3,
+     "point": 0,
+     "positive": 0,
+     "err": 3
+    },
+    "dig": {
+     "n": 1,
+     "success": 1,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 0,
+     "assist": 0
+    },
+    "points": 1
+   },
+   {
+    "shirtNumber": 14,
+    "code": "OER-97",
+    "name": "Oh Eunyeol",
+    "positionCode": 0,
+    "serve": {
+     "n": 0,
+     "ace": 0,
+     "err": 0,
+     "acePct": null,
+     "errPct": null,
+     "eff": null
+    },
+    "reception": {
+     "n": 19,
+     "perfect": 6,
+     "positive": 11,
+     "err": 0,
+     "perfectPct": 31.6,
+     "positivePct": 57.9,
+     "eff": 57.9
+    },
+    "attack": {
+     "n": 0,
+     "kill": 0,
+     "err": 0,
+     "blocked": 0,
+     "killPct": null,
+     "eff": null
+    },
+    "block": {
+     "n": 0,
+     "point": 0,
+     "positive": 0,
+     "err": 0
+    },
+    "dig": {
+     "n": 7,
+     "success": 6,
+     "successPct": 85.7
+    },
+    "set": {
+     "n": 4,
+     "assist": 2
+    },
+    "points": 0
+   },
+   {
+    "shirtNumber": 56,
+    "code": "LSW-94",
+    "name": "Lee Siwoo",
+    "positionCode": 1,
+    "serve": {
+     "n": 0,
+     "ace": 0,
+     "err": 0,
+     "acePct": null,
+     "errPct": null,
+     "eff": null
+    },
+    "reception": {
+     "n": 6,
+     "perfect": 1,
+     "positive": 1,
+     "err": 0,
+     "perfectPct": 16.7,
+     "positivePct": 16.7,
+     "eff": 16.7
+    },
+    "attack": {
+     "n": 0,
+     "kill": 0,
+     "err": 0,
+     "blocked": 0,
+     "killPct": null,
+     "eff": null
+    },
+    "block": {
+     "n": 0,
+     "point": 0,
+     "positive": 0,
+     "err": 0
+    },
+    "dig": {
+     "n": 2,
+     "success": 1,
+     "successPct": 50.0
+    },
+    "set": {
+     "n": 2,
+     "assist": 0
+    },
+    "points": 0
+   },
+   {
+    "shirtNumber": 67,
+    "code": "JAS-02",
+    "name": "Jang Ahsung",
+    "positionCode": 0,
+    "serve": {
+     "n": 0,
+     "ace": 0,
+     "err": 0,
+     "acePct": null,
+     "errPct": null,
+     "eff": null
+    },
+    "reception": {
+     "n": 5,
+     "perfect": 1,
+     "positive": 2,
+     "err": 0,
+     "perfectPct": 20.0,
+     "positivePct": 40.0,
+     "eff": 40.0
+    },
+    "attack": {
+     "n": 0,
+     "kill": 0,
+     "err": 0,
+     "blocked": 0,
+     "killPct": null,
+     "eff": null
+    },
+    "block": {
+     "n": 0,
+     "point": 0,
+     "positive": 0,
+     "err": 0
+    },
+    "dig": {
+     "n": 3,
+     "success": 1,
+     "successPct": 33.3
+    },
+    "set": {
+     "n": 1,
+     "assist": 1
+    },
+    "points": 0
+   }
+  ],
+  "away": [
+   {
+    "shirtNumber": 4,
+    "code": "TJ-04",
+    "name": "Yuan Dangyi",
+    "positionCode": 1,
+    "serve": {
+     "n": 8,
+     "ace": 1,
+     "err": 1,
+     "acePct": 12.5,
+     "errPct": 12.5,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 20,
+     "perfect": 6,
+     "positive": 9,
+     "err": 1,
+     "perfectPct": 30.0,
+     "positivePct": 45.0,
+     "eff": 40.0
+    },
+    "attack": {
+     "n": 15,
+     "kill": 8,
+     "err": 3,
+     "blocked": 0,
+     "killPct": 53.3,
+     "eff": 33.3
+    },
+    "block": {
+     "n": 3,
+     "point": 2,
+     "positive": 0,
+     "err": 1
+    },
+    "dig": {
+     "n": 6,
+     "success": 4,
+     "successPct": 66.7
+    },
+    "set": {
+     "n": 4,
+     "assist": 0
+    },
+    "points": 11
+   },
+   {
+    "shirtNumber": 21,
+    "code": "TJ-21",
+    "name": "Lin Junnan",
+    "positionCode": 1,
+    "serve": {
+     "n": 10,
+     "ace": 0,
+     "err": 2,
+     "acePct": 0.0,
+     "errPct": 20.0,
+     "eff": -20.0
+    },
+    "reception": {
+     "n": 28,
+     "perfect": 4,
+     "positive": 12,
+     "err": 1,
+     "perfectPct": 14.3,
+     "positivePct": 42.9,
+     "eff": 39.3
+    },
+    "attack": {
+     "n": 32,
+     "kill": 10,
+     "err": 3,
+     "blocked": 4,
+     "killPct": 31.3,
+     "eff": 9.4
+    },
+    "block": {
+     "n": 8,
+     "point": 1,
+     "positive": 1,
+     "err": 6
+    },
+    "dig": {
+     "n": 2,
+     "success": 2,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 0,
+     "assist": 0
+    },
+    "points": 11
+   },
+   {
+    "shirtNumber": 2,
+    "code": "TJ-02",
+    "name": "Zhai Haonan",
+    "positionCode": 2,
+    "serve": {
+     "n": 8,
+     "ace": 0,
+     "err": 0,
+     "acePct": 0.0,
+     "errPct": 0.0,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 0,
+     "perfect": 0,
+     "positive": 0,
+     "err": 0,
+     "perfectPct": null,
+     "positivePct": null,
+     "eff": null
+    },
+    "attack": {
+     "n": 16,
+     "kill": 8,
+     "err": 2,
+     "blocked": 2,
+     "killPct": 50.0,
+     "eff": 25.0
+    },
+    "block": {
+     "n": 7,
+     "point": 1,
+     "positive": 3,
+     "err": 0
+    },
+    "dig": {
+     "n": 4,
+     "success": 2,
+     "successPct": 50.0
+    },
+    "set": {
+     "n": 3,
+     "assist": 1
+    },
+    "points": 9
+   },
+   {
+    "shirtNumber": 20,
+    "code": "TJ-20",
+    "name": "Kuai Yanrui",
+    "positionCode": 1,
+    "serve": {
+     "n": 6,
+     "ace": 0,
+     "err": 4,
+     "acePct": 0.0,
+     "errPct": 66.7,
+     "eff": -66.7
+    },
+    "reception": {
+     "n": 17,
+     "perfect": 2,
+     "positive": 4,
+     "err": 2,
+     "perfectPct": 11.8,
+     "positivePct": 23.5,
+     "eff": 11.8
+    },
+    "attack": {
+     "n": 15,
+     "kill": 9,
+     "err": 1,
+     "blocked": 0,
+     "killPct": 60.0,
+     "eff": 53.3
+    },
+    "block": {
+     "n": 2,
+     "point": 0,
+     "positive": 1,
+     "err": 1
+    },
+    "dig": {
+     "n": 3,
+     "success": 3,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 0,
+     "assist": 0
+    },
+    "points": 9
+   },
+   {
+    "shirtNumber": 14,
+    "code": "TJ-14",
+    "name": "Jin Dongchen",
+    "positionCode": 3,
+    "serve": {
+     "n": 10,
+     "ace": 0,
+     "err": 0,
+     "acePct": 0.0,
+     "errPct": 0.0,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 2,
+     "perfect": 0,
+     "positive": 1,
+     "err": 0,
+     "perfectPct": 0.0,
+     "positivePct": 50.0,
+     "eff": 50.0
+    },
+    "attack": {
+     "n": 7,
+     "kill": 1,
+     "err": 1,
+     "blocked": 1,
+     "killPct": 14.3,
+     "eff": -14.3
+    },
+    "block": {
+     "n": 13,
+     "point": 7,
+     "positive": 1,
+     "err": 1
+    },
+    "dig": {
+     "n": 4,
+     "success": 3,
+     "successPct": 75.0
+    },
+    "set": {
+     "n": 0,
+     "assist": 0
+    },
+    "points": 8
+   },
+   {
+    "shirtNumber": 1,
+    "code": "TJ-01",
+    "name": "Yin Jixun",
+    "positionCode": 3,
+    "serve": {
+     "n": 4,
+     "ace": 0,
+     "err": 2,
+     "acePct": 0.0,
+     "errPct": 50.0,
+     "eff": -50.0
+    },
+    "reception": {
+     "n": 2,
+     "perfect": 0,
+     "positive": 1,
+     "err": 0,
+     "perfectPct": 0.0,
+     "positivePct": 50.0,
+     "eff": 50.0
+    },
+    "attack": {
+     "n": 8,
+     "kill": 6,
+     "err": 0,
+     "blocked": 0,
+     "killPct": 75.0,
+     "eff": 75.0
+    },
+    "block": {
+     "n": 4,
+     "point": 1,
+     "positive": 0,
+     "err": 2
+    },
+    "dig": {
+     "n": 1,
+     "success": 1,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 0,
+     "assist": 0
+    },
+    "points": 7
+   },
+   {
+    "shirtNumber": 24,
+    "code": "TJ-24",
+    "name": "Zhang Jinfu",
+    "positionCode": 2,
+    "serve": {
+     "n": 9,
+     "ace": 1,
+     "err": 3,
+     "acePct": 11.1,
+     "errPct": 33.3,
+     "eff": -22.2
+    },
+    "reception": {
+     "n": 0,
+     "perfect": 0,
+     "positive": 0,
+     "err": 0,
+     "perfectPct": null,
+     "positivePct": null,
+     "eff": null
+    },
+    "attack": {
+     "n": 9,
+     "kill": 4,
+     "err": 1,
+     "blocked": 1,
+     "killPct": 44.4,
+     "eff": 22.2
+    },
+    "block": {
+     "n": 3,
+     "point": 2,
+     "positive": 1,
+     "err": 0
+    },
+    "dig": {
+     "n": 1,
+     "success": 1,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 2,
+     "assist": 1
+    },
+    "points": 7
+   },
+   {
+    "shirtNumber": 15,
+    "code": "TJ-15",
+    "name": "Han Wenhao",
+    "positionCode": 4,
+    "serve": {
+     "n": 9,
+     "ace": 2,
+     "err": 2,
+     "acePct": 22.2,
+     "errPct": 22.2,
+     "eff": 0.0
+    },
+    "reception": {
+     "n": 0,
+     "perfect": 0,
+     "positive": 0,
+     "err": 0,
+     "perfectPct": null,
+     "positivePct": null,
+     "eff": null
+    },
+    "attack": {
+     "n": 1,
+     "kill": 0,
+     "err": 0,
+     "blocked": 0,
+     "killPct": 0.0,
+     "eff": 0.0
+    },
+    "block": {
+     "n": 1,
+     "point": 1,
+     "positive": 0,
+     "err": 0
+    },
+    "dig": {
+     "n": 2,
+     "success": 1,
+     "successPct": 50.0
+    },
+    "set": {
+     "n": 21,
+     "assist": 11
+    },
+    "points": 3
+   },
+   {
+    "shirtNumber": 7,
+    "code": "TJ-07",
+    "name": "Chen Longhai",
+    "positionCode": 3,
+    "serve": {
+     "n": 8,
+     "ace": 0,
+     "err": 1,
+     "acePct": 0.0,
+     "errPct": 12.5,
+     "eff": -12.5
+    },
+    "reception": {
+     "n": 0,
+     "perfect": 0,
+     "positive": 0,
+     "err": 0,
+     "perfectPct": null,
+     "positivePct": null,
+     "eff": null
+    },
+    "attack": {
+     "n": 3,
+     "kill": 2,
+     "err": 0,
+     "blocked": 0,
+     "killPct": 66.7,
+     "eff": 66.7
+    },
+    "block": {
+     "n": 3,
+     "point": 0,
+     "positive": 2,
+     "err": 1
+    },
+    "dig": {
+     "n": 0,
+     "success": 0,
+     "successPct": null
+    },
+    "set": {
+     "n": 0,
+     "assist": 0
+    },
+    "points": 2
+   },
+   {
+    "shirtNumber": 16,
+    "code": "TJ-16",
+    "name": "Bai Haochen",
+    "positionCode": 3,
+    "serve": {
+     "n": 11,
+     "ace": 0,
+     "err": 2,
+     "acePct": 0.0,
+     "errPct": 18.2,
+     "eff": -18.2
+    },
+    "reception": {
+     "n": 1,
+     "perfect": 0,
+     "positive": 1,
+     "err": 0,
+     "perfectPct": 0.0,
+     "positivePct": 100.0,
+     "eff": 100.0
+    },
+    "attack": {
+     "n": 1,
+     "kill": 1,
+     "err": 0,
+     "blocked": 0,
+     "killPct": 100.0,
+     "eff": 100.0
+    },
+    "block": {
+     "n": 8,
+     "point": 1,
+     "positive": 0,
+     "err": 3
+    },
+    "dig": {
+     "n": 0,
+     "success": 0,
+     "successPct": null
+    },
+    "set": {
+     "n": 0,
+     "assist": 0
+    },
+    "points": 2
+   },
+   {
+    "shirtNumber": 9,
+    "code": "TJ-09",
+    "name": "Wang Zhanhao",
+    "positionCode": 4,
+    "serve": {
+     "n": 6,
+     "ace": 0,
+     "err": 4,
+     "acePct": 0.0,
+     "errPct": 66.7,
+     "eff": -66.7
+    },
+    "reception": {
+     "n": 0,
+     "perfect": 0,
+     "positive": 0,
+     "err": 0,
+     "perfectPct": null,
+     "positivePct": null,
+     "eff": null
+    },
+    "attack": {
+     "n": 2,
+     "kill": 1,
+     "err": 0,
+     "blocked": 0,
+     "killPct": 50.0,
+     "eff": 50.0
+    },
+    "block": {
+     "n": 3,
+     "point": 0,
+     "positive": 1,
+     "err": 2
+    },
+    "dig": {
+     "n": 6,
+     "success": 6,
+     "successPct": 100.0
+    },
+    "set": {
+     "n": 73,
+     "assist": 36
+    },
+    "points": 1
+   },
+   {
+    "shirtNumber": 11,
+    "code": "TJ-11",
+    "name": "Yi Tenglong",
+    "positionCode": 0,
+    "serve": {
+     "n": 0,
+     "ace": 0,
+     "err": 0,
+     "acePct": null,
+     "errPct": null,
+     "eff": null
+    },
+    "reception": {
+     "n": 8,
+     "perfect": 1,
+     "positive": 2,
+     "err": 0,
+     "perfectPct": 12.5,
+     "positivePct": 25.0,
+     "eff": 25.0
+    },
+    "attack": {
+     "n": 0,
+     "kill": 0,
+     "err": 0,
+     "blocked": 0,
+     "killPct": null,
+     "eff": null
+    },
+    "block": {
+     "n": 0,
+     "point": 0,
+     "positive": 0,
+     "err": 0
+    },
+    "dig": {
+     "n": 12,
+     "success": 8,
+     "successPct": 66.7
+    },
+    "set": {
+     "n": 9,
+     "assist": 0
+    },
+    "points": 0
+   }
+  ]
+ },
+ "sideoutBreak": {
+  "home": {
+   "sideout": {
+    "won": 61,
+    "n": 89,
+    "pct": 68.5
+   },
+   "break": {
+    "won": 26,
+    "n": 87,
+    "pct": 29.9
+   },
+   "rotations": [
+    {
+     "rotation": 1,
+     "sideout": {
+      "won": 12,
+      "n": 19,
+      "pct": 63.2
+     },
+     "break": {
+      "won": 5,
+      "n": 15,
+      "pct": 33.3
+     }
+    },
+    {
+     "rotation": 2,
+     "sideout": {
+      "won": 9,
+      "n": 14,
+      "pct": 64.3
+     },
+     "break": {
+      "won": 5,
+      "n": 14,
+      "pct": 35.7
+     }
+    },
+    {
+     "rotation": 3,
+     "sideout": {
+      "won": 9,
+      "n": 15,
+      "pct": 60.0
+     },
+     "break": {
+      "won": 2,
+      "n": 11,
+      "pct": 18.2
+     }
+    },
+    {
+     "rotation": 4,
+     "sideout": {
+      "won": 10,
+      "n": 12,
+      "pct": 83.3
+     },
+     "break": {
+      "won": 2,
+      "n": 12,
+      "pct": 16.7
+     }
+    },
+    {
+     "rotation": 5,
+     "sideout": {
+      "won": 10,
+      "n": 14,
+      "pct": 71.4
+     },
+     "break": {
+      "won": 4,
+      "n": 15,
+      "pct": 26.7
+     }
+    },
+    {
+     "rotation": 6,
+     "sideout": {
+      "won": 11,
+      "n": 15,
+      "pct": 73.3
+     },
+     "break": {
+      "won": 8,
+      "n": 20,
+      "pct": 40.0
+     }
+    }
+   ]
+  },
+  "away": {
+   "sideout": {
+    "won": 61,
+    "n": 87,
+    "pct": 70.1
+   },
+   "break": {
+    "won": 28,
+    "n": 89,
+    "pct": 31.5
+   },
+   "rotations": [
+    {
+     "rotation": 1,
+     "sideout": {
+      "won": 10,
+      "n": 16,
+      "pct": 62.5
+     },
+     "break": {
+      "won": 6,
+      "n": 15,
+      "pct": 40.0
+     }
+    },
+    {
+     "rotation": 2,
+     "sideout": {
+      "won": 8,
+      "n": 10,
+      "pct": 80.0
+     },
+     "break": {
+      "won": 3,
+      "n": 11,
+      "pct": 27.3
+     }
+    },
+    {
+     "rotation": 3,
+     "sideout": {
+      "won": 8,
+      "n": 9,
+      "pct": 88.9
+     },
+     "break": {
+      "won": 3,
+      "n": 12,
+      "pct": 25.0
+     }
+    },
+    {
+     "rotation": 4,
+     "sideout": {
+      "won": 10,
+      "n": 12,
+      "pct": 83.3
+     },
+     "break": {
+      "won": 6,
+      "n": 17,
+      "pct": 35.3
+     }
+    },
+    {
+     "rotation": 5,
+     "sideout": {
+      "won": 12,
+      "n": 22,
+      "pct": 54.5
+     },
+     "break": {
+      "won": 10,
+      "n": 22,
+      "pct": 45.5
+     }
+    },
+    {
+     "rotation": 6,
+     "sideout": {
+      "won": 13,
+      "n": 18,
+      "pct": 72.2
+     },
+     "break": {
+      "won": 0,
+      "n": 12,
+      "pct": 0.0
+     }
+    }
+   ]
+  }
+ },
+ "phase": {
+  "home": {
+   "sideout": {
+    "n": 60,
+    "kill": 30,
+    "killPct": 50.0,
+    "eff": 26.7
+   },
+   "transition": {
+    "n": 37,
+    "kill": 14,
+    "killPct": 37.8,
+    "eff": 10.8
+   }
+  },
+  "away": {
+   "sideout": {
+    "n": 71,
+    "kill": 33,
+    "killPct": 46.5,
+    "eff": 33.8
+   },
+   "transition": {
+    "n": 38,
+    "kill": 17,
+    "killPct": 44.7,
+    "eff": 18.4
+   }
+  }
+ },
+ "clutch": {
+  "home": {
+   "normal": {
+    "rallies": 134,
+    "winPct": 48.5,
+    "attack": 78,
+    "killPct": 43.6,
+    "attackEff": 19.2
+   },
+   "after20": {
+    "rallies": 42,
+    "winPct": 52.4,
+    "attack": 19,
+    "killPct": 52.6,
+    "attackEff": 26.3
+   },
+   "deuce": {
+    "rallies": 0,
+    "winPct": null,
+    "attack": 0,
+    "killPct": null,
+    "attackEff": null
+   }
+  },
+  "away": {
+   "normal": {
+    "rallies": 134,
+    "winPct": 51.5,
+    "attack": 88,
+    "killPct": 44.3,
+    "attackEff": 28.4
+   },
+   "after20": {
+    "rallies": 42,
+    "winPct": 47.6,
+    "attack": 21,
+    "killPct": 52.4,
+    "attackEff": 28.6
+   },
+   "deuce": {
+    "rallies": 0,
+    "winPct": null,
+    "attack": 0,
+    "killPct": null,
+    "attackEff": null
+   }
+  }
+ },
+ "runs": [
+  {
+   "set": 1,
+   "team": "away",
+   "length": 3,
+   "fromScore": [
+    1,
+    2
+   ],
+   "toScore": [
+    1,
+    5
+   ],
+   "fromRally": 4,
+   "toRally": 6,
+   "server": 2,
+   "opponentRotation": 6,
+   "end": {
+    "by": "attack",
+    "afterTimeout": true,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 1,
+   "team": "away",
+   "length": 3,
+   "fromScore": [
+    7,
+    10
+   ],
+   "toScore": [
+    7,
+    13
+   ],
+   "fromRally": 18,
+   "toRally": 20,
+   "server": 7,
+   "opponentRotation": 1,
+   "end": {
+    "by": "attack",
+    "afterTimeout": false,
+    "afterSubstitution": true
+   }
+  },
+  {
+   "set": 1,
+   "team": "away",
+   "length": 3,
+   "fromScore": [
+    14,
+    20
+   ],
+   "toScore": [
+    14,
+    23
+   ],
+   "fromRally": 35,
+   "toRally": 37,
+   "server": 7,
+   "opponentRotation": 1,
+   "end": {
+    "by": "opponentError",
+    "afterTimeout": false,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 1,
+   "team": "home",
+   "length": 3,
+   "fromScore": [
+    14,
+    23
+   ],
+   "toScore": [
+    17,
+    23
+   ],
+   "fromRally": 38,
+   "toRally": 40,
+   "server": 12,
+   "opponentRotation": 5,
+   "end": {
+    "by": "attack",
+    "afterTimeout": false,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 2,
+   "team": "home",
+   "length": 4,
+   "fromScore": [
+    1,
+    1
+   ],
+   "toScore": [
+    5,
+    1
+   ],
+   "fromRally": 3,
+   "toRally": 6,
+   "server": 11,
+   "opponentRotation": 5,
+   "end": {
+    "by": "attack",
+    "afterTimeout": true,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 2,
+   "team": "home",
+   "length": 3,
+   "fromScore": [
+    9,
+    5
+   ],
+   "toScore": [
+    12,
+    5
+   ],
+   "fromRally": 15,
+   "toRally": 17,
+   "server": 20,
+   "opponentRotation": 1,
+   "end": {
+    "by": "attack",
+    "afterTimeout": false,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 3,
+   "team": "away",
+   "length": 3,
+   "fromScore": [
+    2,
+    0
+   ],
+   "toScore": [
+    2,
+    3
+   ],
+   "fromRally": 3,
+   "toRally": 5,
+   "server": 14,
+   "opponentRotation": 1,
+   "end": {
+    "by": "attack",
+    "afterTimeout": false,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 3,
+   "team": "home",
+   "length": 4,
+   "fromScore": [
+    9,
+    11
+   ],
+   "toScore": [
+    13,
+    11
+   ],
+   "fromRally": 21,
+   "toRally": 24,
+   "server": 12,
+   "opponentRotation": 5,
+   "end": {
+    "by": "attack",
+    "afterTimeout": true,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 4,
+   "team": "away",
+   "length": 3,
+   "fromScore": [
+    4,
+    4
+   ],
+   "toScore": [
+    4,
+    7
+   ],
+   "fromRally": 9,
+   "toRally": 11,
+   "server": 16,
+   "opponentRotation": 3,
+   "end": {
+    "by": "opponentError",
+    "afterTimeout": true,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 4,
+   "team": "away",
+   "length": 5,
+   "fromScore": [
+    5,
+    7
+   ],
+   "toScore": [
+    5,
+    12
+   ],
+   "fromRally": 13,
+   "toRally": 17,
+   "server": 15,
+   "opponentRotation": 2,
+   "end": {
+    "by": "attack",
+    "afterTimeout": false,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 4,
+   "team": "away",
+   "length": 4,
+   "fromScore": [
+    12,
+    17
+   ],
+   "toScore": [
+    12,
+    21
+   ],
+   "fromRally": 30,
+   "toRally": 33,
+   "server": 16,
+   "opponentRotation": 3,
+   "end": {
+    "by": "attack",
+    "afterTimeout": false,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 4,
+   "team": "home",
+   "length": 3,
+   "fromScore": [
+    12,
+    21
+   ],
+   "toScore": [
+    15,
+    21
+   ],
+   "fromRally": 34,
+   "toRally": 36,
+   "server": 71,
+   "opponentRotation": 5,
+   "end": {
+    "by": "attack",
+    "afterTimeout": false,
+    "afterSubstitution": false
+   }
+  },
+  {
+   "set": 4,
+   "team": "home",
+   "length": 3,
+   "fromScore": [
+    16,
+    24
+   ],
+   "toScore": [
+    19,
+    24
+   ],
+   "fromRally": 41,
+   "toRally": 43,
+   "server": 12,
+   "opponentRotation": 6,
+   "end": {
+    "by": "attack",
+    "afterTimeout": false,
+    "afterSubstitution": false
+   }
+  }
+ ],
+ "timeouts": [
+  {
+   "set": 1,
+   "team": "home",
+   "score": [
+    1,
+    5
+   ],
+   "afterRally": 6,
+   "opponentRunBefore": 3,
+   "requesterServing": false,
+   "nextRallyWon": true,
+   "next3Diff": -1
+  },
+  {
+   "set": 1,
+   "team": "home",
+   "score": [
+    9,
+    16
+   ],
+   "afterRally": 25,
+   "opponentRunBefore": 2,
+   "requesterServing": false,
+   "nextRallyWon": true,
+   "next3Diff": 1
+  },
+  {
+   "set": 2,
+   "team": "away",
+   "score": [
+    5,
+    1
+   ],
+   "afterRally": 6,
+   "opponentRunBefore": 4,
+   "requesterServing": false,
+   "nextRallyWon": true,
+   "next3Diff": 1
+  },
+  {
+   "set": 2,
+   "team": "away",
+   "score": [
+    20,
+    11
+   ],
+   "afterRally": 31,
+   "opponentRunBefore": 2,
+   "requesterServing": false,
+   "nextRallyWon": true,
+   "next3Diff": 1
+  },
+  {
+   "set": 3,
+   "team": "away",
+   "score": [
+    13,
+    11
+   ],
+   "afterRally": 24,
+   "opponentRunBefore": 4,
+   "requesterServing": false,
+   "nextRallyWon": true,
+   "next3Diff": 1
+  },
+  {
+   "set": 3,
+   "team": "away",
+   "score": [
+    18,
+    16
+   ],
+   "afterRally": 34,
+   "opponentRunBefore": 2,
+   "requesterServing": false,
+   "nextRallyWon": true,
+   "next3Diff": 1
+  },
+  {
+   "set": 4,
+   "team": "home",
+   "score": [
+    4,
+    7
+   ],
+   "afterRally": 11,
+   "opponentRunBefore": 3,
+   "requesterServing": false,
+   "nextRallyWon": true,
+   "next3Diff": -1
+  },
+  {
+   "set": 4,
+   "team": "home",
+   "score": [
+    9,
+    16
+   ],
+   "afterRally": 25,
+   "opponentRunBefore": 2,
+   "requesterServing": false,
+   "nextRallyWon": true,
+   "next3Diff": 1
+  }
+ ],
+ "rallyChain": {
+  "links": {
+   "home": [
+    {
+     "source": "att1:blocked",
+     "target": "result:lost",
+     "value": 8
+    },
+    {
+     "source": "att1:continue",
+     "target": "result:lost",
+     "value": 7
+    },
+    {
+     "source": "att1:continue",
+     "target": "result:won",
+     "value": 9
+    },
+    {
+     "source": "att1:error",
+     "target": "result:lost",
+     "value": 6
+    },
+    {
+     "source": "att1:kill",
+     "target": "result:won",
+     "value": 30
+    },
+    {
+     "source": "att1:none",
+     "target": "result:lost",
+     "value": 7
+    },
+    {
+     "source": "att1:none",
+     "target": "result:won",
+     "value": 1
+    },
+    {
+     "source": "rec:!",
+     "target": "att1:blocked",
+     "value": 1
+    },
+    {
+     "source": "rec:!",
+     "target": "att1:continue",
+     "value": 7
+    },
+    {
+     "source": "rec:!",
+     "target": "att1:error",
+     "value": 2
+    },
+    {
+     "source": "rec:!",
+     "target": "att1:kill",
+     "value": 5
+    },
+    {
+     "source": "rec:!",
+     "target": "att1:none",
+     "value": 1
+    },
+    {
+     "source": "rec:#",
+     "target": "att1:continue",
+     "value": 3
+    },
+    {
+     "source": "rec:#",
+     "target": "att1:error",
+     "value": 3
+    },
+    {
+     "source": "rec:#",
+     "target": "att1:kill",
+     "value": 13
+    },
+    {
+     "source": "rec:+",
+     "target": "att1:blocked",
+     "value": 2
+    },
+    {
+     "source": "rec:+",
+     "target": "att1:continue",
+     "value": 2
+    },
+    {
+     "source": "rec:+",
+     "target": "att1:error",
+     "value": 1
+    },
+    {
+     "source": "rec:+",
+     "target": "att1:kill",
+     "value": 6
+    },
+    {
+     "source": "rec:-",
+     "target": "att1:blocked",
+     "value": 5
+    },
+    {
+     "source": "rec:-",
+     "target": "att1:continue",
+     "value": 4
+    },
+    {
+     "source": "rec:-",
+     "target": "att1:kill",
+     "value": 6
+    },
+    {
+     "source": "rec:-",
+     "target": "att1:none",
+     "value": 2
+    },
+    {
+     "source": "rec:/",
+     "target": "att1:none",
+     "value": 1
+    },
+    {
+     "source": "rec:=",
+     "target": "att1:none",
+     "value": 4
+    }
+   ],
+   "away": [
+    {
+     "source": "att1:blocked",
+     "target": "result:lost",
+     "value": 4
+    },
+    {
+     "source": "att1:continue",
+     "target": "result:lost",
+     "value": 11
+    },
+    {
+     "source": "att1:continue",
+     "target": "result:won",
+     "value": 18
+    },
+    {
+     "source": "att1:error",
+     "target": "result:lost",
+     "value": 5
+    },
+    {
+     "source": "att1:kill",
+     "target": "result:won",
+     "value": 33
+    },
+    {
+     "source": "att1:none",
+     "target": "result:lost",
+     "value": 6
+    },
+    {
+     "source": "att1:none",
+     "target": "result:won",
+     "value": 1
+    },
+    {
+     "source": "rec:!",
+     "target": "att1:continue",
+     "value": 11
+    },
+    {
+     "source": "rec:!",
+     "target": "att1:error",
+     "value": 2
+    },
+    {
+     "source": "rec:!",
+     "target": "att1:kill",
+     "value": 13
+    },
+    {
+     "source": "rec:#",
+     "target": "att1:continue",
+     "value": 3
+    },
+    {
+     "source": "rec:#",
+     "target": "att1:kill",
+     "value": 10
+    },
+    {
+     "source": "rec:+",
+     "target": "att1:blocked",
+     "value": 1
+    },
+    {
+     "source": "rec:+",
+     "target": "att1:continue",
+     "value": 5
+    },
+    {
+     "source": "rec:+",
+     "target": "att1:error",
+     "value": 3
+    },
+    {
+     "source": "rec:+",
+     "target": "att1:kill",
+     "value": 8
+    },
+    {
+     "source": "rec:-",
+     "target": "att1:blocked",
+     "value": 3
+    },
+    {
+     "source": "rec:-",
+     "target": "att1:continue",
+     "value": 10
+    },
+    {
+     "source": "rec:-",
+     "target": "att1:kill",
+     "value": 2
+    },
+    {
+     "source": "rec:-",
+     "target": "att1:none",
+     "value": 3
+    },
+    {
+     "source": "rec:/",
+     "target": "att1:none",
+     "value": 1
+    },
+    {
+     "source": "rec:=",
+     "target": "att1:none",
+     "value": 3
+    }
+   ]
+  },
+  "table": {
+   "home": [
+    {
+     "reception": "#",
+     "n": 19,
+     "sideoutPct": 73.7,
+     "firstAttacks": 19,
+     "firstAttackKillPct": 68.4,
+     "quickPct": 26.3
+    },
+    {
+     "reception": "+",
+     "n": 11,
+     "sideoutPct": 72.7,
+     "firstAttacks": 11,
+     "firstAttackKillPct": 54.5,
+     "quickPct": 18.2
+    },
+    {
+     "reception": "!",
+     "n": 16,
+     "sideoutPct": 56.3,
+     "firstAttacks": 15,
+     "firstAttackKillPct": 33.3,
+     "quickPct": 26.7
+    },
+    {
+     "reception": "-",
+     "n": 17,
+     "sideoutPct": 52.9,
+     "firstAttacks": 15,
+     "firstAttackKillPct": 40.0,
+     "quickPct": 0.0
+    },
+    {
+     "reception": "/",
+     "n": 1,
+     "sideoutPct": 0.0,
+     "firstAttacks": 0,
+     "firstAttackKillPct": null,
+     "quickPct": null
+    },
+    {
+     "reception": "=",
+     "n": 4,
+     "sideoutPct": 0.0,
+     "firstAttacks": 0,
+     "firstAttackKillPct": null,
+     "quickPct": null
+    }
+   ],
+   "away": [
+    {
+     "reception": "#",
+     "n": 13,
+     "sideoutPct": 92.3,
+     "firstAttacks": 13,
+     "firstAttackKillPct": 76.9,
+     "quickPct": 23.1
+    },
+    {
+     "reception": "+",
+     "n": 17,
+     "sideoutPct": 70.6,
+     "firstAttacks": 17,
+     "firstAttackKillPct": 47.1,
+     "quickPct": 17.6
+    },
+    {
+     "reception": "!",
+     "n": 26,
+     "sideoutPct": 73.1,
+     "firstAttacks": 26,
+     "firstAttackKillPct": 50.0,
+     "quickPct": 26.9
+    },
+    {
+     "reception": "-",
+     "n": 18,
+     "sideoutPct": 50.0,
+     "firstAttacks": 15,
+     "firstAttackKillPct": 13.3,
+     "quickPct": 0.0
+    },
+    {
+     "reception": "/",
+     "n": 1,
+     "sideoutPct": 0.0,
+     "firstAttacks": 0,
+     "firstAttackKillPct": null,
+     "quickPct": null
+    },
+    {
+     "reception": "=",
+     "n": 3,
+     "sideoutPct": 0.0,
+     "firstAttacks": 0,
+     "firstAttackKillPct": null,
+     "quickPct": null
+    }
+   ]
+  }
+ },
+ "setterDistribution": {
+  "home": {
+   "byContext": {
+    "recPoor": {
+     "F": 22,
+     "B": 5,
+     "C": 5,
+     "P": 1,
+     "S": 0
+    },
+    "all": {
+     "F": 55,
+     "B": 23,
+     "C": 14,
+     "P": 6,
+     "S": 2
+    },
+    "recGood": {
+     "F": 12,
+     "B": 8,
+     "C": 7,
+     "P": 1,
+     "S": 2
+    },
+    "transition": {
+     "F": 21,
+     "B": 10,
+     "C": 2,
+     "P": 4,
+     "S": 0
+    }
+   },
+   "byRotation": {
+    "1": {
+     "F": 9,
+     "B": 6,
+     "C": 2,
+     "P": 2,
+     "S": 0
+    },
+    "2": {
+     "F": 13,
+     "B": 5,
+     "C": 0,
+     "P": 1,
+     "S": 0
+    },
+    "3": {
+     "F": 8,
+     "B": 3,
+     "C": 2,
+     "P": 2,
+     "S": 1
+    },
+    "4": {
+     "F": 6,
+     "B": 1,
+     "C": 2,
+     "P": 0,
+     "S": 1
+    },
+    "5": {
+     "F": 6,
+     "B": 2,
+     "C": 6,
+     "P": 0,
+     "S": 0
+    },
+    "6": {
+     "F": 13,
+     "B": 6,
+     "C": 2,
+     "P": 1,
+     "S": 0
+    }
+   },
+   "unpredictability": {
+    "recPoor": 58.9,
+    "all": 73.9,
+    "recGood": 84.0,
+    "transition": 66.7
+   }
+  },
+  "away": {
+   "byContext": {
+    "recPoor": {
+     "F": 22,
+     "B": 7,
+     "C": 7,
+     "P": 3,
+     "S": 1
+    },
+    "all": {
+     "F": 55,
+     "B": 22,
+     "C": 18,
+     "P": 7,
+     "S": 2
+    },
+    "transition": {
+     "F": 17,
+     "B": 11,
+     "C": 5,
+     "P": 1,
+     "S": 0
+    },
+    "recGood": {
+     "F": 16,
+     "B": 4,
+     "C": 6,
+     "P": 3,
+     "S": 1
+    }
+   },
+   "byRotation": {
+    "1": {
+     "F": 11,
+     "B": 6,
+     "C": 4,
+     "P": 0,
+     "S": 0
+    },
+    "2": {
+     "F": 6,
+     "B": 3,
+     "C": 0,
+     "P": 1,
+     "S": 1
+    },
+    "3": {
+     "F": 4,
+     "B": 2,
+     "C": 1,
+     "P": 0,
+     "S": 0
+    },
+    "4": {
+     "F": 8,
+     "B": 2,
+     "C": 2,
+     "P": 3,
+     "S": 1
+    },
+    "5": {
+     "F": 14,
+     "B": 5,
+     "C": 7,
+     "P": 3,
+     "S": 0
+    },
+    "6": {
+     "F": 12,
+     "B": 4,
+     "C": 4,
+     "P": 0,
+     "S": 0
+    }
+   },
+   "unpredictability": {
+    "recPoor": 76.1,
+    "all": 76.2,
+    "transition": 68.2,
+    "recGood": 78.9
+   }
+  }
+ },
+ "serveTargets": {
+  "home": {
+   "1": {
+    "n": 2,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 50.0
+   },
+   "11": {
+    "n": 8,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 25.0
+   },
+   "14": {
+    "n": 2,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 50.0
+   },
+   "16": {
+    "n": 1,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 100.0
+   },
+   "20": {
+    "n": 17,
+    "ace": 2,
+    "err": 0,
+    "receptionPositivePct": 23.5
+   },
+   "21": {
+    "n": 28,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 42.9
+   },
+   "4": {
+    "n": 20,
+    "ace": 1,
+    "err": 0,
+    "receptionPositivePct": 45.0
+   },
+   "none": {
+    "n": 9,
+    "ace": 0,
+    "err": 9,
+    "receptionPositivePct": null
+   }
+  },
+  "away": {
+   "11": {
+    "n": 4,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 75.0
+   },
+   "12": {
+    "n": 11,
+    "ace": 3,
+    "err": 0,
+    "receptionPositivePct": 27.3
+   },
+   "14": {
+    "n": 19,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 57.9
+   },
+   "16": {
+    "n": 18,
+    "ace": 1,
+    "err": 0,
+    "receptionPositivePct": 44.4
+   },
+   "23": {
+    "n": 4,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 25.0
+   },
+   "56": {
+    "n": 6,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 16.7
+   },
+   "67": {
+    "n": 5,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 40.0
+   },
+   "71": {
+    "n": 1,
+    "ace": 0,
+    "err": 0,
+    "receptionPositivePct": 100.0
+   },
+   "none": {
+    "n": 21,
+    "ace": 0,
+    "err": 21,
+    "receptionPositivePct": null
+   }
+  }
+ },
+ "receptionZones": {
+  "home": {
+   "11": {
+    "7": 4
+   },
+   "12": {
+    "1": 2,
+    "5": 7,
+    "6": 1,
+    "7": 1
+   },
+   "14": {
+    "1": 1,
+    "5": 5,
+    "6": 11,
+    "8": 2
+   },
+   "16": {
+    "5": 14,
+    "6": 4
+   },
+   "23": {
+    "1": 1,
+    "5": 2,
+    "6": 1
+   },
+   "56": {
+    "1": 4,
+    "8": 1,
+    "9": 1
+   },
+   "67": {
+    "1": 2,
+    "5": 1,
+    "6": 2
+   },
+   "71": {
+    "6": 1
+   }
+  },
+  "away": {
+   "1": {
+    "8": 2
+   },
+   "11": {
+    "5": 2,
+    "6": 4,
+    "8": 2
+   },
+   "14": {
+    "7": 2
+   },
+   "16": {
+    "7": 1
+   },
+   "20": {
+    "1": 3,
+    "5": 7,
+    "6": 5,
+    "8": 1,
+    "9": 1
+   },
+   "21": {
+    "1": 2,
+    "5": 18,
+    "6": 8
+   },
+   "4": {
+    "1": 1,
+    "5": 11,
+    "6": 6,
+    "7": 1,
+    "8": 1
+   }
+  }
+ },
+ "attackByBlockers": {
+  "home": {
+   "10": {
+    "0": {
+     "n": 1,
+     "killPct": 100.0
+    },
+    "1": {
+     "n": 3,
+     "killPct": 33.3
+    },
+    "2": {
+     "n": 2,
+     "killPct": 50.0
+    },
+    "3": {
+     "n": 1,
+     "killPct": 100.0
+    }
+   },
+   "11": {
+    "1": {
+     "n": 3,
+     "killPct": 66.7
+    },
+    "2": {
+     "n": 2,
+     "killPct": 50.0
+    }
+   },
+   "12": {
+    "0": {
+     "n": 1,
+     "killPct": 100.0
+    },
+    "1": {
+     "n": 4,
+     "killPct": 25.0
+    },
+    "2": {
+     "n": 17,
+     "killPct": 17.6
+    },
+    "3": {
+     "n": 8,
+     "killPct": 25.0
+    }
+   },
+   "16": {
+    "0": {
+     "n": 2,
+     "killPct": 100.0
+    },
+    "1": {
+     "n": 6,
+     "killPct": 83.3
+    },
+    "2": {
+     "n": 9,
+     "killPct": 66.7
+    },
+    "3": {
+     "n": 7,
+     "killPct": 71.4
+    }
+   },
+   "23": {
+    "2": {
+     "n": 7,
+     "killPct": 28.6
+    },
+    "3": {
+     "n": 2,
+     "killPct": 50.0
+    }
+   },
+   "33": {
+    "0": {
+     "n": 2,
+     "killPct": 50.0
+    }
+   },
+   "6": {
+    "0": {
+     "n": 1,
+     "killPct": 100.0
+    },
+    "1": {
+     "n": 4,
+     "killPct": 50.0
+    },
+    "2": {
+     "n": 7,
+     "killPct": 42.9
+    },
+    "3": {
+     "n": 5,
+     "killPct": 20.0
+    }
+   },
+   "71": {
+    "1": {
+     "n": 2,
+     "killPct": 50.0
+    },
+    "2": {
+     "n": 1,
+     "killPct": 0.0
+    }
+   }
+  },
+  "away": {
+   "1": {
+    "0": {
+     "n": 2,
+     "killPct": 100.0
+    },
+    "1": {
+     "n": 3,
+     "killPct": 66.7
+    },
+    "2": {
+     "n": 1,
+     "killPct": 0.0
+    },
+    "3": {
+     "n": 2,
+     "killPct": 100.0
+    }
+   },
+   "14": {
+    "1": {
+     "n": 3,
+     "killPct": 0.0
+    },
+    "2": {
+     "n": 3,
+     "killPct": 33.3
+    },
+    "3": {
+     "n": 1,
+     "killPct": 0.0
+    }
+   },
+   "15": {
+    "0": {
+     "n": 1,
+     "killPct": 0.0
+    }
+   },
+   "16": {
+    "1": {
+     "n": 1,
+     "killPct": 100.0
+    }
+   },
+   "2": {
+    "1": {
+     "n": 1,
+     "killPct": 100.0
+    },
+    "2": {
+     "n": 13,
+     "killPct": 46.2
+    },
+    "3": {
+     "n": 2,
+     "killPct": 50.0
+    }
+   },
+   "20": {
+    "0": {
+     "n": 2,
+     "killPct": 50.0
+    },
+    "1": {
+     "n": 3,
+     "killPct": 33.3
+    },
+    "2": {
+     "n": 8,
+     "killPct": 75.0
+    },
+    "3": {
+     "n": 2,
+     "killPct": 50.0
+    }
+   },
+   "21": {
+    "0": {
+     "n": 2,
+     "killPct": 0.0
+    },
+    "1": {
+     "n": 5,
+     "killPct": 20.0
+    },
+    "2": {
+     "n": 21,
+     "killPct": 42.9
+    },
+    "3": {
+     "n": 4,
+     "killPct": 0.0
+    }
+   },
+   "24": {
+    "0": {
+     "n": 1,
+     "killPct": 100.0
+    },
+    "1": {
+     "n": 3,
+     "killPct": 33.3
+    },
+    "2": {
+     "n": 4,
+     "killPct": 25.0
+    },
+    "3": {
+     "n": 1,
+     "killPct": 100.0
+    }
+   },
+   "4": {
+    "1": {
+     "n": 2,
+     "killPct": 0.0
+    },
+    "2": {
+     "n": 9,
+     "killPct": 66.7
+    },
+    "3": {
+     "n": 4,
+     "killPct": 50.0
+    }
+   },
+   "7": {
+    "1": {
+     "n": 2,
+     "killPct": 50.0
+    },
+    "2": {
+     "n": 1,
+     "killPct": 100.0
+    }
+   },
+   "9": {
+    "0": {
+     "n": 2,
+     "killPct": 50.0
+    }
+   }
+  }
+ },
+ "winProbability": {
+  "leagueDefault": {
+   "sideout": 0.64,
+   "break": 0.36,
+   "curve": [
+    {
+     "set": 1,
+     "rally": 0,
+     "score": [
+      0,
+      0
+     ],
+     "homeWinPct": 49.4,
+     "leverage": 0.0
+    },
+    {
+     "set": 1,
+     "rally": 1,
+     "score": [
+      0,
+      1
+     ],
+     "homeWinPct": 47.8,
+     "leverage": 4.5
+    },
+    {
+     "set": 1,
+     "rally": 2,
+     "score": [
+      0,
+      2
+     ],
+     "homeWinPct": 44.9,
+     "leverage": 4.4
+    },
+    {
+     "set": 1,
+     "rally": 3,
+     "score": [
+      1,
+      2
+     ],
+     "homeWinPct": 46.5,
+     "leverage": 4.2
+    },
+    {
+     "set": 1,
+     "rally": 4,
+     "score": [
+      1,
+      3
+     ],
+     "homeWinPct": 44.8,
+     "leverage": 4.5
+    },
+    {
+     "set": 1,
+     "rally": 5,
+     "score": [
+      1,
+      4
+     ],
+     "homeWinPct": 42.1,
+     "leverage": 4.3
+    },
+    {
+     "set": 1,
+     "rally": 6,
+     "score": [
+      1,
+      5
+     ],
+     "homeWinPct": 39.6,
+     "leverage": 3.9
+    },
+    {
+     "set": 1,
+     "rally": 7,
+     "score": [
+      2,
+      5
+     ],
+     "homeWinPct": 40.8,
+     "leverage": 3.4
+    },
+    {
+     "set": 1,
+     "rally": 8,
+     "score": [
+      2,
+      6
+     ],
+     "homeWinPct": 39.4,
+     "leverage": 4.0
+    },
+    {
+     "set": 1,
+     "rally": 9,
+     "score": [
+      2,
+      7
+     ],
+     "homeWinPct": 37.2,
+     "leverage": 3.4
+    },
+    {
+     "set": 1,
+     "rally": 10,
+     "score": [
+      3,
+      7
+     ],
+     "homeWinPct": 38.2,
+     "leverage": 2.8
+    },
+    {
+     "set": 1,
+     "rally": 11,
+     "score": [
+      3,
+      8
+     ],
+     "homeWinPct": 36.9,
+     "leverage": 3.5
+    },
+    {
+     "set": 1,
+     "rally": 12,
+     "score": [
+      4,
+      8
+     ],
+     "homeWinPct": 38.0,
+     "leverage": 2.8
+    },
+    {
+     "set": 1,
+     "rally": 13,
+     "score": [
+      5,
+      8
+     ],
+     "homeWinPct": 40.2,
+     "leverage": 3.5
+    },
+    {
+     "set": 1,
+     "rally": 14,
+     "score": [
+      5,
+      9
+     ],
+     "homeWinPct": 38.7,
+     "leverage": 4.2
+    },
+    {
+     "set": 1,
+     "rally": 15,
+     "score": [
+      6,
+      9
+     ],
+     "homeWinPct": 40.0,
+     "leverage": 3.5
+    },
+    {
+     "set": 1,
+     "rally": 16,
+     "score": [
+      6,
+      10
+     ],
+     "homeWinPct": 38.4,
+     "leverage": 4.2
+    },
+    {
+     "set": 1,
+     "rally": 17,
+     "score": [
+      7,
+      10
+     ],
+     "homeWinPct": 39.7,
+     "leverage": 3.5
+    },
+    {
+     "set": 1,
+     "rally": 18,
+     "score": [
+      7,
+      11
+     ],
+     "homeWinPct": 38.2,
+     "leverage": 4.3
+    },
+    {
+     "set": 1,
+     "rally": 19,
+     "score": [
+      7,
+      12
+     ],
+     "homeWinPct": 35.9,
+     "leverage": 3.5
+    },
+    {
+     "set": 1,
+     "rally": 20,
+     "score": [
+      7,
+      13
+     ],
+     "homeWinPct": 34.2,
+     "leverage": 2.7
+    },
+    {
+     "set": 1,
+     "rally": 21,
+     "score": [
+      8,
+      13
+     ],
+     "homeWinPct": 34.8,
+     "leverage": 1.9
+    },
+    {
+     "set": 1,
+     "rally": 22,
+     "score": [
+      8,
+      14
+     ],
+     "homeWinPct": 33.9,
+     "leverage": 2.7
+    },
+    {
+     "set": 1,
+     "rally": 23,
+     "score": [
+      9,
+      14
+     ],
+     "homeWinPct": 34.5,
+     "leverage": 1.8
+    },
+    {
+     "set": 1,
+     "rally": 24,
+     "score": [
+      9,
+      15
+     ],
+     "homeWinPct": 33.6,
+     "leverage": 2.6
+    },
+    {
+     "set": 1,
+     "rally": 25,
+     "score": [
+      9,
+      16
+     ],
+     "homeWinPct": 32.5,
+     "leverage": 1.7
+    },
+    {
+     "set": 1,
+     "rally": 26,
+     "score": [
+      10,
+      16
+     ],
+     "homeWinPct": 32.9,
+     "leverage": 1.0
+    },
+    {
+     "set": 1,
+     "rally": 27,
+     "score": [
+      10,
+      17
+     ],
+     "homeWinPct": 32.3,
+     "leverage": 1.6
+    },
+    {
+     "set": 1,
+     "rally": 28,
+     "score": [
+      11,
+      17
+     ],
+     "homeWinPct": 32.6,
+     "leverage": 0.9
+    },
+    {
+     "set": 1,
+     "rally": 29,
+     "score": [
+      11,
+      18
+     ],
+     "homeWinPct": 32.1,
+     "leverage": 1.5
+    },
+    {
+     "set": 1,
+     "rally": 30,
+     "score": [
+      11,
+      19
+     ],
+     "homeWinPct": 31.6,
+     "leverage": 0.8
+    },
+    {
+     "set": 1,
+     "rally": 31,
+     "score": [
+      12,
+      19
+     ],
+     "homeWinPct": 31.7,
+     "leverage": 0.4
+    },
+    {
+     "set": 1,
+     "rally": 32,
+     "score": [
+      13,
+      19
+     ],
+     "homeWinPct": 32.1,
+     "leverage": 0.6
+    },
+    {
+     "set": 1,
+     "rally": 33,
+     "score": [
+      13,
+      20
+     ],
+     "homeWinPct": 31.7,
+     "leverage": 1.1
+    },
+    {
+     "set": 1,
+     "rally": 34,
+     "score": [
+      14,
+      20
+     ],
+     "homeWinPct": 31.9,
+     "leverage": 0.5
+    },
+    {
+     "set": 1,
+     "rally": 35,
+     "score": [
+      14,
+      21
+     ],
+     "homeWinPct": 31.6,
+     "leverage": 0.9
+    },
+    {
+     "set": 1,
+     "rally": 36,
+     "score": [
+      14,
+      22
+     ],
+     "homeWinPct": 31.3,
+     "leverage": 0.4
+    },
+    {
+     "set": 1,
+     "rally": 37,
+     "score": [
+      14,
+      23
+     ],
+     "homeWinPct": 31.3,
+     "leverage": 0.1
+    },
+    {
+     "set": 1,
+     "rally": 38,
+     "score": [
+      15,
+      23
+     ],
+     "homeWinPct": 31.3,
+     "leverage": 0.0
+    },
+    {
+     "set": 1,
+     "rally": 39,
+     "score": [
+      16,
+      23
+     ],
+     "homeWinPct": 31.3,
+     "leverage": 0.0
+    },
+    {
+     "set": 1,
+     "rally": 40,
+     "score": [
+      17,
+      23
+     ],
+     "homeWinPct": 31.4,
+     "leverage": 0.1
+    },
+    {
+     "set": 1,
+     "rally": 41,
+     "score": [
+      17,
+      24
+     ],
+     "homeWinPct": 31.3,
+     "leverage": 0.3
+    },
+    {
+     "set": 1,
+     "rally": 42,
+     "score": [
+      18,
+      24
+     ],
+     "homeWinPct": 31.3,
+     "leverage": 0.0
+    },
+    {
+     "set": 1,
+     "rally": 43,
+     "score": [
+      18,
+      25
+     ],
+     "homeWinPct": 31.3,
+     "leverage": 0.1
+    },
+    {
+     "set": 2,
+     "rally": 0,
+     "score": [
+      0,
+      0
+     ],
+     "homeWinPct": 31.9,
+     "leverage": 0.0
+    },
+    {
+     "set": 2,
+     "rally": 1,
+     "score": [
+      1,
+      0
+     ],
+     "homeWinPct": 33.5,
+     "leverage": 4.5
+    },
+    {
+     "set": 2,
+     "rally": 2,
+     "score": [
+      1,
+      1
+     ],
+     "homeWinPct": 31.9,
+     "leverage": 4.4
+    },
+    {
+     "set": 2,
+     "rally": 3,
+     "score": [
+      2,
+      1
+     ],
+     "homeWinPct": 33.5,
+     "leverage": 4.6
+    },
+    {
+     "set": 2,
+     "rally": 4,
+     "score": [
+      3,
+      1
+     ],
+     "homeWinPct": 36.4,
+     "leverage": 4.5
+    },
+    {
+     "set": 2,
+     "rally": 5,
+     "score": [
+      4,
+      1
+     ],
+     "homeWinPct": 39.2,
+     "leverage": 4.3
+    },
+    {
+     "set": 2,
+     "rally": 6,
+     "score": [
+      5,
+      1
+     ],
+     "homeWinPct": 41.7,
+     "leverage": 3.9
+    },
+    {
+     "set": 2,
+     "rally": 7,
+     "score": [
+      5,
+      2
+     ],
+     "homeWinPct": 40.4,
+     "leverage": 3.4
+    },
+    {
+     "set": 2,
+     "rally": 8,
+     "score": [
+      6,
+      2
+     ],
+     "homeWinPct": 41.9,
+     "leverage": 4.0
+    },
+    {
+     "set": 2,
+     "rally": 9,
+     "score": [
+      6,
+      3
+     ],
+     "homeWinPct": 40.6,
+     "leverage": 3.4
+    },
+    {
+     "set": 2,
+     "rally": 10,
+     "score": [
+      7,
+      3
+     ],
+     "homeWinPct": 42.1,
+     "leverage": 4.0
+    },
+    {
+     "set": 2,
+     "rally": 11,
+     "score": [
+      7,
+      4
+     ],
+     "homeWinPct": 40.8,
+     "leverage": 3.5
+    },
+    {
+     "set": 2,
+     "rally": 12,
+     "score": [
+      8,
+      4
+     ],
+     "homeWinPct": 42.3,
+     "leverage": 4.1
+    },
+    {
+     "set": 2,
+     "rally": 13,
+     "score": [
+      9,
+      4
+     ],
+     "homeWinPct": 44.6,
+     "leverage": 3.5
+    },
+    {
+     "set": 2,
+     "rally": 14,
+     "score": [
+      9,
+      5
+     ],
+     "homeWinPct": 43.5,
+     "leverage": 2.8
+    },
+    {
+     "set": 2,
+     "rally": 15,
+     "score": [
+      10,
+      5
+     ],
+     "homeWinPct": 44.8,
+     "leverage": 3.5
+    },
+    {
+     "set": 2,
+     "rally": 16,
+     "score": [
+      11,
+      5
+     ],
+     "homeWinPct": 46.6,
+     "leverage": 2.8
+    },
+    {
+     "set": 2,
+     "rally": 17,
+     "score": [
+      12,
+      5
+     ],
+     "homeWinPct": 47.9,
+     "leverage": 2.1
+    },
+    {
+     "set": 2,
+     "rally": 18,
+     "score": [
+      12,
+      6
+     ],
+     "homeWinPct": 47.4,
+     "leverage": 1.4
+    },
+    {
+     "set": 2,
+     "rally": 19,
+     "score": [
+      13,
+      6
+     ],
+     "homeWinPct": 48.1,
+     "leverage": 2.0
+    },
+    {
+     "set": 2,
+     "rally": 20,
+     "score": [
+      13,
+      7
+     ],
+     "homeWinPct": 47.6,
+     "leverage": 1.3
+    },
+    {
+     "set": 2,
+     "rally": 21,
+     "score": [
+      14,
+      7
+     ],
+     "homeWinPct": 48.3,
+     "leverage": 1.9
+    },
+    {
+     "set": 2,
+     "rally": 22,
+     "score": [
+      14,
+      8
+     ],
+     "homeWinPct": 47.9,
+     "leverage": 1.2
+    },
+    {
+     "set": 2,
+     "rally": 23,
+     "score": [
+      15,
+      8
+     ],
+     "homeWinPct": 48.5,
+     "leverage": 1.8
+    },
+    {
+     "set": 2,
+     "rally": 24,
+     "score": [
+      16,
+      8
+     ],
+     "homeWinPct": 49.3,
+     "leverage": 1.1
+    },
+    {
+     "set": 2,
+     "rally": 25,
+     "score": [
+      16,
+      9
+     ],
+     "homeWinPct": 49.0,
+     "leverage": 0.6
+    },
+    {
+     "set": 2,
+     "rally": 26,
+     "score": [
+      17,
+      9
+     ],
+     "homeWinPct": 49.4,
+     "leverage": 1.0
+    },
+    {
+     "set": 2,
+     "rally": 27,
+     "score": [
+      17,
+      10
+     ],
+     "homeWinPct": 49.2,
+     "leverage": 0.5
+    },
+    {
+     "set": 2,
+     "rally": 28,
+     "score": [
+      18,
+      10
+     ],
+     "homeWinPct": 49.5,
+     "leverage": 0.9
+    },
+    {
+     "set": 2,
+     "rally": 29,
+     "score": [
+      18,
+      11
+     ],
+     "homeWinPct": 49.4,
+     "leverage": 0.4
+    },
+    {
+     "set": 2,
+     "rally": 30,
+     "score": [
+      19,
+      11
+     ],
+     "homeWinPct": 49.7,
+     "leverage": 0.8
+    },
+    {
+     "set": 2,
+     "rally": 31,
+     "score": [
+      20,
+      11
+     ],
+     "homeWinPct": 49.9,
+     "leverage": 0.4
+    },
+    {
+     "set": 2,
+     "rally": 32,
+     "score": [
+      20,
+      12
+     ],
+     "homeWinPct": 49.8,
+     "leverage": 0.1
+    },
+    {
+     "set": 2,
+     "rally": 33,
+     "score": [
+      21,
+      12
+     ],
+     "homeWinPct": 49.9,
+     "leverage": 0.3
+    },
+    {
+     "set": 2,
+     "rally": 34,
+     "score": [
+      21,
+      13
+     ],
+     "homeWinPct": 49.9,
+     "leverage": 0.1
+    },
+    {
+     "set": 2,
+     "rally": 35,
+     "score": [
+      22,
+      13
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.2
+    },
+    {
+     "set": 2,
+     "rally": 36,
+     "score": [
+      22,
+      14
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.0
+    },
+    {
+     "set": 2,
+     "rally": 37,
+     "score": [
+      23,
+      14
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.1
+    },
+    {
+     "set": 2,
+     "rally": 38,
+     "score": [
+      23,
+      15
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.0
+    },
+    {
+     "set": 2,
+     "rally": 39,
+     "score": [
+      23,
+      16
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.0
+    },
+    {
+     "set": 2,
+     "rally": 40,
+     "score": [
+      24,
+      16
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.1
+    },
+    {
+     "set": 2,
+     "rally": 41,
+     "score": [
+      25,
+      16
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.0
+    },
+    {
+     "set": 3,
+     "rally": 0,
+     "score": [
+      0,
+      0
+     ],
+     "homeWinPct": 49.2,
+     "leverage": 0.0
+    },
+    {
+     "set": 3,
+     "rally": 1,
+     "score": [
+      1,
+      0
+     ],
+     "homeWinPct": 53.0,
+     "leverage": 5.9
+    },
+    {
+     "set": 3,
+     "rally": 2,
+     "score": [
+      2,
+      0
+     ],
+     "homeWinPct": 56.7,
+     "leverage": 5.9
+    },
+    {
+     "set": 3,
+     "rally": 3,
+     "score": [
+      2,
+      1
+     ],
+     "homeWinPct": 54.7,
+     "leverage": 5.6
+    },
+    {
+     "set": 3,
+     "rally": 4,
+     "score": [
+      2,
+      2
+     ],
+     "homeWinPct": 50.9,
+     "leverage": 6.0
+    },
+    {
+     "set": 3,
+     "rally": 5,
+     "score": [
+      2,
+      3
+     ],
+     "homeWinPct": 46.9,
+     "leverage": 6.2
+    },
+    {
+     "set": 3,
+     "rally": 6,
+     "score": [
+      3,
+      3
+     ],
+     "homeWinPct": 49.1,
+     "leverage": 6.1
+    },
+    {
+     "set": 3,
+     "rally": 7,
+     "score": [
+      3,
+      4
+     ],
+     "homeWinPct": 46.8,
+     "leverage": 6.3
+    },
+    {
+     "set": 3,
+     "rally": 8,
+     "score": [
+      3,
+      5
+     ],
+     "homeWinPct": 42.8,
+     "leverage": 6.3
+    },
+    {
+     "set": 3,
+     "rally": 9,
+     "score": [
+      4,
+      5
+     ],
+     "homeWinPct": 44.9,
+     "leverage": 6.0
+    },
+    {
+     "set": 3,
+     "rally": 10,
+     "score": [
+      5,
+      5
+     ],
+     "homeWinPct": 49.1,
+     "leverage": 6.4
+    },
+    {
+     "set": 3,
+     "rally": 11,
+     "score": [
+      5,
+      6
+     ],
+     "homeWinPct": 46.7,
+     "leverage": 6.7
+    },
+    {
+     "set": 3,
+     "rally": 12,
+     "score": [
+      6,
+      6
+     ],
+     "homeWinPct": 49.0,
+     "leverage": 6.6
+    },
+    {
+     "set": 3,
+     "rally": 13,
+     "score": [
+      6,
+      7
+     ],
+     "homeWinPct": 46.6,
+     "leverage": 6.8
+    },
+    {
+     "set": 3,
+     "rally": 14,
+     "score": [
+      6,
+      8
+     ],
+     "homeWinPct": 42.2,
+     "leverage": 6.8
+    },
+    {
+     "set": 3,
+     "rally": 15,
+     "score": [
+      7,
+      8
+     ],
+     "homeWinPct": 44.5,
+     "leverage": 6.4
+    },
+    {
+     "set": 3,
+     "rally": 16,
+     "score": [
+      7,
+      9
+     ],
+     "homeWinPct": 42.0,
+     "leverage": 7.0
+    },
+    {
+     "set": 3,
+     "rally": 17,
+     "score": [
+      8,
+      9
+     ],
+     "homeWinPct": 44.4,
+     "leverage": 6.5
+    },
+    {
+     "set": 3,
+     "rally": 18,
+     "score": [
+      8,
+      10
+     ],
+     "homeWinPct": 41.8,
+     "leverage": 7.2
+    },
+    {
+     "set": 3,
+     "rally": 19,
+     "score": [
+      9,
+      10
+     ],
+     "homeWinPct": 44.2,
+     "leverage": 6.7
+    },
+    {
+     "set": 3,
+     "rally": 20,
+     "score": [
+      9,
+      11
+     ],
+     "homeWinPct": 41.5,
+     "leverage": 7.4
+    },
+    {
+     "set": 3,
+     "rally": 21,
+     "score": [
+      10,
+      11
+     ],
+     "homeWinPct": 44.0,
+     "leverage": 6.8
+    },
+    {
+     "set": 3,
+     "rally": 22,
+     "score": [
+      11,
+      11
+     ],
+     "homeWinPct": 48.9,
+     "leverage": 7.6
+    },
+    {
+     "set": 3,
+     "rally": 23,
+     "score": [
+      12,
+      11
+     ],
+     "homeWinPct": 54.0,
+     "leverage": 8.0
+    },
+    {
+     "set": 3,
+     "rally": 24,
+     "score": [
+      13,
+      11
+     ],
+     "homeWinPct": 59.1,
+     "leverage": 7.9
+    },
+    {
+     "set": 3,
+     "rally": 25,
+     "score": [
+      13,
+      12
+     ],
+     "homeWinPct": 56.5,
+     "leverage": 7.2
+    },
+    {
+     "set": 3,
+     "rally": 26,
+     "score": [
+      13,
+      13
+     ],
+     "homeWinPct": 51.2,
+     "leverage": 8.2
+    },
+    {
+     "set": 3,
+     "rally": 27,
+     "score": [
+      14,
+      13
+     ],
+     "homeWinPct": 54.3,
+     "leverage": 8.7
+    },
+    {
+     "set": 3,
+     "rally": 28,
+     "score": [
+      14,
+      14
+     ],
+     "homeWinPct": 51.3,
+     "leverage": 8.5
+    },
+    {
+     "set": 3,
+     "rally": 29,
+     "score": [
+      15,
+      14
+     ],
+     "homeWinPct": 54.5,
+     "leverage": 9.1
+    },
+    {
+     "set": 3,
+     "rally": 30,
+     "score": [
+      15,
+      15
+     ],
+     "homeWinPct": 51.3,
+     "leverage": 8.9
+    },
+    {
+     "set": 3,
+     "rally": 31,
+     "score": [
+      16,
+      15
+     ],
+     "homeWinPct": 54.8,
+     "leverage": 9.6
+    },
+    {
+     "set": 3,
+     "rally": 32,
+     "score": [
+      16,
+      16
+     ],
+     "homeWinPct": 51.4,
+     "leverage": 9.3
+    },
+    {
+     "set": 3,
+     "rally": 33,
+     "score": [
+      17,
+      16
+     ],
+     "homeWinPct": 55.1,
+     "leverage": 10.1
+    },
+    {
+     "set": 3,
+     "rally": 34,
+     "score": [
+      18,
+      16
+     ],
+     "homeWinPct": 61.4,
+     "leverage": 9.9
+    },
+    {
+     "set": 3,
+     "rally": 35,
+     "score": [
+      18,
+      17
+     ],
+     "homeWinPct": 58.3,
+     "leverage": 8.5
+    },
+    {
+     "set": 3,
+     "rally": 36,
+     "score": [
+      19,
+      17
+     ],
+     "homeWinPct": 62.1,
+     "leverage": 10.5
+    },
+    {
+     "set": 3,
+     "rally": 37,
+     "score": [
+      19,
+      18
+     ],
+     "homeWinPct": 58.9,
+     "leverage": 8.8
+    },
+    {
+     "set": 3,
+     "rally": 38,
+     "score": [
+      20,
+      18
+     ],
+     "homeWinPct": 62.9,
+     "leverage": 11.2
+    },
+    {
+     "set": 3,
+     "rally": 39,
+     "score": [
+      20,
+      19
+     ],
+     "homeWinPct": 59.7,
+     "leverage": 9.1
+    },
+    {
+     "set": 3,
+     "rally": 40,
+     "score": [
+      21,
+      19
+     ],
+     "homeWinPct": 64.0,
+     "leverage": 12.1
+    },
+    {
+     "set": 3,
+     "rally": 41,
+     "score": [
+      21,
+      20
+     ],
+     "homeWinPct": 60.6,
+     "leverage": 9.4
+    },
+    {
+     "set": 3,
+     "rally": 42,
+     "score": [
+      22,
+      20
+     ],
+     "homeWinPct": 65.4,
+     "leverage": 13.2
+    },
+    {
+     "set": 3,
+     "rally": 43,
+     "score": [
+      22,
+      21
+     ],
+     "homeWinPct": 61.9,
+     "leverage": 9.5
+    },
+    {
+     "set": 3,
+     "rally": 44,
+     "score": [
+      23,
+      21
+     ],
+     "homeWinPct": 67.2,
+     "leverage": 14.7
+    },
+    {
+     "set": 3,
+     "rally": 45,
+     "score": [
+      23,
+      22
+     ],
+     "homeWinPct": 63.9,
+     "leverage": 9.3
+    },
+    {
+     "set": 3,
+     "rally": 46,
+     "score": [
+      24,
+      22
+     ],
+     "homeWinPct": 69.9,
+     "leverage": 16.9
+    },
+    {
+     "set": 3,
+     "rally": 47,
+     "score": [
+      24,
+      23
+     ],
+     "homeWinPct": 67.1,
+     "leverage": 7.9
+    },
+    {
+     "set": 3,
+     "rally": 48,
+     "score": [
+      25,
+      23
+     ],
+     "homeWinPct": 75.0,
+     "leverage": 21.9
+    },
+    {
+     "set": 4,
+     "rally": 0,
+     "score": [
+      0,
+      0
+     ],
+     "homeWinPct": 75.8,
+     "leverage": 0.0
+    },
+    {
+     "set": 4,
+     "rally": 1,
+     "score": [
+      1,
+      0
+     ],
+     "homeWinPct": 78.0,
+     "leverage": 5.9
+    },
+    {
+     "set": 4,
+     "rally": 2,
+     "score": [
+      1,
+      1
+     ],
+     "homeWinPct": 75.8,
+     "leverage": 5.9
+    },
+    {
+     "set": 4,
+     "rally": 3,
+     "score": [
+      2,
+      1
+     ],
+     "homeWinPct": 78.0,
+     "leverage": 6.1
+    },
+    {
+     "set": 4,
+     "rally": 4,
+     "score": [
+      2,
+      2
+     ],
+     "homeWinPct": 75.9,
+     "leverage": 6.0
+    },
+    {
+     "set": 4,
+     "rally": 5,
+     "score": [
+      2,
+      3
+     ],
+     "homeWinPct": 71.9,
+     "leverage": 6.2
+    },
+    {
+     "set": 4,
+     "rally": 6,
+     "score": [
+      3,
+      3
+     ],
+     "homeWinPct": 74.1,
+     "leverage": 6.1
+    },
+    {
+     "set": 4,
+     "rally": 7,
+     "score": [
+      3,
+      4
+     ],
+     "homeWinPct": 71.8,
+     "leverage": 6.3
+    },
+    {
+     "set": 4,
+     "rally": 8,
+     "score": [
+      4,
+      4
+     ],
+     "homeWinPct": 74.1,
+     "leverage": 6.3
+    },
+    {
+     "set": 4,
+     "rally": 9,
+     "score": [
+      4,
+      5
+     ],
+     "homeWinPct": 71.7,
+     "leverage": 6.5
+    },
+    {
+     "set": 4,
+     "rally": 10,
+     "score": [
+      4,
+      6
+     ],
+     "homeWinPct": 67.6,
+     "leverage": 6.4
+    },
+    {
+     "set": 4,
+     "rally": 11,
+     "score": [
+      4,
+      7
+     ],
+     "homeWinPct": 63.7,
+     "leverage": 6.1
+    },
+    {
+     "set": 4,
+     "rally": 12,
+     "score": [
+      5,
+      7
+     ],
+     "homeWinPct": 65.7,
+     "leverage": 5.5
+    },
+    {
+     "set": 4,
+     "rally": 13,
+     "score": [
+      5,
+      8
+     ],
+     "homeWinPct": 63.5,
+     "leverage": 6.2
+    },
+    {
+     "set": 4,
+     "rally": 14,
+     "score": [
+      5,
+      9
+     ],
+     "homeWinPct": 59.9,
+     "leverage": 5.6
+    },
+    {
+     "set": 4,
+     "rally": 15,
+     "score": [
+      5,
+      10
+     ],
+     "homeWinPct": 56.9,
+     "leverage": 4.7
+    },
+    {
+     "set": 4,
+     "rally": 16,
+     "score": [
+      5,
+      11
+     ],
+     "homeWinPct": 54.5,
+     "leverage": 3.7
+    },
+    {
+     "set": 4,
+     "rally": 17,
+     "score": [
+      5,
+      12
+     ],
+     "homeWinPct": 52.8,
+     "leverage": 2.7
+    },
+    {
+     "set": 4,
+     "rally": 18,
+     "score": [
+      6,
+      12
+     ],
+     "homeWinPct": 53.5,
+     "leverage": 1.9
+    },
+    {
+     "set": 4,
+     "rally": 19,
+     "score": [
+      6,
+      13
+     ],
+     "homeWinPct": 52.5,
+     "leverage": 2.7
+    },
+    {
+     "set": 4,
+     "rally": 20,
+     "score": [
+      7,
+      13
+     ],
+     "homeWinPct": 53.2,
+     "leverage": 1.8
+    },
+    {
+     "set": 4,
+     "rally": 21,
+     "score": [
+      8,
+      13
+     ],
+     "homeWinPct": 54.8,
+     "leverage": 2.6
+    },
+    {
+     "set": 4,
+     "rally": 22,
+     "score": [
+      8,
+      14
+     ],
+     "homeWinPct": 53.5,
+     "leverage": 3.5
+    },
+    {
+     "set": 4,
+     "rally": 23,
+     "score": [
+      9,
+      14
+     ],
+     "homeWinPct": 54.4,
+     "leverage": 2.4
+    },
+    {
+     "set": 4,
+     "rally": 24,
+     "score": [
+      9,
+      15
+     ],
+     "homeWinPct": 53.1,
+     "leverage": 3.5
+    },
+    {
+     "set": 4,
+     "rally": 25,
+     "score": [
+      9,
+      16
+     ],
+     "homeWinPct": 51.7,
+     "leverage": 2.3
+    },
+    {
+     "set": 4,
+     "rally": 26,
+     "score": [
+      10,
+      16
+     ],
+     "homeWinPct": 52.2,
+     "leverage": 1.4
+    },
+    {
+     "set": 4,
+     "rally": 27,
+     "score": [
+      11,
+      16
+     ],
+     "homeWinPct": 53.5,
+     "leverage": 2.1
+    },
+    {
+     "set": 4,
+     "rally": 28,
+     "score": [
+      11,
+      17
+     ],
+     "homeWinPct": 52.4,
+     "leverage": 3.2
+    },
+    {
+     "set": 4,
+     "rally": 29,
+     "score": [
+      12,
+      17
+     ],
+     "homeWinPct": 53.1,
+     "leverage": 2.0
+    },
+    {
+     "set": 4,
+     "rally": 30,
+     "score": [
+      12,
+      18
+     ],
+     "homeWinPct": 52.0,
+     "leverage": 3.1
+    },
+    {
+     "set": 4,
+     "rally": 31,
+     "score": [
+      12,
+      19
+     ],
+     "homeWinPct": 50.9,
+     "leverage": 1.8
+    },
+    {
+     "set": 4,
+     "rally": 32,
+     "score": [
+      12,
+      20
+     ],
+     "homeWinPct": 50.3,
+     "leverage": 0.9
+    },
+    {
+     "set": 4,
+     "rally": 33,
+     "score": [
+      12,
+      21
+     ],
+     "homeWinPct": 50.1,
+     "leverage": 0.3
+    },
+    {
+     "set": 4,
+     "rally": 34,
+     "score": [
+      13,
+      21
+     ],
+     "homeWinPct": 50.1,
+     "leverage": 0.1
+    },
+    {
+     "set": 4,
+     "rally": 35,
+     "score": [
+      14,
+      21
+     ],
+     "homeWinPct": 50.3,
+     "leverage": 0.2
+    },
+    {
+     "set": 4,
+     "rally": 36,
+     "score": [
+      15,
+      21
+     ],
+     "homeWinPct": 50.6,
+     "leverage": 0.5
+    },
+    {
+     "set": 4,
+     "rally": 37,
+     "score": [
+      15,
+      22
+     ],
+     "homeWinPct": 50.2,
+     "leverage": 1.0
+    },
+    {
+     "set": 4,
+     "rally": 38,
+     "score": [
+      15,
+      23
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.3
+    },
+    {
+     "set": 4,
+     "rally": 39,
+     "score": [
+      16,
+      23
+     ],
+     "homeWinPct": 50.1,
+     "leverage": 0.1
+    },
+    {
+     "set": 4,
+     "rally": 40,
+     "score": [
+      16,
+      24
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.2
+    },
+    {
+     "set": 4,
+     "rally": 41,
+     "score": [
+      17,
+      24
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.0
+    },
+    {
+     "set": 4,
+     "rally": 42,
+     "score": [
+      18,
+      24
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.0
+    },
+    {
+     "set": 4,
+     "rally": 43,
+     "score": [
+      19,
+      24
+     ],
+     "homeWinPct": 50.1,
+     "leverage": 0.1
+    },
+    {
+     "set": 4,
+     "rally": 44,
+     "score": [
+      19,
+      25
+     ],
+     "homeWinPct": 50.0,
+     "leverage": 0.4
+    }
+   ]
+  },
+  "unitCases": {
+   "params": {
+    "soHome": 0.7,
+    "bpHome": 0.35,
+    "soAway": 0.62,
+    "bpAway": 0.3
+   },
+   "pHomeServe": 0.365,
+   "pHomeReceive": 0.7,
+   "set_0_0_homeServe": 0.675411,
+   "set_0_0_awayServe": 0.711237,
+   "set_20_23_homeServe": 0.058164,
+   "set_24_24_homeServe": 0.512586,
+   "set_30_30_awayServe": 0.653723,
+   "match_0_0": 0.817725,
+   "match_sets1_2_score_10_12_awayServe": 0.305765
+  }
+ }
+}

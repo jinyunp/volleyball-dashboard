@@ -1,0 +1,168 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) 1fr;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.form label {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.form input {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+}
+
+.form input[aria-invalid='true'] {
+  border-color: var(--critical);
+}
+
+.form > .error,
+.form > .tokenState,
+.form > .row {
+  grid-column: 2;
+}
+
+@media (max-width: 767px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+  .form > .error,
+  .form > .tokenState,
+  .form > .row {
+    grid-column: 1;
+  }
+}
+
+.tokenState {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.row button,
+.form button[type='submit'] {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.row button:disabled {
+  opacity: 0.45;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+
+.primary {
+  border-color: var(--team-home) !important;
+  background: color-mix(in srgb, var(--team-home) 14%, var(--surface)) !important;
+  font-weight: 600;
+}
+
+.danger {
+  border-color: var(--critical) !important;
+  color: var(--critical) !important;
+}
+
+.linkBtn {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--team-home) !important;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.muted {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: var(--critical);
+  font-size: 13px;
+}
+
+.progress {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.preview,
+.done {
+  margin-top: 12px;
+}
+
+.done p {
+  margin: 0 0 4px;
+}
+
+.done a {
+  color: var(--team-home);
+}
+
+.counts {
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll {
+  max-height: 360px;
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--grid);
+  text-align: left;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+}
