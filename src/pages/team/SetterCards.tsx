@@ -1,6 +1,6 @@
 // G-3 세터 배분 (docs/05 §5): 상황 × 타깃 100% 누적 막대(막대 안 값 라벨), 로테이션 × 타깃 히트맵, 예측 불가 지수
 // 타깃 색 순서 고정: 레프트 파랑, 라이트 주황, 센터 청록, 파이프 노랑, 세터 분홍 (docs/06 §3)
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { EChart, type EChartOption } from '../../components/charts';
@@ -23,6 +23,7 @@ interface SetterCardProps {
   /** 카드 키·제목 키 (선수 화면은 card.setterChoice) */
   k?: string;
   titleKey?: string;
+  actions?: ReactNode;
 }
 
 const total = (c: Record<Target, number> | undefined) =>
@@ -36,6 +37,7 @@ export function SetterContextCard({
   span = 6,
   k = 'card.setterDistribution',
   titleKey = 'card.setterDistribution.title',
+  actions,
 }: SetterCardProps) {
   const { t } = useTranslation();
   const theme = useEchartsTheme();
@@ -88,6 +90,7 @@ export function SetterContextCard({
       description={description}
       filtered={filtered}
       phaseNotApplied={phaseNotApplied}
+      actions={actions}
     >
       {rows.length ? (
         <EChart option={option} label={t(titleKey)} height={60 + rows.length * 44} />
@@ -130,6 +133,7 @@ export function SetterRotationCard({
   filtered,
   phaseNotApplied,
   span = 6,
+  actions,
 }: SetterCardProps) {
   const { t } = useTranslation();
   const theme = useEchartsTheme();
@@ -193,6 +197,7 @@ export function SetterRotationCard({
       description={description}
       filtered={filtered}
       phaseNotApplied={phaseNotApplied}
+      actions={actions}
     >
       {rots.length ? (
         <EChart

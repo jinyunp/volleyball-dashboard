@@ -43,4 +43,27 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.legendItem:hover {
+  border-color: var(--axis);
+}
+
+/* 끈 결과: 흐리게 + 취소선 (색만으로 구분하지 않음) */
+.off {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }

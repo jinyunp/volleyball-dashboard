@@ -107,22 +107,26 @@ export function useTeamScope(index: DataIndex, team: TeamMeta, filters: Filters)
   };
 }
 
-/** 범위 안 경기를 불러와 분석 팀 관점으로 돌린다 */
+/** 범위 안 경기를 불러와 분석 팀 관점으로 돌린다. opponents = 같은 경기를 상대팀 관점으로 */
 export function useOrientedMatches(scope: TeamScope): {
   matches: OrientedMatch[] | undefined;
+  opponents: OrientedMatch[] | undefined;
   loaded: number;
   total: number;
   error: unknown;
 } {
   const res = useMatches(scope.metas.map((m) => m.id));
-  const matches = useMemo(
-    () =>
-      res.data?.map((doc) =>
-        orientMatch(doc, scope.codes.has(doc.meta.home.code) ? 'home' : 'away'),
+  const oriented = useMemo(() => {
+    if (!res.data) return { matches: undefined, opponents: undefined };
+    const sideOf = (home: string): 'home' | 'away' => (scope.codes.has(home) ? 'home' : 'away');
+    return {
+      matches: res.data.map((doc) => orientMatch(doc, sideOf(doc.meta.home.code))),
+      opponents: res.data.map((doc) =>
+        orientMatch(doc, sideOf(doc.meta.home.code) === 'home' ? 'away' : 'home'),
       ),
-    [res.data, scope.codes],
-  );
-  return { matches, loaded: res.loaded, total: res.total, error: res.error };
+    };
+  }, [res.data, scope.codes]);
+  return { ...oriented, loaded: res.loaded, total: res.total, error: res.error };
 }
 
 /** index.json 에서 팀 찾기 (대표 코드 또는 별칭) */

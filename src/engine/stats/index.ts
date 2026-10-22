@@ -5,3 +5,4 @@ export * from './phase';
 export * from './clutch';
 export * from './blockers';
 export * from './computeStats';
+export * from './profile';

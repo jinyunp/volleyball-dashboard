@@ -114,7 +114,9 @@ test('InfoTip: 키보드 포커스로 열리고 Esc 로 닫힌다, 빈 줄은 �
 // M4 경기 화면 (픽스처 경기). 수치는 tests/golden 기준값
 const FIXTURE_MATCH = '/m/20261009-HYUN26-TJ';
 
-test('경기 화면: 전체득점 87·89, 미확정 경고, 기준값 수치', async ({ browser }) => {
+test('경기 화면: 전체득점 87·89, 경기요약 그래프, 미확정 경고, 기준값 수치 (두 팀)', async ({
+  browser,
+}) => {
   const context = await browser.newContext({ locale: 'ko-KR' });
   const page = await context.newPage();
   await page.goto(FIXTURE_MATCH);
@@ -122,6 +124,9 @@ test('경기 화면: 전체득점 87·89, 미확정 경고, 기준값 수치', a
   await expect(page.getByTestId('total-away')).toHaveText('89');
   await expect(page.getByTestId('sets-won')).toHaveText('2:2');
   await expect(page.getByRole('status').first()).toContainText('4세트(2:2)');
+  // 스코어보드 안 경기요약 양쪽 그래프 (대회 탭에서 옮겨 옴)
+  await expect(page.getByTestId('summary-total-home')).toHaveText('87');
+  await expect(page.getByTestId('summary-total-away')).toHaveText('89');
 
   // 팀 비교 박스스코어 홈 행: 서브 효율 -6.9, 공격 성공률 45.4, 공격 효율 20.6
   const box = page.locator('section', {
@@ -131,8 +136,12 @@ test('경기 화면: 전체득점 87·89, 미확정 경고, 기준값 수치', a
   await expect(home).toContainText('-6.9');
   await expect(home).toContainText('45.4');
   await expect(home).toContainText('20.6');
-  // 홈 사이드아웃 최약 로테이션 P3 60.0% (9/15)
-  await expect(page.getByTestId('weakest-rotation')).toContainText('P3 (60.0%, 9/15)');
+  // 로테이션: 두 팀 모두 (홈 최약 P3 60.0% (9/15))
+  await expect(page.getByTestId('weakest-rotation-home')).toContainText('P3 (60.0%, 9/15)');
+  await expect(page.getByTestId('weakest-rotation-away')).toBeVisible();
+  // 선수 박스스코어도 두 팀
+  await expect(page.getByTestId('player-box-home')).toContainText('Leyva Leonardo');
+  await expect(page.getByTestId('player-box-away')).toContainText('Lin Junnan');
   await context.close();
 });
 
@@ -157,20 +166,38 @@ test('경기 화면: 언어 전환 시 카드 제목이 영어로', async ({ bro
   await context.close();
 });
 
-test('경기 화면: 필터·분석 팀이 URL 에 남고 카드에 반영', async ({ browser }) => {
+test('경기 화면: 필터가 URL 에 남고 두 팀 카드에 반영, 코트 결과 선택', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'ko-KR' });
   const page = await context.newPage();
-  await page.goto(`${FIXTURE_MATCH}?set=1&team=away`);
-  await expect(page.getByRole('button', { name: 'TIANJIN' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await page.goto(`${FIXTURE_MATCH}?set=1`);
   await expect(page.getByText('필터 적용됨').first()).toBeVisible();
   // 1세트만: 전체득점(필터 무관)은 그대로, 득점 원천 합계는 1세트 점수
   await expect(page.getByTestId('total-home')).toHaveText('87');
   const ps = page.locator('section', { has: page.getByRole('heading', { name: '득점 원천' }) });
   await expect(ps).toContainText('전체득점 18');
   await expect(ps).toContainText('전체득점 25');
+
+  // 서브 맵: 결과(득점·범실·연결) 버튼으로 켜고 끈다
+  const serve = page.locator('section', { has: page.getByRole('heading', { name: '서브 맵' }) });
+  const err = serve.getByRole('button', { name: /^범실/ }).first();
+  await expect(err).toHaveAttribute('aria-pressed', 'true');
+  await err.click();
+  await expect(err).toHaveAttribute('aria-pressed', 'false');
+  await context.close();
+});
+
+test('경기 화면: 대회·경기 드롭다운으로 이동', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'ko-KR' });
+  const page = await context.newPage();
+  await page.goto(FIXTURE_MATCH);
+  await expect(page.getByLabel('대회')).toHaveValue(/c_[0-9a-f]{10}/);
+  // 다른 대회 → 그 대회의 최근 경기
+  await page.getByLabel('대회').selectOption({ label: '2026 Friendlymatch' });
+  await expect(page).toHaveURL(/\/m\/20261016-HYUN26-KB26/);
+  // 같은 대회 안 다른 경기
+  await page.getByLabel('경기').selectOption('20261012-HYUN26-UHY');
+  await expect(page).toHaveURL(/\/m\/20261012-HYUN26-UHY/);
+  await expect(page.getByTestId('total-home')).toHaveText('100');
   await context.close();
 });
 
@@ -186,9 +213,14 @@ test('경기 화면: /m 은 최근 경기로, 375px 에서 가로 스크롤 없�
   await context.close();
 });
 
-// M5 대회 화면: CompetitionDoc 만 사용, 경기 목록 클릭 → 요약 갱신 → 경기 화면 이동
-test('대회 화면: 목록 클릭 → 요약 갱신 → 경기 화면, MatchDoc 요청 없음', async ({ browser }) => {
-  const context = await browser.newContext({ locale: 'ko-KR' });
+// 대회 화면: 순위표 → [경기 목록 | 경기 요약] 나란히. 대회 화면은 MatchDoc 을 받지 않는다
+test('대회 화면: 순위표 다음 목록·요약 나란히, 행 클릭 → 요약 갱신 → 경기 화면', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    locale: 'ko-KR',
+    viewport: { width: 1280, height: 900 },
+  });
   const page = await context.newPage();
   const matchRequests: string[] = [];
   page.on('request', (r) => {
@@ -196,7 +228,18 @@ test('대회 화면: 목록 클릭 → 요약 갱신 → 경기 화면, MatchDoc
   });
   await page.goto('/c');
   await expect(page).toHaveURL(/\/c\/c_[0-9a-f]{10}$/);
-  await expect(page.getByRole('heading', { name: '경기 요약' })).toBeVisible();
+  const titles = page.locator('main section h3');
+  await expect(titles.nth(0)).toHaveText('순위표');
+  await expect(titles.nth(1)).toHaveText('경기 목록');
+  await expect(titles.nth(2)).toHaveText('경기 요약');
+  // PC 에서는 목록이 왼쪽, 요약이 오른쪽 (같은 줄)
+  const list = page.locator('section', { has: page.getByRole('heading', { name: '경기 목록' }) });
+  const summary = page.locator('section', {
+    has: page.getByRole('heading', { name: '경기 요약' }),
+  });
+  const [lb, sb] = [await list.boundingBox(), await summary.boundingBox()];
+  expect(lb!.x).toBeLessThan(sb!.x);
+  expect(Math.abs(lb!.y - sb!.y)).toBeLessThan(2);
 
   // Fixture Cup 으로 바꾸면 요약 = 기준값 87:89
   await page.getByLabel('대회').selectOption({ label: 'Fixture Cup' });
@@ -204,14 +247,11 @@ test('대회 화면: 목록 클릭 → 요약 갱신 → 경기 화면, MatchDoc
   await expect(page.getByTestId('summary-total-away')).toHaveText('89');
   await expect(page.getByText('승패 미확정 경기 1건은 승패·승점에서 제외했습니다.')).toBeVisible();
 
-  // 2026 Friendlymatch: 다른 경기 행 클릭 → 요약 갱신
+  // 2026 Friendlymatch: 다른 경기 행 클릭 → 요약 갱신 (이동하지 않음)
   await page.getByLabel('대회').selectOption({ label: '2026 Friendlymatch' });
   const row = page.getByTestId('match-row-20261012-HYUN26-UHY');
   await row.click();
   await expect(row).toHaveAttribute('aria-current', 'true');
-  const summary = page.locator('section', {
-    has: page.getByRole('heading', { name: '경기 요약' }),
-  });
   await expect(summary).toContainText('HYUNDAI vs HANYANG UNIV.');
   // 51번 경기 세트 점수 합: 100 : 84
   await expect(page.getByTestId('summary-total-home')).toHaveText('100');
@@ -256,20 +296,28 @@ test('대회 화면: 순위표 정렬·리더보드 필터, 375px 가로 스크�
   await context.close();
 });
 
-// M6 팀·선수 화면. Fixture Cup 범위 = 픽스처 경기 1개 → 기준값과 비교
-test('팀 화면: 세터 배분 all = F55 B23 C14 P6 S2, 예측 불가 지수', async ({ browser }) => {
+// 팀·선수 화면. Fixture Cup 범위 = 픽스처 경기 1개 → 기준값과 비교
+test('팀 화면: 세터 배분 all = F55 B23 C14 P6 S2, 상대팀을 고르면 상대 기록도', async ({
+  browser,
+}) => {
   const context = await browser.newContext({ locale: 'ko-KR' });
   const page = await context.newPage();
   await page.goto('/t/HYUN26');
   await page.getByLabel('대회 범위').selectOption({ label: 'Fixture Cup' });
   await expect(page).toHaveURL(/[?&]c=c_[0-9a-f]{10}/);
-  const all = page.getByTestId('setter-table').first().locator('tr[data-context="all"] td');
-  await expect(all).toHaveText(['55', '23', '14', '6', '2']);
-  const good = page.getByTestId('setter-table').first().locator('tr[data-context="recGood"] td');
-  await expect(good).toHaveText(['12', '8', '7', '1', '2']);
-  await expect(page.getByTestId('unpredictability')).toContainText('73.9');
-  // KPI: 홈 사이드아웃 68.5%
-  await expect(page.getByText('61/89')).toBeVisible();
+  const team = page.getByTestId('team-section');
+  await expect(team.getByTestId('setter-table').locator('tr[data-context="all"] td')).toHaveText([
+    '55',
+    '23',
+    '14',
+    '6',
+    '2',
+  ]);
+  await expect(
+    team.getByTestId('setter-table').locator('tr[data-context="recGood"] td'),
+  ).toHaveText(['12', '8', '7', '1', '2']);
+  await expect(team.getByTestId('unpredictability')).toContainText('73.9');
+  await expect(team.getByText('61/89')).toBeVisible(); // 사이드아웃 68.5%
   for (const title of [
     'KPI 추이',
     '페이즈 비교',
@@ -278,17 +326,33 @@ test('팀 화면: 세터 배분 all = F55 B23 C14 P6 S2, 예측 불가 지수', 
     '리시버별 리시브',
     '리시브 구역',
   ]) {
-    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+    await expect(team.getByRole('heading', { name: title, exact: true })).toBeVisible();
   }
+  await expect(page.getByTestId('opponent-section')).toHaveCount(0);
+
+  // 상대팀 TIANJIN → 상대 기록 섹션 (기준값 원정 세터 배분 F55 B22 C18 P7 S2, 지수 76.2)
+  await page.getByLabel('상대팀').selectOption('TJ');
+  const opp = page.getByTestId('opponent-section');
+  await expect(opp.getByRole('heading', { name: '상대팀: TIANJIN' })).toBeVisible();
+  await expect(opp.getByTestId('setter-table').locator('tr[data-context="all"] td')).toHaveText([
+    '55',
+    '22',
+    '18',
+    '7',
+    '2',
+  ]);
+  await expect(opp.getByTestId('unpredictability')).toContainText('76.2');
   await context.close();
 });
 
-test('선수 화면: #16 블로커 수별 = 기준값, 포지션(추정) 배지와 뷰 전환', async ({ browser }) => {
+test('선수 화면: #16 블로커 수별 = 기준값, 포지션 자동 판별, 카드 추가·빼기', async ({
+  browser,
+}) => {
   const context = await browser.newContext({ locale: 'ko-KR' });
   const page = await context.newPage();
   await page.goto('/p/HYUN26%3ALLM-90');
   await page.getByLabel('대회 범위').selectOption({ label: 'Fixture Cup' });
-  await expect(page.getByTestId('position-badge')).toHaveText('아웃사이드 히터 (추정)');
+  await expect(page.getByTestId('position-badge')).toContainText('아웃사이드 히터 (기록으로 판별)');
   const blockers = page.locator('section', {
     has: page.getByRole('heading', { name: '블로커 수별 공격' }),
   });
@@ -299,13 +363,51 @@ test('선수 화면: #16 블로커 수별 = 기준값, 포지션(추정) 배지�
   await expect(row('블로커 2명')).toContainText('66.7');
   await expect(row('블로커 3명 이상')).toContainText('71.4');
   await expect(row('블로커 3명 이상')).toContainText('7');
-  // 득점 19 (기준값)
-  await expect(page.locator('div', { hasText: /^득점/ }).first()).toBeVisible();
-  // 다른 포지션 뷰 (세터)
-  await page.getByLabel('포지션 뷰').selectOption('S');
-  await expect(page).toHaveURL(/view=S/);
-  await expect(page.getByRole('heading', { name: '리시브 질에 따른 선택' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: '세터 콜 사용' })).toBeVisible();
+
+  // 포지션에 없는 카드 추가 (아웃사이드 히터 + 속공 효율)
+  await expect(page.getByRole('heading', { name: '속공 효율' })).toHaveCount(0);
+  await page.getByLabel('기록 추가').selectOption({ label: '속공 효율' });
+  await expect(page.getByRole('heading', { name: '속공 효율' })).toBeVisible();
+  await expect(page).toHaveURL(/[?&]w=/);
+  // 빼기
+  await page.getByRole('button', { name: '블로커 수별 공격 카드 빼기' }).click();
+  await expect(page.getByRole('heading', { name: '블로커 수별 공격' })).toHaveCount(0);
+  // 기본 구성으로
+  await page.getByRole('button', { name: '포지션 기본 구성으로' }).click();
+  await expect(page.getByRole('heading', { name: '블로커 수별 공격' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '속공 효율' })).toHaveCount(0);
+  await context.close();
+});
+
+test('공통: 탭마다 마지막 화면 기억, 필터 줄은 스크롤해도 상단에 고정', async ({ browser }) => {
+  const context = await browser.newContext({
+    locale: 'ko-KR',
+    viewport: { width: 1280, height: 800 },
+  });
+  const page = await context.newPage();
+  // 선수 탭에서 선수·범위·필터·카드 구성을 정하고
+  await page.goto('/p/HYUN26%3ALLM-90?set=2');
+  await page.getByLabel('대회 범위').selectOption({ label: 'Fixture Cup' });
+  await page.getByLabel('기록 추가').selectOption({ label: '속공 효율' });
+  await expect(page).toHaveURL(/w=/);
+  const saved = new URL(page.url());
+  // 다른 탭에 갔다가 메뉴로 돌아오면 그대로
+  await page.getByRole('navigation').getByRole('link', { name: '대회' }).click();
+  await expect(page).toHaveURL(/\/c\//);
+  await page.getByRole('navigation').getByRole('link', { name: '선수' }).click();
+  await expect(page).toHaveURL(saved.pathname + saved.search);
+  await expect(page.getByRole('heading', { name: '속공 효율' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '2세트' })).toHaveAttribute('aria-pressed', 'true');
+
+  // 경기 화면을 끝까지 내려도 필터 줄이 헤더 바로 아래에 보인다
+  await page.goto(FIXTURE_MATCH);
+  await expect(page.getByTestId('total-home')).toBeVisible();
+  await page.mouse.wheel(0, 4000);
+  await page.waitForTimeout(400);
+  const bar = page.getByRole('search');
+  await expect(bar).toBeInViewport();
+  const box = await bar.boundingBox();
+  expect(box!.y).toBeLessThan(200);
   await context.close();
 });
 
@@ -320,7 +422,7 @@ test('관리자: 설정 저장, 토큰 마스킹, GIS 는 /admin 에서만', asy
   });
 
   await page.goto('/c');
-  await expect(page.getByRole('heading', { name: '경기 요약' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '순위표' })).toBeVisible();
   expect(await page.locator('script[src*="accounts.google.com/gsi"]').count()).toBe(0);
 
   await page.goto('/admin');

@@ -19,7 +19,14 @@ const SOURCES: { key: PointSource; label: string }[] = [
 
 export function PointSourcesCard({ view }: { view: MatchView }) {
   const { t } = useTranslation();
-  const src = useMemo(() => pointSources(view.rallies), [view.rallies]);
+  // 각 팀은 그 팀 기준으로 필터한 랠리에서
+  const src = useMemo(
+    () => ({
+      home: pointSources(view.rallies.home).home,
+      away: pointSources(view.rallies.away).away,
+    }),
+    [view.rallies],
+  );
 
   return (
     <Card

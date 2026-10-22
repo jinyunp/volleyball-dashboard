@@ -71,6 +71,7 @@ export default tseslint.config(
               'tip',
               'code',
               'titleKey',
+              'testId',
               'data-.*',
               'aria-(hidden|current|controls|describedby|labelledby|expanded|pressed|haspopup|live)',
               'viewBox',

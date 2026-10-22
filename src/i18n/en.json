@@ -544,6 +544,13 @@
         "formula": "Sets in the lineup or with a recorded play",
         "read": ""
       }
+    },
+    "player": {
+      "position": {
+        "what": "Player position, detected automatically from all plays in the scope.",
+        "formula": "Libero list → L, mostly sets → S, mostly quick attacks → MB, attacker who also receives → OH, attacks mostly from the right → OP. With too few plays, estimated from the source position code",
+        "read": "Cards for the position are shown by default. Use \"Add card\" to show others."
+      }
     }
   },
   "skill": {
@@ -853,7 +860,8 @@
     "net": "Net",
     "zone": "Zone {{zone}}",
     "count": "{{n}} times",
-    "blockers": "{{n}} blockers"
+    "blockers": "{{n}} blockers",
+    "outcomes": "Show results (click to toggle)"
   },
   "match": {
     "notFound": "Match not found.",
@@ -934,7 +942,9 @@
     "same": "Same as average",
     "matches": "{{n}} matches",
     "receiver": "Receiver",
-    "loadingMatches": "Loading matches {{done}}/{{total}}"
+    "loadingMatches": "Loading matches {{done}}/{{total}}",
+    "opponentSection": "Opponent: {{name}}",
+    "ourSection": "{{name}} (analysed team)"
   },
   "player": {
     "pick": "Player",
@@ -944,6 +954,16 @@
     "notFound": "Player not found.",
     "blockersN": "{{n}} blockers",
     "blockers3": "3+ blockers",
-    "noCombo": "No combination"
+    "noCombo": "No combination",
+    "addWidget": "Add card",
+    "addPlaceholder": "Choose a card…",
+    "remove": "Remove",
+    "removeAria": "Remove {{title}}",
+    "resetWidgets": "Reset to position default",
+    "basis": {
+      "libero": "libero list",
+      "plays": "from plays",
+      "code": "from code"
+    }
   }
 }

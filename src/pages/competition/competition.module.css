@@ -5,6 +5,11 @@
 }
 
 .toolbar {
+  /* 스크롤해도 헤더 바로 아래에 고정 */
+  position: sticky;
+  top: var(--header-h, 0px);
+  z-index: 9;
+  background: var(--page);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -194,5 +199,13 @@
 @media (max-width: 767px) {
   .hideMobile {
     display: none;
+  }
+}
+
+/* 모바일: 필터가 여러 줄이라 높이를 제한하고 안에서 스크롤 */
+@media (max-width: 767px) {
+  .toolbar {
+    max-height: 40vh;
+    overflow-y: auto;
   }
 }

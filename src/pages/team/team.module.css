@@ -5,6 +5,11 @@
 }
 
 .toolbar {
+  /* 스크롤해도 헤더 바로 아래에 고정 */
+  position: sticky;
+  top: var(--header-h, 0px);
+  z-index: 9;
+  background: var(--page);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -132,4 +137,56 @@
   .twoCharts {
     grid-template-columns: 1fr;
   }
+}
+
+/* 모바일: 필터가 여러 줄이라 높이를 제한하고 안에서 스크롤 */
+@media (max-width: 767px) {
+  .toolbar {
+    max-height: 40vh;
+    overflow-y: auto;
+  }
+}
+
+/* 분석 팀 / 상대팀 섹션 */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section + .section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--border);
+}
+
+.sectionHead {
+  margin: 0;
+  font-size: 17px;
+}
+
+.removeBtn {
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.removeBtn:hover {
+  border-color: var(--critical);
+  color: var(--critical);
+}
+
+.linkBtn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--team-home);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
 }

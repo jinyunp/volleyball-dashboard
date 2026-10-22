@@ -79,9 +79,29 @@ export interface PlayerMeta {
   shirtNumber: number;
   name: string; // "Leyva Leonardo"
   positionCode: number | null; // 원본 position 값 (보류)
-  position: Position; // 임시 매핑 결과 (src/config/positions.ts)
+  position: Position; // 플레이 기록으로 판별 (부족하면 코드 매핑). src/config/positions.ts
+  /** position 을 정한 근거: 리베로 명단 / 플레이 기록 / 원본 코드 매핑 */
+  positionBasis?: PositionBasis;
+  /** 플레이 기록 요약 (포지션 판별용). 경기 명단에서는 그 경기, index 에서는 합산 */
+  profile?: PlayProfile;
   isForeign: boolean;
   isLibero: boolean;
+}
+
+export type PositionBasis = 'libero' | 'plays' | 'code';
+
+/** 포지션 판별에 쓰는 플레이 횟수 */
+export interface PlayProfile {
+  sets: number; // E
+  attacks: number; // A
+  receptions: number; // R
+  digs: number; // D
+  /** 속공 (hitType Q) */
+  quick: number;
+  /** 공격 시작 위치: 레프트(4·7·5) / 가운데(3·8·6) / 라이트(2·9·1) */
+  left: number;
+  middle: number;
+  right: number;
 }
 
 /** 첨부 이미지(reference/match-summary-reference.png) 형식의 경기 요약 10개 지표 */

@@ -1,11 +1,12 @@
 // 선수 화면 /p/:playerId?c=:competitionId (docs/01 §5 P-1~P-4, docs/06 §6.5)
-// 포지션은 src/config/positions.ts 임시 매핑 → "포지션(추정)" 배지, 다른 포지션 뷰로 바꿔 볼 수 있다 (?view=)
+// 포지션은 플레이 기록으로 자동 판별 (src/config/positions.ts). 포지션별 기본 카드 + "기록 추가"로 다른 카드 (?w=)
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Grid } from '../../components/Card';
 import { FilterBar } from '../../components/FilterBar';
 import { PAGE_FILTERS } from '../../components/filterConfig';
+import { InfoTip } from '../../components/InfoTip';
 import { KpiRow, KpiTile } from '../../components/KpiTile';
 import { LabeledSelect } from '../../components/Segmented';
 import { POSITION_IS_ESTIMATED } from '../../config/positions';
@@ -30,7 +31,41 @@ import {
   SetterCallsCard,
 } from './PlayerCards';
 
-const VIEWS: Exclude<Position, 'UNKNOWN'>[] = ['OH', 'OP', 'MB', 'S', 'L'];
+/** 선수 대시보드에 넣을 수 있는 카드 */
+const WIDGETS = [
+  'attackMap',
+  'blockers',
+  'combos',
+  'quick',
+  'receptionCourt',
+  'setterChoice',
+  'setterCalls',
+  'setterRotation',
+  'serveLanding',
+] as const;
+type Widget = (typeof WIDGETS)[number];
+
+const WIDGET_TITLE: Record<Widget, string> = {
+  attackMap: 'card.attackMap.title',
+  blockers: 'card.blockers.title',
+  combos: 'card.combos.title',
+  quick: 'card.quick.title',
+  receptionCourt: 'card.receptionZones.title',
+  setterChoice: 'card.setterChoice.title',
+  setterCalls: 'card.setterCalls.title',
+  setterRotation: 'card.setterRotation.title',
+  serveLanding: 'card.serveLanding.title',
+};
+
+/** 포지션별 기본 카드 (docs/01 P-3) */
+const DEFAULT_WIDGETS: Record<Position, Widget[]> = {
+  OH: ['attackMap', 'blockers', 'combos', 'receptionCourt', 'serveLanding'],
+  OP: ['attackMap', 'blockers', 'combos', 'serveLanding'],
+  MB: ['quick', 'attackMap', 'blockers', 'serveLanding'],
+  S: ['setterChoice', 'setterCalls', 'setterRotation', 'serveLanding'],
+  L: ['receptionCourt', 'serveLanding'],
+  UNKNOWN: ['attackMap', 'blockers', 'combos', 'receptionCourt', 'serveLanding'],
+};
 
 export default function PlayerPage() {
   const { t } = useTranslation();
@@ -124,23 +159,35 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
   const loaded = useOrientedMatches(scope);
   const filtered = hasRallyFilter(filters);
 
-  const estimated: Exclude<Position, 'UNKNOWN'> =
-    info.position === 'UNKNOWN' ? 'OH' : info.position;
-  const viewParam = params.get('view') as Position | null;
-  const view =
-    viewParam && (VIEWS as string[]).includes(viewParam)
-      ? (viewParam as (typeof VIEWS)[number])
-      : estimated;
-  const setView = (v: string) =>
+  // 카드 구성: 판별된 포지션의 기본 구성, 바꾸면 URL ?w= 에 저장 (탭 마지막 화면 기억과 함께 유지)
+  const defaults = DEFAULT_WIDGETS[info.position];
+  const wParam = params.get('w');
+  const widgets: Widget[] =
+    wParam === null
+      ? defaults
+      : wParam.split(',').filter((w): w is Widget => (WIDGETS as readonly string[]).includes(w));
+  const setWidgets = (next: Widget[] | null) =>
     setParams(
       (prev) => {
-        const next = new URLSearchParams(prev);
-        if (v === estimated) next.delete('view');
-        else next.set('view', v);
-        return next;
+        const p = new URLSearchParams(prev);
+        if (next === null || next.join(',') === defaults.join(',')) p.delete('w');
+        else p.set('w', next.join(','));
+        return p;
       },
       { replace: true },
     );
+  const addable = WIDGETS.filter((w) => !widgets.includes(w));
+  const removeBtn = (w: Widget) => (
+    <button
+      type="button"
+      className={styles.removeBtn}
+      aria-label={t('player.removeAria', { title: t(WIDGET_TITLE[w]) })}
+      title={t('player.remove')}
+      onClick={() => setWidgets(widgets.filter((x) => x !== w))}
+    >
+      ✕
+    </button>
+  );
 
   const summary = useMemo(() => {
     if (!loaded.matches) return null;
@@ -163,6 +210,49 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
   const pos = summary &&
     b && { rallies: summary.rallies, attackRallies, box: b, filtered, phase: !!filters.phase };
 
+  const renderWidget = (w: Widget) => {
+    if (!pos || !setter) return null;
+    const actions = removeBtn(w);
+    switch (w) {
+      case 'attackMap':
+        return <AttackMapCard key={w} {...pos} actions={actions} />;
+      case 'blockers':
+        return <BlockersCard key={w} {...pos} actions={actions} />;
+      case 'combos':
+        return <CombosCard key={w} {...pos} actions={actions} />;
+      case 'quick':
+        return <QuickCard key={w} {...pos} actions={actions} />;
+      case 'receptionCourt':
+        return <ReceptionCourtCard key={w} {...pos} actions={actions} />;
+      case 'setterChoice':
+        return (
+          <SetterContextCard
+            key={w}
+            dist={setter}
+            k="card.setterChoice"
+            titleKey="card.setterChoice.title"
+            span={8}
+            filtered={filtered}
+            actions={actions}
+          />
+        );
+      case 'setterCalls':
+        return <SetterCallsCard key={w} {...pos} actions={actions} />;
+      case 'setterRotation':
+        return (
+          <SetterRotationCard
+            key={w}
+            dist={setter}
+            span={12}
+            filtered={filtered}
+            actions={actions}
+          />
+        );
+      case 'serveLanding':
+        return <ServeLandingCard key={w} {...pos} actions={actions} />;
+    }
+  };
+
   return (
     <div className={styles.page}>
       <h1 className="sr-only">{`#${info.shirtNumber} ${info.name}`}</h1>
@@ -170,14 +260,25 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
         <PlayerPicker index={index} team={team} info={info} />
         <span className={styles.badge} data-testid="position-badge">
           {t(`position.${info.position}`)}
-          {POSITION_IS_ESTIMATED && ` (${t('app.estimated')})`}
+          {POSITION_IS_ESTIMATED && ` (${t(`player.basis.${info.positionBasis ?? 'code'}`)})`}
+          <InfoTip k="player.position" />
         </span>
         <LabeledSelect
-          label={t('player.view')}
-          value={view}
-          onChange={setView}
-          options={VIEWS.map((v) => ({ value: v, label: t(`position.${v}`) }))}
+          label={t('player.addWidget')}
+          value=""
+          onChange={(w) => {
+            if (w) setWidgets([...widgets, w as Widget]);
+          }}
+          options={[
+            { value: '', label: t('player.addPlaceholder') },
+            ...addable.map((w) => ({ value: w, label: t(WIDGET_TITLE[w]) })),
+          ]}
         />
+        {wParam !== null && (
+          <button type="button" className={styles.linkBtn} onClick={() => setWidgets(null)}>
+            {t('player.resetWidgets')}
+          </button>
+        )}
         <LabeledSelect
           label={t('team.scope')}
           value={scope.scope}
@@ -247,35 +348,7 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
           </KpiRow>
           <Grid>
             <PlayerTrendCard summary={summary} filtered={filtered} />
-            {(view === 'OH' || view === 'OP') && (
-              <>
-                <AttackMapCard {...pos} />
-                <BlockersCard {...pos} />
-                <CombosCard {...pos} />
-                {view === 'OH' && <ReceptionCourtCard {...pos} />}
-              </>
-            )}
-            {view === 'MB' && (
-              <>
-                <QuickCard {...pos} />
-                <AttackMapCard {...pos} />
-              </>
-            )}
-            {view === 'S' && (
-              <>
-                <SetterContextCard
-                  dist={setter}
-                  k="card.setterChoice"
-                  titleKey="card.setterChoice.title"
-                  span={8}
-                  filtered={filtered}
-                />
-                <SetterCallsCard {...pos} />
-                <SetterRotationCard dist={setter} span={12} filtered={filtered} />
-              </>
-            )}
-            {view === 'L' && <ReceptionCourtCard {...pos} />}
-            <ServeLandingCard {...pos} />
+            {widgets.map(renderWidget)}
           </Grid>
         </>
       )}

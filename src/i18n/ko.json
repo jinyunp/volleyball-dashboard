@@ -544,6 +544,13 @@
         "formula": "라인업에 있었거나 플레이 기록이 있는 세트",
         "read": ""
       }
+    },
+    "player": {
+      "position": {
+        "what": "선수 포지션. 대회 전체 플레이 기록으로 자동 판별합니다.",
+        "formula": "리베로 명단 → L, 세트 비중이 크면 S, 속공 비중이 크면 MB, 리시브하는 공격수 OH, 라이트에서 주로 공격하면 OP. 기록이 부족하면 원본 포지션 코드로 추정",
+        "read": "포지션에 맞는 카드가 기본으로 보입니다. \"기록 추가\"로 다른 카드를 더할 수 있습니다."
+      }
     }
   },
   "skill": {
@@ -853,7 +860,8 @@
     "net": "네트",
     "zone": "{{zone}}구역",
     "count": "{{n}}회",
-    "blockers": "블로커 {{n}}명"
+    "blockers": "블로커 {{n}}명",
+    "outcomes": "결과 표시 (눌러서 켜고 끄기)"
   },
   "match": {
     "notFound": "경기를 찾을 수 없습니다.",
@@ -934,7 +942,9 @@
     "same": "평균과 같음",
     "matches": "{{n}}경기",
     "receiver": "리시버",
-    "loadingMatches": "경기 불러오는 중 {{done}}/{{total}}"
+    "loadingMatches": "경기 불러오는 중 {{done}}/{{total}}",
+    "opponentSection": "상대팀: {{name}}",
+    "ourSection": "{{name}} (분석 팀)"
   },
   "player": {
     "pick": "선수",
@@ -944,6 +954,16 @@
     "notFound": "선수를 찾을 수 없습니다.",
     "blockersN": "블로커 {{n}}명",
     "blockers3": "블로커 3명 이상",
-    "noCombo": "콤비 없음"
+    "noCombo": "콤비 없음",
+    "addWidget": "기록 추가",
+    "addPlaceholder": "카드 선택…",
+    "remove": "빼기",
+    "removeAria": "{{title}} 카드 빼기",
+    "resetWidgets": "포지션 기본 구성으로",
+    "basis": {
+      "libero": "리베로 명단",
+      "plays": "기록으로 판별",
+      "code": "코드 추정"
+    }
   }
 }

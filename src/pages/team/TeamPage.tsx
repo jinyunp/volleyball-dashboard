@@ -10,8 +10,13 @@ import { LabeledSelect } from '../../components/Segmented';
 import { useCompetitions, useIndex } from '../../data/queries';
 import { competitionTotals, playerLookup } from '../../engine/competition';
 import { hasRallyFilter } from '../../engine/filters';
-import { receivers, receptionZonesByPlayer, teamSummary } from '../../engine/team';
-import type { DataIndex, TeamMeta } from '../../engine/types';
+import {
+  receivers,
+  receptionZonesByPlayer,
+  teamSummary,
+  type TeamSummary,
+} from '../../engine/team';
+import type { DataIndex, PlayerMeta, TeamMeta } from '../../engine/types';
 import { useFilters } from '../../state/filterStore';
 import { PageShell } from '../PageShell';
 import { ALL_SCOPE, findTeam, useOrientedMatches, useTeamScope } from './scope';
@@ -44,6 +49,94 @@ export default function TeamPage() {
   return <TeamBody index={index.data} team={team} />;
 }
 
+interface SectionProps {
+  name: string;
+  summary: TeamSummary;
+  zones: Map<string, Map<number, number>>;
+  avg: ReturnType<typeof competitionTotals> | null;
+  filtered: boolean;
+  player: (id: string) => PlayerMeta | undefined;
+  scopeQuery: string;
+  /** 섹션 제목 (상대팀이 있을 때만) */
+  heading?: string;
+  testId: string;
+}
+
+/** 한 팀의 KPI + 카드 묶음 (분석 팀, 상대팀에 같이 쓴다) */
+function TeamSection({
+  name,
+  summary,
+  zones,
+  avg,
+  filtered,
+  player,
+  scopeQuery,
+  heading,
+  testId,
+}: SectionProps) {
+  const { t } = useTranslation();
+  const recv = receivers(summary);
+  const b = summary.box;
+  return (
+    <section className={styles.section} data-testid={testId} aria-label={heading ?? name}>
+      {heading && <h2 className={styles.sectionHead}>{heading}</h2>}
+      <p className={styles.meta}>
+        {t('team.matches', { n: summary.matches })} · {t('comp.setsN', { n: summary.sets })}
+      </p>
+      <KpiRow>
+        <KpiTile
+          label={t('metric.attack.eff')}
+          k="attack.eff"
+          value={b.attack.eff}
+          n={b.attack.n}
+          detail={`(${b.attack.kill}−${b.attack.err}−${b.attack.blocked})/${b.attack.n}`}
+          avg={avg?.box.attack.eff}
+        />
+        <KpiTile
+          label={t('metric.reception.positivePct')}
+          k="reception.positivePct"
+          value={b.reception.positivePct}
+          n={b.reception.n}
+          detail={`${b.reception.positive}/${b.reception.n}`}
+          avg={avg?.box.reception.positivePct}
+        />
+        <KpiTile
+          label={t('metric.sideout')}
+          k="sideout"
+          value={summary.sideout.pct}
+          n={summary.sideout.n}
+          detail={`${summary.sideout.won}/${summary.sideout.n}`}
+          avg={avg?.sideout.pct}
+        />
+        <KpiTile
+          label={t('metric.break')}
+          k="break"
+          value={summary.break.pct}
+          n={summary.break.n}
+          detail={`${summary.break.won}/${summary.break.n}`}
+          avg={avg?.break.pct}
+        />
+      </KpiRow>
+      <Grid>
+        <TrendCard summary={summary} filtered={filtered} />
+        <PhaseCard summary={summary} filtered={filtered} />
+        <SetterContextCard dist={summary.setter} description={name} filtered={filtered} />
+        <SetterRotationCard dist={summary.setter} description={name} filtered={filtered} />
+        <ReceiversCard rows={recv} player={player} scopeQuery={scopeQuery} filtered={filtered} />
+        <ReceptionZoneCard
+          zones={zones}
+          teamName={name}
+          filtered={filtered}
+          receiverOptions={recv.map((r) => ({
+            value: r.playerId,
+            label: `#${r.shirtNumber} ${player(r.playerId)?.name ?? ''}`.trim(),
+          }))}
+        />
+      </Grid>
+    </section>
+  );
+}
+
 function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -62,13 +155,24 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
     () => (loaded.matches ? receptionZonesByPlayer(loaded.matches, filters) : null),
     [loaded.matches, filters],
   );
+  // 상대팀을 고르면: 같은 경기들을 상대팀 관점으로 (필터도 상대팀 기준)
+  const opponentCode = filters.opponents?.length === 1 ? filters.opponents[0]! : null;
+  const oppSummary = useMemo(
+    () => (opponentCode && loaded.opponents ? teamSummary(loaded.opponents, filters) : null),
+    [opponentCode, loaded.opponents, filters],
+  );
+  const oppZones = useMemo(
+    () =>
+      opponentCode && loaded.opponents ? receptionZonesByPlayer(loaded.opponents, filters) : null,
+    [opponentCode, loaded.opponents, filters],
+  );
   const avg = useMemo(
     () => (comps.data ? competitionTotals(comps.data.flatMap((c) => c.matches)) : null),
     [comps.data],
   );
   const player = useMemo(() => playerLookup(index.teams), [index.teams]);
   const scopeQuery = `?c=${encodeURIComponent(scope.scope)}`;
-  const recv = summary ? receivers(summary) : [];
+  const oppName = opponentCode ? scope.teamName(opponentCode) : '';
 
   return (
     <div className={styles.page}>
@@ -102,64 +206,30 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
         </p>
       ) : (
         <>
-          <p className={styles.meta}>
-            {t('team.matches', { n: summary.matches })} · {t('comp.setsN', { n: summary.sets })}
-          </p>
-          <KpiRow>
-            <KpiTile
-              label={t('metric.attack.eff')}
-              k="attack.eff"
-              value={summary.box.attack.eff}
-              n={summary.box.attack.n}
-              detail={`(${summary.box.attack.kill}−${summary.box.attack.err}−${summary.box.attack.blocked})/${summary.box.attack.n}`}
-              avg={avg?.box.attack.eff}
-            />
-            <KpiTile
-              label={t('metric.reception.positivePct')}
-              k="reception.positivePct"
-              value={summary.box.reception.positivePct}
-              n={summary.box.reception.n}
-              detail={`${summary.box.reception.positive}/${summary.box.reception.n}`}
-              avg={avg?.box.reception.positivePct}
-            />
-            <KpiTile
-              label={t('metric.sideout')}
-              k="sideout"
-              value={summary.sideout.pct}
-              n={summary.sideout.n}
-              detail={`${summary.sideout.won}/${summary.sideout.n}`}
-              avg={avg?.sideout.pct}
-            />
-            <KpiTile
-              label={t('metric.break')}
-              k="break"
-              value={summary.break.pct}
-              n={summary.break.n}
-              detail={`${summary.break.won}/${summary.break.n}`}
-              avg={avg?.break.pct}
-            />
-          </KpiRow>
-          <Grid>
-            <TrendCard summary={summary} filtered={filtered} />
-            <PhaseCard summary={summary} filtered={filtered} />
-            <SetterContextCard dist={summary.setter} description={team.name} filtered={filtered} />
-            <SetterRotationCard dist={summary.setter} description={team.name} filtered={filtered} />
-            <ReceiversCard
-              rows={recv}
+          <TeamSection
+            name={team.name}
+            summary={summary}
+            zones={zones}
+            avg={avg}
+            filtered={filtered}
+            player={player}
+            scopeQuery={scopeQuery}
+            heading={oppSummary ? t('team.ourSection', { name: team.name }) : undefined}
+            testId="team-section"
+          />
+          {oppSummary && oppZones && (
+            <TeamSection
+              name={oppName}
+              summary={oppSummary}
+              zones={oppZones}
+              avg={avg}
+              filtered={filtered}
               player={player}
               scopeQuery={scopeQuery}
-              filtered={filtered}
+              heading={t('team.opponentSection', { name: oppName })}
+              testId="opponent-section"
             />
-            <ReceptionZoneCard
-              zones={zones}
-              teamName={team.name}
-              filtered={filtered}
-              receiverOptions={recv.map((r) => ({
-                value: r.playerId,
-                label: `#${r.shirtNumber} ${player(r.playerId)?.name ?? ''}`.trim(),
-              }))}
-            />
-          </Grid>
+          )}
         </>
       )}
     </div>

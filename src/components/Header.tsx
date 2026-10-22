@@ -1,16 +1,18 @@
-import { Link, NavLink } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGES, toAppLanguage } from '../i18n';
 import { formatKst } from '../i18n/format';
+import { lastPath, sectionOf, type Section } from '../state/lastPath';
 import { useThemeStore } from '../theme/theme';
 import styles from './Header.module.css';
 
-const NAV = [
-  { to: '/c', key: 'nav.competition' },
-  { to: '/m', key: 'nav.match' },
-  { to: '/t', key: 'nav.team' },
-  { to: '/p', key: 'nav.player' },
-] as const;
+const NAV: { section: Section; key: string }[] = [
+  { section: 'c', key: 'nav.competition' },
+  { section: 'm', key: 'nav.match' },
+  { section: 't', key: 'nav.team' },
+  { section: 'p', key: 'nav.player' },
+];
 
 interface HeaderProps {
   /** index.generatedAt (ISO). 데이터 로딩 전·없음이면 undefined */
@@ -23,11 +25,27 @@ export function Header({ generatedAt }: HeaderProps) {
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggle);
 
+  const { pathname } = useLocation();
+  const current = sectionOf(pathname);
+  const ref = useRef<HTMLElement>(null);
+
+  // 헤더 높이 → CSS 변수 (필터 줄을 헤더 바로 아래에 고정하기 위해)
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const set = () =>
+      document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const updated = generatedAt ? formatKst(generatedAt, lang) : t('app.lastUpdatedNone');
   const themeLabel = theme === 'dark' ? t('theme.toLight') : t('theme.toDark');
 
   return (
-    <header className={styles.header}>
+    <header ref={ref} className={styles.header}>
       <div className={`container ${styles.bar}`}>
         <Link to="/" className={styles.brand} aria-label={t('app.home')}>
           <span aria-hidden="true">🏐</span>
@@ -35,16 +53,16 @@ export function Header({ generatedAt }: HeaderProps) {
         </Link>
 
         <nav className={styles.nav} aria-label={t('nav.label')}>
+          {/* 탭마다 마지막으로 본 화면으로 (필터·선택 유지) */}
           {NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                isActive ? `${styles.link} ${styles.active}` : styles.link
-              }
+            <Link
+              key={item.section}
+              to={lastPath(item.section)}
+              className={current === item.section ? `${styles.link} ${styles.active}` : styles.link}
+              aria-current={current === item.section ? 'page' : undefined}
             >
               {t(item.key)}
-            </NavLink>
+            </Link>
           ))}
         </nav>
 

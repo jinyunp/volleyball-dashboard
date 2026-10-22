@@ -5,6 +5,11 @@
 }
 
 .toolbar {
+  /* 스크롤해도 헤더 바로 아래에 고정 */
+  position: sticky;
+  top: var(--header-h, 0px);
+  z-index: 9;
+  background: var(--page);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -271,4 +276,68 @@
   .sbSets {
     font-size: 26px;
   }
+}
+
+/* 모바일: 필터가 여러 줄이라 높이를 제한하고 안에서 스크롤 */
+@media (max-width: 767px) {
+  .toolbar {
+    max-height: 40vh;
+    overflow-y: auto;
+  }
+}
+
+/* 경기요약 visual (스코어보드 안) */
+.summary {
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--grid);
+}
+
+/* 두 팀을 한 카드에: 위아래(stack), 나란히(pair) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 767px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.teamBlock {
+  min-width: 0;
+}
+
+.blockHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+
+.teamHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.matchPick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
 }

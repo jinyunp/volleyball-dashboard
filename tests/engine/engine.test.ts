@@ -117,7 +117,13 @@ describe('경기 ID·결과', () => {
     const doc = build(fixture());
     expect(doc.meta.id).toBe('20261009-HYUN26-TJ');
     const kim = doc.rosters.home.find((p) => p.shirtNumber === 6)!;
-    expect(kim).toMatchObject({ id: 'HYUN26:KMG-97', positionCode: 4, position: 'S' });
+    // 코드 4(세터)지만 기록상 라이트 공격수 (docs/03 §2 메모) → 플레이 기록으로 OP
+    expect(kim).toMatchObject({
+      id: 'HYUN26:KMG-97',
+      positionCode: 4,
+      position: 'OP',
+      positionBasis: 'plays',
+    });
     expect(doc.rosters.home.find((p) => p.shirtNumber === 14)?.position).toBe('L');
   });
 });

@@ -1,6 +1,7 @@
 // M-1 스코어보드: 팀, 세트 스코어, 세트별 점수, 날짜, 전체득점 (필터와 무관)
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
+import { MatchSummaryBars } from '../../components/MatchSummaryBars';
 import { toAppLanguage } from '../../i18n';
 import { formatKstDateTime } from '../../i18n/format';
 import { SIDES } from '../../engine/normalize';
@@ -53,6 +54,13 @@ export function ScoreboardCard({ doc }: { doc: MatchDoc }) {
           </li>
         ))}
       </ol>
+      {/* 경기요약 visual (docs/06 §6.1): 대회 탭에서 옮겨 옴 */}
+      <div className={styles.summary}>
+        <MatchSummaryBars
+          home={{ name: meta.home.name, values: meta.summary.home }}
+          away={{ name: meta.away.name, values: meta.summary.away }}
+        />
+      </div>
     </Card>
   );
 }

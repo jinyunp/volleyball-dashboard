@@ -1,9 +1,11 @@
 // raw vsm → MatchDoc, 여러 MatchDoc → CompetitionDoc / DataIndex (docs/04 §3, §4)
+import { addProfiles, inferPosition } from '../config/positions';
 import { kstDate } from './dates';
 import { normalize } from './normalize';
 import { parseVsm } from './parse';
 import { matchSummary } from './stats/pointSources';
 import { computeStats } from './stats/computeStats';
+import { playProfiles } from './stats/profile';
 import type {
   CompetitionDoc,
   CompetitionMeta,
@@ -52,6 +54,16 @@ export function buildMatchDoc(input: BuildMatchInput): MatchDoc {
     warnings.push({ code: 'MATCH_INCOMPLETE', detail: { sets: setScores.length, setsWon } });
   }
   warnings.push(...n.warnings);
+
+  // 명단에 이 경기 플레이 요약을 붙이고 포지션 판별 (index 에서 대회 전체로 다시 판별한다)
+  for (const s of ['home', 'away'] as const) {
+    const prof = playProfiles(n.rallies, s);
+    n.rosters[s] = n.rosters[s].map((p) => {
+      const profile = prof.get(p.shirtNumber);
+      const { position, basis } = inferPosition(profile, p.isLibero, p.positionCode);
+      return { ...p, position, positionBasis: basis, ...(profile && { profile }) };
+    });
+  }
 
   const stats = computeStats({
     rallies: n.rallies,
@@ -214,6 +226,7 @@ export function buildIndex(input: {
 
   // 팀: 대표 코드로 묶고, 선수는 ID 로 합친다 (최근 경기 명단이 이긴다)
   const teams = new Map<string, { meta: TeamMeta; players: Map<string, PlayerMeta> }>();
+  const profiles = new Map<string, PlayerMeta['profile']>();
   for (const m of all) {
     for (const s of ['home', 'away'] as const) {
       const ref = m.meta[s];
@@ -226,7 +239,13 @@ export function buildIndex(input: {
       t.meta.shortCode = ref.shortCode;
       t.meta.name = ref.name;
       if (ref.code !== code && !t.meta.aliases.includes(ref.code)) t.meta.aliases.push(ref.code);
-      for (const p of m.rosters[s]) t.players.set(p.id, p);
+      for (const p of m.rosters[s]) {
+        t.players.set(p.id, p);
+        if (p.profile) {
+          const sum = profiles.get(p.id);
+          profiles.set(p.id, sum ? addProfiles(sum, p.profile) : p.profile);
+        }
+      }
     }
   }
 
@@ -238,7 +257,14 @@ export function buildIndex(input: {
     teams: [...teams.values()]
       .map((t) => ({
         ...t.meta,
-        players: [...t.players.values()].sort((a, b) => a.shirtNumber - b.shirtNumber),
+        // 포지션: 대회 전체 플레이 기록으로 판별
+        players: [...t.players.values()]
+          .map((p) => {
+            const profile = profiles.get(p.id);
+            const { position, basis } = inferPosition(profile, p.isLibero, p.positionCode);
+            return { ...p, position, positionBasis: basis, ...(profile && { profile }) };
+          })
+          .sort((a, b) => a.shirtNumber - b.shirtNumber),
       }))
       .sort((a, b) => a.code.localeCompare(b.code)),
   };

@@ -5,7 +5,8 @@
 //   7 8 9   중간
 //   5 6 1   후위 (엔드라인 쪽)
 //
-// 화면(<Court>)은 세로: 위 = 상대 코트(far), 아래 = 자기 코트(near), 가운데 = 네트.
+// 화면(<Court>)은 세로. OWN_COURT 가 'top' 이면 위 = 자기 코트(near), 아래 = 상대 코트(far):
+// 서브·공격이 위에서 아래로 향한다. 좌우까지 180° 돌려 그리므로 구역 배치는 일관된다.
 // 좌표 단위: 코트 9m = 90. 한쪽 코트 90×90, 엔드라인 밖 서브 구역 SERVE_MARGIN.
 import type { SubZone } from '../engine/types';
 
@@ -19,6 +20,9 @@ export const NET_Y = SERVE_MARGIN + HALF_H;
 const ZONE = COURT_W / 3;
 
 export type Half = 'near' | 'far';
+
+/** 자기 코트(서브·공격하는 팀)를 화면 위에 그릴지 아래에 그릴지 */
+export const OWN_COURT: 'top' | 'bottom' = 'top';
 
 /** 구역 → [col, row] (자기 코트 기준, row 0 = 네트 쪽) */
 export const ZONE_GRID: Record<number, [col: number, row: number]> = {
@@ -63,8 +67,12 @@ export interface Point {
 
 /** 자기 코트 기준 좌표(0~1, y 0 = 네트) → SVG 좌표. far 는 180° 돌려서 그린다 */
 function place(half: Half, u: number, v: number): Point {
-  if (half === 'near') return { x: u * COURT_W, y: NET_Y + v * HALF_H };
-  return { x: (1 - u) * COURT_W, y: NET_Y - v * HALF_H };
+  const p =
+    half === 'near'
+      ? { x: u * COURT_W, y: NET_Y + v * HALF_H }
+      : { x: (1 - u) * COURT_W, y: NET_Y - v * HALF_H };
+  // 자기 코트를 위에: 그림 전체를 180° 돌린다 (NET_Y 는 가운데라 그대로)
+  return OWN_COURT === 'top' ? { x: COURT_W - p.x, y: COURT_H - p.y } : p;
 }
 
 /** 구역(·세부구역) 중심. 세부구역이 없으면 구역 중심 */

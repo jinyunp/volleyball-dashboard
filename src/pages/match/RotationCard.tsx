@@ -1,19 +1,22 @@
-// M-6 로테이션: P1~P6 사이드아웃%·브레이크% 막대 + 시도 수. 가장 약한 사이드아웃 로테이션 강조 (라벨 + 테두리)
+// M-6 로테이션: 두 팀을 위아래로. P1~P6 사이드아웃%·브레이크% 막대 + 시도 수,
+// 가장 약한 사이드아웃 로테이션 강조 (라벨 + 테두리 + 문구)
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { EChart, ratioTip, type EChartOption } from '../../components/charts';
 import { formatStat } from '../../components/format';
+import { SIDES } from '../../engine/normalize';
 import { sideoutBreak, weakestSideoutRotation } from '../../engine/stats/sideout';
+import type { Side } from '../../engine/types';
 import { useEchartsTheme } from '../../theme/echartsTheme';
 import type { MatchView } from './useMatchView';
 import styles from './match.module.css';
 
-export function RotationCard({ view }: { view: MatchView }) {
+function RotationChart({ view, side }: { view: MatchView; side: Side }) {
   const { t } = useTranslation();
   const theme = useEchartsTheme();
-  const { side } = view;
-  const sob = useMemo(() => sideoutBreak(view.rallies)[side], [view.rallies, side]);
+  const rallies = view.rallies[side];
+  const sob = useMemo(() => sideoutBreak(rallies)[side], [rallies, side]);
   const weakest = weakestSideoutRotation(sob.rotations);
   const weak = sob.rotations.find((r) => r.rotation === weakest);
 
@@ -84,17 +87,18 @@ export function RotationCard({ view }: { view: MatchView }) {
   }, [sob, weakest, side, theme, t]);
 
   return (
-    <Card
-      title={t('card.rotation.title')}
-      k="card.rotation"
-      span={4}
-      description={view.teamName(side)}
-      filtered={view.filtered}
-      phaseNotApplied={!!view.filters.phase}
-    >
-      <EChart option={option} label={t('card.rotation.title')} height={260} />
+    <div className={styles.teamBlock}>
+      <h4 className={styles.teamHead}>
+        <span className={styles.teamDot} data-side={side} aria-hidden="true" />
+        {view.teamName(side)}
+      </h4>
+      <EChart
+        option={option}
+        label={`${t('card.rotation.title')} · ${view.teamName(side)}`}
+        height={240}
+      />
       {weak && (
-        <p className={styles.note} data-testid="weakest-rotation">
+        <p className={styles.note} data-testid={`weakest-rotation-${side}`}>
           {t('match.weakest', {
             rot: t('filter.rotationN', { n: weak.rotation }),
             pct: formatStat(weak.sideout.pct, true),
@@ -103,6 +107,24 @@ export function RotationCard({ view }: { view: MatchView }) {
           })}
         </p>
       )}
+    </div>
+  );
+}
+
+export function RotationCard({ view }: { view: MatchView }) {
+  const { t } = useTranslation();
+  return (
+    <Card
+      title={t('card.rotation.title')}
+      k="card.rotation"
+      filtered={view.filtered}
+      phaseNotApplied={!!view.filters.phase}
+    >
+      <div className={styles.stack}>
+        {SIDES.map((s) => (
+          <RotationChart key={s} view={view} side={s} />
+        ))}
+      </div>
     </Card>
   );
 }

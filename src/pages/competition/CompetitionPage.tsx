@@ -78,9 +78,10 @@ function CompetitionBody({ doc, index }: { doc: CompetitionDoc; index: DataIndex
       </div>
 
       <Grid>
-        <MatchSummaryCard view={view} match={selected} />
-        <MatchListCard view={view} selected={selected?.matchId} onSelect={setPicked} />
         <StandingsCard view={view} />
+        {/* PC: 경기 목록(왼쪽) · 경기 요약(오른쪽) 나란히, 모바일: 위아래 */}
+        <MatchListCard view={view} selected={selected?.matchId} onSelect={setPicked} />
+        <MatchSummaryCard view={view} match={selected} />
         <TeamRankingCard view={view} />
         <SoBpScatterCard view={view} />
         <LeaderboardCard view={view} />

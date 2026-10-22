@@ -3,6 +3,7 @@ import { Outlet, Route, Routes } from 'react-router';
 import { Header } from './components/Header';
 import { useIndex } from './data/queries';
 import { useFilterUrlSync } from './state/filterStore';
+import { useRememberPath } from './state/lastPath';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 
@@ -21,6 +22,7 @@ const DevComponentsPage = import.meta.env.DEV
 function Layout() {
   const index = useIndex();
   useFilterUrlSync();
+  useRememberPath();
   return (
     <>
       <Header generatedAt={index.data?.generatedAt} />

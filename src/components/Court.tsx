@@ -1,5 +1,6 @@
 // 코트 SVG (docs/06 §8). 세로: 위 = 상대 코트, 아래 = 자기 코트, 가운데 굵은 선 = 네트.
 // 좌표 변환은 src/config/court.ts 에서만. 레이어: 히트맵 → 격자 → 구역 번호 → 화살표 → 범례.
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   COURT_H,
@@ -119,6 +120,16 @@ export function Court({ label, arrows = [], heat = [], heatColor = 'home', legen
   const { t } = useTranslation();
   const max = Math.max(0, ...heat.map((h) => h.value));
   const marks = COURT_MARKS.filter((m) => arrows.some((a) => a.mark === m));
+  // 범례 = 결과 선택 (득점·차단당함·범실·연결을 켜고 끈다)
+  const [hidden, setHidden] = useState<Set<CourtMark>>(new Set());
+  const shown = arrows.filter((a) => !hidden.has(a.mark));
+  const toggle = (m: CourtMark) =>
+    setHidden((h) => {
+      const next = new Set(h);
+      if (next.has(m)) next.delete(m);
+      else next.add(m);
+      return next;
+    });
   const showLegend = legend ?? arrows.length > 0;
   const zones = Object.keys(ZONE_GRID).map(Number);
   const pad = 4;
@@ -217,7 +228,7 @@ export function Court({ label, arrows = [], heat = [], heatColor = 'home', legen
         )}
 
         {/* 화살표 */}
-        {arrows.map((a, i) => {
+        {shown.map((a, i) => {
           const from = resolve(a.from, a.index, 1);
           const to = resolve(a.to, a.index, 0);
           if (!from || !to) return null;
@@ -250,15 +261,25 @@ export function Court({ label, arrows = [], heat = [], heatColor = 'home', legen
       </svg>
 
       {showLegend && marks.length > 0 && (
-        <figcaption className={styles.legend} aria-label={t('court.legend')}>
-          {marks.map((m) => (
-            <span key={m} className={styles.legendItem}>
-              <svg viewBox="-3 -3 6 6" width="14" height="14" aria-hidden="true">
-                <MarkShape mark={m} x={0} y={0} r={2} />
-              </svg>
-              {t(MARK_LABEL[m])}
-            </span>
-          ))}
+        <figcaption className={styles.legend} role="group" aria-label={t('court.outcomes')}>
+          {marks.map((m) => {
+            const on = !hidden.has(m);
+            const n = arrows.filter((a) => a.mark === m).length;
+            return (
+              <button
+                key={m}
+                type="button"
+                className={`${styles.legendItem} ${on ? '' : styles.off}`}
+                aria-pressed={on}
+                onClick={() => toggle(m)}
+              >
+                <svg viewBox="-3 -3 6 6" width="14" height="14" aria-hidden="true">
+                  <MarkShape mark={m} x={0} y={0} r={2} />
+                </svg>
+                {t(MARK_LABEL[m])} <span className={styles.count}>{n}</span>
+              </button>
+            );
+          })}
         </figcaption>
       )}
     </figure>
