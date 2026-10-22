@@ -72,3 +72,13 @@ describe('court 좌표', () => {
     expect(jitter(1)).not.toEqual(jitter(2));
   });
 });
+
+describe('리시브 그림 방향', () => {
+  it('리시브하는 팀은 아래(서브 맵의 낙하 코트 자리)에 그린다', async () => {
+    const { RECEPTION_HALF } = await import('../../src/config/court');
+    // 서브 맵의 낙하 코트 = far, 리시브 그림도 far → 같은 구역이 같은 자리
+    expect(RECEPTION_HALF).toBe('far');
+    expect(zonePoint(RECEPTION_HALF, 5)!.y).toBeGreaterThan(NET_Y);
+    expect(zonePoint(RECEPTION_HALF, 5)).toEqual(zonePoint('far', 5));
+  });
+});

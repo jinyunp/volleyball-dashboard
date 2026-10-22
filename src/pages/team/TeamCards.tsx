@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Card } from '../../components/Card';
+import { RECEPTION_HALF } from '../../config/court';
 import { EChart, ratioTip, type EChartOption } from '../../components/charts';
 import { Court } from '../../components/Court';
 import type { CourtHeat } from '../../components/courtMarks';
@@ -237,7 +238,11 @@ export function ReceptionZoneCard({
     if (value && id !== value) continue;
     for (const [zone, n] of z) totals.set(zone, (totals.get(zone) ?? 0) + n);
   }
-  const heat: CourtHeat[] = [...totals].map(([zone, v]) => ({ half: 'near', zone, value: v }));
+  const heat: CourtHeat[] = [...totals].map(([zone, v]) => ({
+    half: RECEPTION_HALF,
+    zone,
+    value: v,
+  }));
   return (
     <Card
       title={t('card.receptionZones.title')}

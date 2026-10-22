@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, Grid } from '../../components/Card';
+import { RECEPTION_HALF } from '../../config/court';
 import { Court } from '../../components/Court';
 import { attackArrows, serveArrows, type CourtHeat } from '../../components/courtMarks';
 import { EChart, ratioTip, type EChartOption } from '../../components/charts';
@@ -54,7 +55,7 @@ export default function DevComponentsPage() {
   const attacks = doc ? attackArrows(attackRallies, side, { describe }) : [];
   const heat: CourtHeat[] = doc
     ? [...receptionZoneTotals(rallies, side)].map(([zone, value]) => ({
-        half: 'near',
+        half: RECEPTION_HALF,
         zone,
         value,
       }))

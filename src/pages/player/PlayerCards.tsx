@@ -2,6 +2,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
+import { RECEPTION_HALF } from '../../config/court';
 import { EChart, type EChartOption } from '../../components/charts';
 import { Court } from '../../components/Court';
 import { attackArrows, playMark, serveArrows, type CourtHeat } from '../../components/courtMarks';
@@ -281,7 +282,7 @@ export function QuickCard({ attackRallies, box, filtered, actions }: PosProps) {
 export function ReceptionCourtCard({ rallies, box, filtered, phase, actions }: PosProps) {
   const { t } = useTranslation();
   const heat: CourtHeat[] = [...receptionZoneTotals(rallies, 'home', FOCUS)].map(([z, v]) => ({
-    half: 'near',
+    half: RECEPTION_HALF,
     zone: z,
     value: v,
   }));

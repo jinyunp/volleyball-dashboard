@@ -24,6 +24,13 @@ export type Half = 'near' | 'far';
 /** 자기 코트(서브·공격하는 팀)를 화면 위에 그릴지 아래에 그릴지 */
 export const OWN_COURT: 'top' | 'bottom' = 'top';
 
+/**
+ * 리시브 그림은 리시브하는 팀을 상대 코트 자리(아래)에 그린다.
+ * 서브가 위에서 내려와 아래에서 받는 방향으로 서브 맵과 맞추고,
+ * 상대 서브 맵의 낙하 구역과 리시브 구역이 화면의 같은 자리에 오게 한다.
+ */
+export const RECEPTION_HALF: Half = 'far';
+
 /** 구역 → [col, row] (자기 코트 기준, row 0 = 네트 쪽) */
 export const ZONE_GRID: Record<number, [col: number, row: number]> = {
   4: [0, 0],
