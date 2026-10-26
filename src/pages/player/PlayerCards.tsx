@@ -170,16 +170,13 @@ function AttackTable({ rows, keyLabel }: { rows: AttackLine[]; keyLabel: (k: str
 
 interface PosProps {
   rallies: Rally[];
-  /** 페이즈 필터를 공격에만 적용한 랠리 */
-  attackRallies: Rally[];
   box: SkillBox;
   filtered: boolean;
-  phase: boolean;
   /** 카드 제목 줄 오른쪽 (빼기 버튼) */
   actions?: ReactNode;
 }
 
-export function AttackMapCard({ attackRallies, filtered, actions }: PosProps) {
+export function AttackMapCard({ rallies, filtered, actions }: PosProps) {
   const { t } = useTranslation();
   const describe = (p: Play) =>
     [
@@ -190,7 +187,7 @@ export function AttackMapCard({ attackRallies, filtered, actions }: PosProps) {
     ]
       .filter(Boolean)
       .join(' · ');
-  const arrows = attackArrows(attackRallies, 'home', { player: FOCUS, describe });
+  const arrows = attackArrows(rallies, 'home', { player: FOCUS, describe });
   return (
     <Card
       title={t('card.attackMap.title')}
@@ -204,9 +201,9 @@ export function AttackMapCard({ attackRallies, filtered, actions }: PosProps) {
   );
 }
 
-export function BlockersCard({ attackRallies, filtered, actions }: PosProps) {
+export function BlockersCard({ rallies, filtered, actions }: PosProps) {
   const { t } = useTranslation();
-  const rows = attackByBlockerCount(attackRallies);
+  const rows = attackByBlockerCount(rallies);
   return (
     <Card
       title={t('card.blockers.title')}
@@ -223,7 +220,7 @@ export function BlockersCard({ attackRallies, filtered, actions }: PosProps) {
   );
 }
 
-export function CombosCard({ attackRallies, filtered, actions }: PosProps) {
+export function CombosCard({ rallies, filtered, actions }: PosProps) {
   const { t } = useTranslation();
   return (
     <Card
@@ -234,16 +231,16 @@ export function CombosCard({ attackRallies, filtered, actions }: PosProps) {
       actions={actions}
     >
       <AttackTable
-        rows={attackByCombination(attackRallies)}
+        rows={attackByCombination(rallies)}
         keyLabel={(k) => (k === '–' ? t('player.noCombo') : k)}
       />
     </Card>
   );
 }
 
-export function QuickCard({ attackRallies, box, filtered, actions }: PosProps) {
+export function QuickCard({ rallies, box, filtered, actions }: PosProps) {
   const { t } = useTranslation();
-  const q = quickAttack(attackRallies);
+  const q = quickAttack(rallies);
   return (
     <Card
       title={t('card.quick.title')}
@@ -279,7 +276,7 @@ export function QuickCard({ attackRallies, box, filtered, actions }: PosProps) {
   );
 }
 
-export function ReceptionCourtCard({ rallies, box, filtered, phase, actions }: PosProps) {
+export function ReceptionCourtCard({ rallies, box, filtered, actions }: PosProps) {
   const { t } = useTranslation();
   const heat: CourtHeat[] = [...receptionZoneTotals(rallies, 'home', FOCUS)].map(([z, v]) => ({
     half: RECEPTION_HALF,
@@ -292,7 +289,6 @@ export function ReceptionCourtCard({ rallies, box, filtered, phase, actions }: P
       k="card.receptionZones"
       span={4}
       filtered={filtered}
-      phaseNotApplied={phase}
       actions={actions}
     >
       <Court label={t('card.receptionZones.title')} heat={heat} />
@@ -348,7 +344,7 @@ export function SetterCallsCard({ rallies, filtered, actions }: PosProps) {
   );
 }
 
-export function ServeLandingCard({ rallies, filtered, phase, actions }: PosProps) {
+export function ServeLandingCard({ rallies, filtered, actions }: PosProps) {
   const { t } = useTranslation();
   const heat: CourtHeat[] = [...serveLandingZones(rallies)].map(([z, v]) => ({
     half: 'far',
@@ -368,7 +364,6 @@ export function ServeLandingCard({ rallies, filtered, phase, actions }: PosProps
       k="card.serveLanding"
       span={6}
       filtered={filtered}
-      phaseNotApplied={phase}
       actions={actions}
     >
       <Court label={t('card.serveLanding.title')} heat={heat} arrows={arrows} />

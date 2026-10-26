@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { EChart, ratioTip, type EChartOption } from '../../components/charts';
 import { formatStat } from '../../components/format';
+import { byRotationOrder } from '../../config/rotation';
 import { SIDES } from '../../engine/normalize';
 import { sideoutBreak, weakestSideoutRotation } from '../../engine/stats/sideout';
 import type { Side } from '../../engine/types';
@@ -17,6 +18,8 @@ function RotationChart({ view, side }: { view: MatchView; side: Side }) {
   const theme = useEchartsTheme();
   const rallies = view.rallies[side];
   const sob = useMemo(() => sideoutBreak(rallies)[side], [rallies, side]);
+  // 표시 순서 P1 → P6 → P5 → P4 → P3 → P2
+  const rots = useMemo(() => byRotationOrder(sob.rotations, (r) => r.rotation), [sob]);
   const weakest = weakestSideoutRotation(sob.rotations);
   const weak = sob.rotations.find((r) => r.rotation === weakest);
 
@@ -30,7 +33,9 @@ function RotationChart({ view, side }: { view: MatchView; side: Side }) {
       position: 'top',
       fontSize: 10,
       color: theme.textStyle.color,
-      formatter: (p: { data: { n: number } }) => (p.data.n ? `n=${p.data.n}` : ''),
+      // 막대 위 = y축 값(%). 시도 수는 툴팁에
+      formatter: (p: { data: { value: number | null; n: number } }) =>
+        p.data.n && p.data.value !== null ? `${Math.round(p.data.value)}%` : '',
     };
     return {
       grid: { left: 40, right: 8, top: 34, bottom: 40 },
@@ -38,7 +43,7 @@ function RotationChart({ view, side }: { view: MatchView; side: Side }) {
       tooltip: {
         trigger: 'item',
         formatter: (p: { seriesIndex: number; dataIndex: number }) => {
-          const r = sob.rotations[p.dataIndex]!;
+          const r = rots[p.dataIndex]!;
           return p.seriesIndex === 0
             ? ratioTip(rot(r.rotation), so, r.sideout)
             : ratioTip(rot(r.rotation), bp, r.break);
@@ -46,7 +51,7 @@ function RotationChart({ view, side }: { view: MatchView; side: Side }) {
       },
       xAxis: {
         type: 'category',
-        data: sob.rotations.map((r) => r.rotation),
+        data: rots.map((r) => r.rotation),
         axisLabel: {
           interval: 0,
           formatter: (v: string) =>
@@ -66,7 +71,7 @@ function RotationChart({ view, side }: { view: MatchView; side: Side }) {
           type: 'bar',
           itemStyle: { color: teamColor },
           label,
-          data: sob.rotations.map((r) => ({
+          data: rots.map((r) => ({
             value: r.sideout.pct,
             n: r.sideout.n,
             itemStyle:
@@ -80,11 +85,11 @@ function RotationChart({ view, side }: { view: MatchView; side: Side }) {
           type: 'bar',
           itemStyle: { color: teamColor, opacity: 0.4 },
           label,
-          data: sob.rotations.map((r) => ({ value: r.break.pct, n: r.break.n })),
+          data: rots.map((r) => ({ value: r.break.pct, n: r.break.n })),
         },
       ],
     };
-  }, [sob, weakest, side, theme, t]);
+  }, [rots, weakest, side, theme, t]);
 
   return (
     <div className={styles.teamBlock}>
@@ -114,12 +119,7 @@ function RotationChart({ view, side }: { view: MatchView; side: Side }) {
 export function RotationCard({ view }: { view: MatchView }) {
   const { t } = useTranslation();
   return (
-    <Card
-      title={t('card.rotation.title')}
-      k="card.rotation"
-      filtered={view.filtered}
-      phaseNotApplied={!!view.filters.phase}
-    >
+    <Card title={t('card.rotation.title')} k="card.rotation" filtered={view.filtered}>
       <div className={styles.stack}>
         {SIDES.map((s) => (
           <RotationChart key={s} view={view} side={s} />

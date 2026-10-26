@@ -9,10 +9,9 @@ import { PAGE_FILTERS } from '../../components/filterConfig';
 import { InfoTip } from '../../components/InfoTip';
 import { KpiRow, KpiTile } from '../../components/KpiTile';
 import { LabeledSelect } from '../../components/Segmented';
-import { POSITION_IS_ESTIMATED } from '../../config/positions';
 import { useIndex } from '../../data/queries';
 import { setterDistribution } from '../../engine/analysis/setterDistribution';
-import { hasRallyFilter, rallyAttacksInPhase } from '../../engine/filters';
+import { hasRallyFilter } from '../../engine/filters';
 import { FOCUS, playerSummary } from '../../engine/team';
 import type { DataIndex, PlayerMeta, Position, TeamMeta } from '../../engine/types';
 import { useFilters } from '../../state/filterStore';
@@ -197,18 +196,13 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
     });
     return playerSummary(entries, info.id, filters);
   }, [loaded.matches, info.id, filters]);
-  const attackRallies = useMemo(
-    () => (summary ? rallyAttacksInPhase(summary.rallies, filters.phase) : []),
-    [summary, filters.phase],
-  );
   const setter = useMemo(
     () => (summary ? setterDistribution(summary.rallies, { player: FOCUS }).home : null),
     [summary],
   );
 
   const b = summary?.box;
-  const pos = summary &&
-    b && { rallies: summary.rallies, attackRallies, box: b, filtered, phase: !!filters.phase };
+  const pos = summary && b && { rallies: summary.rallies, box: b, filtered };
 
   const renderWidget = (w: Widget) => {
     if (!pos || !setter) return null;
@@ -260,7 +254,7 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
         <PlayerPicker index={index} team={team} info={info} />
         <span className={styles.badge} data-testid="position-badge">
           {t(`position.${info.position}`)}
-          {POSITION_IS_ESTIMATED && ` (${t(`player.basis.${info.positionBasis ?? 'code'}`)})`}
+          {info.positionBasis === 'plays' && ` (${t('player.basis.plays')})`}
           <InfoTip k="player.position" />
         </span>
         <LabeledSelect
@@ -288,7 +282,7 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
             { value: ALL_SCOPE, label: t('team.allCompetitions') },
           ]}
         />
-        <FilterBar show={PAGE_FILTERS.player} opponents={scope.opponents} />
+        <FilterBar show={PAGE_FILTERS.player} rounds={scope.rounds} opponents={scope.opponents} />
       </div>
 
       {scope.metas.length === 0 ? (

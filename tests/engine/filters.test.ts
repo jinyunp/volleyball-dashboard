@@ -2,13 +2,12 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildMatchDoc } from '../../src/engine/build';
 import {
-  attackInPhase,
+  availableRounds,
   filterRallies,
   hasRallyFilter,
   matchPassesFilters,
-  rallyAttacksInPhase,
 } from '../../src/engine/filters';
-import { phaseSplit } from '../../src/engine/stats/phase';
+import { rallyPhase } from '../../src/engine/possessions';
 import { sideoutBreak } from '../../src/engine/stats/sideout';
 import { clutch } from '../../src/engine/stats/clutch';
 import { skillBox, tally } from '../../src/engine/stats/box';
@@ -76,11 +75,11 @@ describe('filterRallies', () => {
   });
 });
 
-describe('페이즈 (공격 집계에서만)', () => {
+describe('페이즈 (서브권 기준 랠리 필터)', () => {
   it('공격 지표는 기준값 phase 와 같다', () => {
     for (const side of ['home', 'away'] as const) {
-      for (const phase of ['sideout', 'transition'] as const) {
-        const rs = rallyAttacksInPhase(R, phase);
+      for (const phase of ['sideout', 'breakpoint'] as const) {
+        const rs = filterRallies(R, { phase }, side);
         const box = skillBox(tally(rs.flatMap((r) => r.plays.filter((p) => p.team === side))), 0);
         const g = golden.phase[side][phase];
         expect({ n: box.attack.n, kill: box.attack.kill, killPct: box.attack.killPct }).toEqual({
@@ -93,26 +92,37 @@ describe('페이즈 (공격 집계에서만)', () => {
     }
   });
 
-  it('서브·리시브·랠리 수는 바뀌지 않는다', () => {
-    const rs = rallyAttacksInPhase(R, 'transition');
-    expect(rs).toHaveLength(176);
-    const count = (rallies: typeof R, skill: string) =>
-      rallies.flatMap((r) => r.plays).filter((p) => p.skill === skill).length;
-    expect(count(rs, 'S')).toBe(count(R, 'S'));
-    expect(count(rs, 'R')).toBe(count(R, 'R'));
-    expect(phaseSplit(rs).home.sideout.n).toBe(0);
+  it('사이드아웃 = 상대 서브, 브레이크 포인트 = 우리 서브', () => {
+    const so = filterRallies(R, { phase: 'sideout' }, 'home');
+    const bp = filterRallies(R, { phase: 'breakpoint' }, 'home');
+    expect(so.every((r) => r.serveTeam === 'away')).toBe(true);
+    expect(bp.every((r) => r.serveTeam === 'home')).toBe(true);
+    expect(so.length + bp.length).toBe(R.filter((r) => r.serveTeam).length);
+    // 상대 기준으로는 뒤바뀐다
+    expect(filterRallies(R, { phase: 'breakpoint' }, 'away')).toHaveLength(so.length);
+    expect(hasRallyFilter({ phase: 'breakpoint' })).toBe(true);
   });
 
-  it('attackInPhase', () => {
-    const r = R.find((x) => x.plays.some((p) => p.skill === 'A'))!;
-    const a = r.plays.find((p) => p.skill === 'A')!;
-    expect(attackInPhase(r, a)).toBe(true);
-    expect(attackInPhase(r, a, 'sideout') !== attackInPhase(r, a, 'transition')).toBe(true);
+  it('rallyPhase', () => {
+    const r = R.find((x) => x.serveTeam === 'home')!;
+    expect(rallyPhase(r, 'home')).toBe('breakpoint');
+    expect(rallyPhase(r, 'away')).toBe('sideout');
+    expect(rallyPhase({ ...r, serveTeam: null }, 'home')).toBeNull();
   });
 });
 
 describe('matchPassesFilters', () => {
   const m = { date: '2026-10-09T06:30:00.000Z', home: 'HYUN26', away: 'TJ' };
+
+  it('라운드: 라운드가 없는 경기는 라운드를 고르면 빠진다', () => {
+    expect(matchPassesFilters({ ...m, round: 2 }, { rounds: [1, 2] })).toBe(true);
+    expect(matchPassesFilters({ ...m, round: 3 }, { rounds: [1, 2] })).toBe(false);
+    expect(matchPassesFilters({ ...m, round: null }, { rounds: [1] })).toBe(false);
+    expect(matchPassesFilters(m, {})).toBe(true);
+    expect(
+      availableRounds([{ round: 2 }, { round: null }, {}, { round: 1 }, { round: 2 }]),
+    ).toEqual([1, 2]);
+  });
 
   it('상대팀: 팀 기준이면 맞상대, 아니면 두 팀 중 하나', () => {
     expect(matchPassesFilters(m, { opponents: ['TJ'] }, 'HYUN26')).toBe(true);

@@ -111,7 +111,6 @@ export interface SyncManifest {
 export interface MatchDoc {
   schemaVersion: 1;
   meta: MatchMeta;
-  videoPath: string | null;
   dictionaries: {
     attackCombinations: { code: string; name: string; hitType: string; target: Target | null; zone: number; subZone: SubZone | null }[];
     setterCalls: { code: string; name: string }[];

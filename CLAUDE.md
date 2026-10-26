@@ -12,6 +12,7 @@ VolleyStation `.vsm` 스카우팅 파일(Google Drive)을 분석관이 업데이
 | **지표 계산 (기준)** | `docs/05-metrics.md`, 참고 구현 `reference/reference_metrics.py` |
 | 화면·테마·툴팁·경고 | `docs/06-ui-spec.md`, 프로토타입 `reference/prototype.html` |
 | 개발 순서 | `docs/08-roadmap.md` |
+| 배포·운영·되돌리기 | `docs/10-deployment.md` |
 | 보류 사항 | `docs/09-open-questions.md` |
 
 ## 명령

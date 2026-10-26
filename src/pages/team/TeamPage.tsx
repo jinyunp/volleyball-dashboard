@@ -10,6 +10,7 @@ import { LabeledSelect } from '../../components/Segmented';
 import { useCompetitions, useIndex } from '../../data/queries';
 import { competitionTotals, playerLookup } from '../../engine/competition';
 import { hasRallyFilter } from '../../engine/filters';
+import { lineupCombos, type LineupSummary } from '../../engine/lineup';
 import {
   receivers,
   receptionZonesByPlayer,
@@ -19,7 +20,8 @@ import {
 import type { DataIndex, PlayerMeta, TeamMeta } from '../../engine/types';
 import { useFilters } from '../../state/filterStore';
 import { PageShell } from '../PageShell';
-import { ALL_SCOPE, findTeam, useOrientedMatches, useTeamScope } from './scope';
+import { LineupCard } from './LineupCard';
+import { ALL_SCOPE, findTeam, teamsInScope, useOrientedMatches, useTeamScope } from './scope';
 import { SetterContextCard, SetterRotationCard } from './SetterCards';
 import { PhaseCard, ReceiversCard, ReceptionZoneCard, TrendCard } from './TeamCards';
 import styles from './team.module.css';
@@ -53,6 +55,9 @@ interface SectionProps {
   name: string;
   summary: TeamSummary;
   zones: Map<string, Map<number, number>>;
+  lineup: LineupSummary;
+  /** 세트 필터가 켜졌는지 (선발 라인업은 세트 필터만 적용) */
+  setFiltered: boolean;
   avg: ReturnType<typeof competitionTotals> | null;
   filtered: boolean;
   player: (id: string) => PlayerMeta | undefined;
@@ -67,6 +72,8 @@ function TeamSection({
   name,
   summary,
   zones,
+  lineup,
+  setFiltered,
   avg,
   filtered,
   player,
@@ -83,40 +90,46 @@ function TeamSection({
       <p className={styles.meta}>
         {t('team.matches', { n: summary.matches })} · {t('comp.setsN', { n: summary.sets })}
       </p>
-      <KpiRow>
-        <KpiTile
-          label={t('metric.attack.eff')}
-          k="attack.eff"
-          value={b.attack.eff}
-          n={b.attack.n}
-          detail={`(${b.attack.kill}−${b.attack.err}−${b.attack.blocked})/${b.attack.n}`}
-          avg={avg?.box.attack.eff}
-        />
-        <KpiTile
-          label={t('metric.reception.positivePct')}
-          k="reception.positivePct"
-          value={b.reception.positivePct}
-          n={b.reception.n}
-          detail={`${b.reception.positive}/${b.reception.n}`}
-          avg={avg?.box.reception.positivePct}
-        />
-        <KpiTile
-          label={t('metric.sideout')}
-          k="sideout"
-          value={summary.sideout.pct}
-          n={summary.sideout.n}
-          detail={`${summary.sideout.won}/${summary.sideout.n}`}
-          avg={avg?.sideout.pct}
-        />
-        <KpiTile
-          label={t('metric.break')}
-          k="break"
-          value={summary.break.pct}
-          n={summary.break.n}
-          detail={`${summary.break.won}/${summary.break.n}`}
-          avg={avg?.break.pct}
-        />
-      </KpiRow>
+      {/* 맨 위: 대표 선발 라인업(왼쪽) + KPI 4개(오른쪽) */}
+      <div className={styles.topRow}>
+        <LineupCard summary={lineup} player={player} description={name} filtered={setFiltered} />
+        <div className={styles.kpiSide}>
+          <KpiRow>
+            <KpiTile
+              label={t('metric.attack.eff')}
+              k="attack.eff"
+              value={b.attack.eff}
+              n={b.attack.n}
+              detail={`(${b.attack.kill}−${b.attack.err}−${b.attack.blocked})/${b.attack.n}`}
+              avg={avg?.box.attack.eff}
+            />
+            <KpiTile
+              label={t('metric.reception.positivePct')}
+              k="reception.positivePct"
+              value={b.reception.positivePct}
+              n={b.reception.n}
+              detail={`${b.reception.positive}/${b.reception.n}`}
+              avg={avg?.box.reception.positivePct}
+            />
+            <KpiTile
+              label={t('metric.sideout')}
+              k="sideout"
+              value={summary.sideout.pct}
+              n={summary.sideout.n}
+              detail={`${summary.sideout.won}/${summary.sideout.n}`}
+              avg={avg?.sideout.pct}
+            />
+            <KpiTile
+              label={t('metric.break')}
+              k="break"
+              value={summary.break.pct}
+              n={summary.break.n}
+              detail={`${summary.break.won}/${summary.break.n}`}
+              avg={avg?.break.pct}
+            />
+          </KpiRow>
+        </div>
+      </div>
       <Grid>
         <TrendCard summary={summary} filtered={filtered} />
         <PhaseCard summary={summary} filtered={filtered} />
@@ -171,6 +184,32 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
     [comps.data],
   );
   const player = useMemo(() => playerLookup(index.teams), [index.teams]);
+  // 대표 선발 라인업: 포지션은 선수 화면과 같은 값 (index.json)
+  const lineup = useMemo(
+    () =>
+      loaded.matches ? lineupCombos(loaded.matches, filters, (id) => player(id)?.position) : null,
+    [loaded.matches, filters, player],
+  );
+  const oppLineup = useMemo(
+    () =>
+      opponentCode && loaded.opponents
+        ? lineupCombos(loaded.opponents, filters, (id) => player(id)?.position)
+        : null,
+    [opponentCode, loaded.opponents, filters, player],
+  );
+  const setFiltered = !!filters.sets?.length;
+  // 대회 범위를 먼저 고르고, 팀 목록은 그 범위에 나온 팀만
+  const scopeTeams = teamsInScope(index, scope.scope);
+  const changeScope = (v: string) => {
+    const teams = teamsInScope(index, v);
+    if (teams.some((x) => x.code === team.code) || !teams[0]) {
+      scope.setScope(v);
+      return;
+    }
+    const q = new URLSearchParams(search);
+    q.set('c', v);
+    void navigate(`/t/${encodeURIComponent(teams[0].code)}?${q.toString()}`);
+  };
   const scopeQuery = `?c=${encodeURIComponent(scope.scope)}`;
   const oppName = opponentCode ? scope.teamName(opponentCode) : '';
 
@@ -179,28 +218,28 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
       <h1 className="sr-only">{team.name}</h1>
       <div className={styles.toolbar}>
         <LabeledSelect
-          label={t('team.pick')}
-          value={team.code}
-          onChange={(code) => void navigate(`/t/${encodeURIComponent(code)}${search}`)}
-          options={[...index.teams]
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map((x) => ({ value: x.code, label: x.name }))}
-        />
-        <LabeledSelect
           label={t('team.scope')}
           value={scope.scope}
-          onChange={scope.setScope}
+          onChange={changeScope}
           options={[
-            ...scope.competitions.map((c) => ({ value: c.id, label: c.name })),
+            ...index.competitions.map((c) => ({ value: c.id, label: c.name })),
             { value: ALL_SCOPE, label: t('team.allCompetitions') },
           ]}
         />
-        <FilterBar show={PAGE_FILTERS.team} opponents={scope.opponents} />
+        <LabeledSelect
+          label={t('team.pick')}
+          value={team.code}
+          onChange={(code) => void navigate(`/t/${encodeURIComponent(code)}${search}`)}
+          options={[...scopeTeams]
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map((x) => ({ value: x.code, label: x.name }))}
+        />
+        <FilterBar show={PAGE_FILTERS.team} rounds={scope.rounds} opponents={scope.opponents} />
       </div>
 
       {scope.metas.length === 0 ? (
         <p className={styles.empty}>{t('team.noMatches')}</p>
-      ) : !summary || !zones ? (
+      ) : !summary || !zones || !lineup ? (
         <p className={styles.empty}>
           {t('team.loadingMatches', { done: loaded.loaded, total: loaded.total })}
         </p>
@@ -210,6 +249,8 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
             name={team.name}
             summary={summary}
             zones={zones}
+            lineup={lineup}
+            setFiltered={setFiltered}
             avg={avg}
             filtered={filtered}
             player={player}
@@ -217,11 +258,13 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
             heading={oppSummary ? t('team.ourSection', { name: team.name }) : undefined}
             testId="team-section"
           />
-          {oppSummary && oppZones && (
+          {oppSummary && oppZones && oppLineup && (
             <TeamSection
               name={oppName}
               summary={oppSummary}
               zones={oppZones}
+              lineup={oppLineup}
+              setFiltered={setFiltered}
               avg={avg}
               filtered={filtered}
               player={player}

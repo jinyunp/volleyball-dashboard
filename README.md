@@ -16,6 +16,7 @@ docs/
   07-setup-guide.md             분석관용 설정 가이드 (Google Cloud, GitHub, Cloudflare, Access)
   08-roadmap.md                 마일스톤과 그대로 붙여넣는 Claude Code 프롬프트
   09-open-questions.md          보류 사항과 현재 기본값
+  10-deployment.md              정식 배포 체크리스트, 코드·데이터 배포, 되돌리기, 운영
 reference/
   reference_metrics.py          지표 참고 구현 (Python 표준 라이브러리) → 기준값 생성
   types.ts                      가공 데이터 TypeScript 타입

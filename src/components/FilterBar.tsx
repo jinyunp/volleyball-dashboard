@@ -5,14 +5,17 @@ import type { Filters } from '../engine/types';
 import { useFilterStore } from '../state/filterStore';
 import { type FilterKey } from './filterConfig';
 import { InfoTip } from './InfoTip';
+import { ROTATION_ORDER } from '../config/rotation';
 import styles from './FilterBar.module.css';
 
-const ROTATIONS = [1, 2, 3, 4, 5, 6];
-const PHASES = ['sideout', 'transition'] as const;
+const ROTATIONS = ROTATION_ORDER;
+const PHASES = ['sideout', 'breakpoint'] as const;
 const SCORES = ['leading', 'tied', 'trailing', 'after20', 'deuce'] as const;
 
 export interface FilterBarProps {
   show: readonly FilterKey[];
+  /** 고를 수 있는 라운드 (파일 이름의 1R_ …). 비어 있으면 라운드 필터를 숨긴다 */
+  rounds?: number[];
   /** 고를 수 있는 세트 번호 (기본 1~5) */
   sets?: number[];
   /** 상대팀 후보 */
@@ -26,7 +29,12 @@ function toggle(list: number[] | undefined, v: number): number[] {
   return [...s];
 }
 
-export function FilterBar({ show, sets = [1, 2, 3, 4, 5], opponents = [] }: FilterBarProps) {
+export function FilterBar({
+  show,
+  rounds = [],
+  sets = [1, 2, 3, 4, 5],
+  opponents = [],
+}: FilterBarProps) {
   const { t } = useTranslation();
   const filters = useFilterStore((s) => s.filters);
   const setFilters = useFilterStore((s) => s.setFilters);
@@ -36,6 +44,24 @@ export function FilterBar({ show, sets = [1, 2, 3, 4, 5], opponents = [] }: Filt
 
   return (
     <div className={styles.bar} role="search" aria-label={t('filter.label')}>
+      {vis.round && rounds.length > 0 && (
+        <Group label={t('filter.round')} tip="filter.round">
+          <Seg
+            on={!filters.rounds?.length}
+            onClick={() => setFilters({ rounds: undefined })}
+            label={t('filter.all')}
+          />
+          {rounds.map((n) => (
+            <Seg
+              key={n}
+              on={!!filters.rounds?.includes(n)}
+              onClick={() => setFilters({ rounds: toggle(filters.rounds, n) })}
+              label={t('filter.roundN', { n })}
+            />
+          ))}
+        </Group>
+      )}
+
       {vis.set && (
         <Group label={t('filter.set')}>
           <Seg

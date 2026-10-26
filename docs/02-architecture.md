@@ -64,8 +64,7 @@
 ├─ docs/                       # 이 키트의 문서
 ├─ reference/                  # 참고 구현·프로토타입 (빌드에 포함 안 됨)
 ├─ public/
-│  ├─ data/                    # 관리자 동기화가 커밋하는 결과 (사람이 직접 수정 금지)
-│  └─ config/team-aliases.json # 선택
+│  └─ data/                    # 관리자 동기화가 커밋하는 결과 (사람이 직접 수정 금지)
 ├─ src/
 │  ├─ engine/                  # 순수 TS. DOM·네트워크 금지
 │  │  ├─ types.ts

@@ -10,7 +10,7 @@ import { LabeledSelect } from '../../components/Segmented';
 import { DataNotFoundError, SchemaMismatchError } from '../../data/fetchJson';
 import { pickDefaultCompetition, useCompetition, useIndex } from '../../data/queries';
 import type { CompetitionDoc, DataIndex } from '../../engine/types';
-import { useFilters } from '../../state/filterStore';
+import { useFilterStore, useFilters } from '../../state/filterStore';
 import { PageShell } from '../PageShell';
 import { LeaderboardCard } from './LeaderboardCard';
 import { MatchListCard, MatchSummaryCard } from './MatchCards';
@@ -56,6 +56,7 @@ function CompetitionBody({ doc, index }: { doc: CompetitionDoc; index: DataIndex
   const { search } = useLocation();
   const filters = useFilters();
   const view = useCompetitionView(doc, index, filters);
+  const setFilters = useFilterStore((s) => s.setFilters);
   const [picked, setPicked] = useState<string | undefined>();
 
   // 선택 경기: 고른 경기가 필터 결과에 있으면 그것, 아니면 최근 경기
@@ -74,6 +75,17 @@ function CompetitionBody({ doc, index }: { doc: CompetitionDoc; index: DataIndex
           onChange={(id) => void navigate(`/c/${encodeURIComponent(id)}${search}`)}
           options={index.competitions.map((c) => ({ value: c.id, label: compName(c) }))}
         />
+        {view.rounds.length > 0 && (
+          <LabeledSelect
+            label={t('filter.round')}
+            value={filters.rounds?.length === 1 ? String(filters.rounds[0]) : ''}
+            onChange={(v) => setFilters({ rounds: v ? [Number(v)] : undefined })}
+            options={[
+              { value: '', label: t('filter.all') },
+              ...view.rounds.map((n) => ({ value: String(n), label: t('filter.roundN', { n }) })),
+            ]}
+          />
+        )}
         <FilterBar show={PAGE_FILTERS.competition} opponents={view.teams} />
       </div>
 

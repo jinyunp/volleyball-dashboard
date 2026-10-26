@@ -1,10 +1,19 @@
-// 필터 ↔ URL 쿼리 (docs/06 §2): ?set=1,2&rot=3&phase=sideout&score=after20&opp=TJ&from=2026-10-01&to=2026-10-31
+// 필터 ↔ URL 쿼리 (docs/06 §2): ?round=1&set=1,2&rot=3&phase=sideout&score=after20&opp=TJ&from=2026-10-01&to=2026-10-31
 // 필터와 상관없는 쿼리(예: ?c=대회)는 건드리지 않는다.
 import type { Filters } from '../engine/types';
 
-export const FILTER_PARAMS = ['set', 'rot', 'phase', 'score', 'opp', 'from', 'to'] as const;
+export const FILTER_PARAMS = [
+  'round',
+  'set',
+  'rot',
+  'phase',
+  'score',
+  'opp',
+  'from',
+  'to',
+] as const;
 
-const PHASES = ['sideout', 'transition'] as const;
+const PHASES = ['sideout', 'breakpoint'] as const;
 const SCORES = ['leading', 'tied', 'trailing', 'after20', 'deuce'] as const;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -22,6 +31,7 @@ const oneOf = <T extends string>(s: string | null, list: readonly T[]): T | unde
 /** 쿼리 → 필터. 잘못된 값은 버린다 (링크를 손으로 고쳐도 깨지지 않게) */
 export function parseFilterQuery(params: URLSearchParams): Filters {
   const f: Filters = {};
+  const rounds = ints(params.get('round'), 1, 99);
   const sets = ints(params.get('set'), 1, 5);
   const rots = ints(params.get('rot'), 1, 6);
   const phase = oneOf(params.get('phase'), PHASES);
@@ -29,6 +39,7 @@ export function parseFilterQuery(params: URLSearchParams): Filters {
   const opp = params.get('opp')?.split(',').filter(Boolean);
   const from = params.get('from') ?? '';
   const to = params.get('to') ?? '';
+  if (rounds) f.rounds = rounds;
   if (sets) f.sets = sets;
   if (rots) f.rotations = rots;
   if (phase) f.phase = phase;
@@ -45,6 +56,7 @@ export function writeFilterQuery(params: URLSearchParams, f: Filters): URLSearch
   const out = new URLSearchParams(params);
   for (const k of FILTER_PARAMS) out.delete(k);
   const n = normalizeFilters(f);
+  if (n.rounds) out.set('round', n.rounds.join(','));
   if (n.sets) out.set('set', n.sets.join(','));
   if (n.rotations) out.set('rot', n.rotations.join(','));
   if (n.phase) out.set('phase', n.phase);
@@ -58,6 +70,7 @@ export function writeFilterQuery(params: URLSearchParams, f: Filters): URLSearch
 /** 빈 값 제거·정렬. 쿼리를 한 번 왕복시킨 것과 같다 */
 export function normalizeFilters(f: Filters): Filters {
   const q = new URLSearchParams();
+  if (f.rounds?.length) q.set('round', f.rounds.join(','));
   if (f.sets?.length) q.set('set', f.sets.join(','));
   if (f.rotations?.length) q.set('rot', f.rotations.join(','));
   if (f.phase) q.set('phase', f.phase);

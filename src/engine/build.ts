@@ -16,7 +16,14 @@ import type {
   MatchMeta,
   PlayerMeta,
   TeamMeta,
+  TeamRef,
 } from './types';
+
+/** 파일 이름 앞의 라운드 (`1R_01_KEPCO vs HYUNDAI.vsm` → 1). 없으면 null */
+export function roundFromFileName(fileName: string): number | null {
+  const m = /^\s*(\d+)\s*R(?=[_\s-])/i.exec(fileName);
+  return m ? Number(m[1]) : null;
+}
 
 /** `${yyyymmdd(KST)}-${홈코드}-${원정코드}`. 같은 날 중복 번호(-2, -3)는 buildIndex 에서 붙인다 */
 export function makeMatchId(startDate: string, homeCode: string, awayCode: string): string {
@@ -83,6 +90,7 @@ export function buildMatchDoc(input: BuildMatchInput): MatchDoc {
       id: input.matchId ?? makeMatchId(vsm.startDate, n.teams.home.code, n.teams.away.code),
       competitionId: input.competitionId,
       fileName: input.fileName,
+      round: roundFromFileName(input.fileName),
       date: vsm.startDate,
       home: ref('home'),
       away: ref('away'),
@@ -95,7 +103,6 @@ export function buildMatchDoc(input: BuildMatchInput): MatchDoc {
       ),
       warnings,
     },
-    videoPath: n.videoPath,
     dictionaries: n.dictionaries,
     rosters: n.rosters,
     sets: n.sets,
@@ -193,6 +200,7 @@ export function buildCompetitionDoc(c: CompetitionInput, matches: MatchRecord[])
     matches: [...matches].sort(byDate).map((m) => ({
       matchId: m.meta.id,
       date: m.meta.date,
+      round: m.meta.round ?? null,
       home: m.meta.home.code,
       away: m.meta.away.code,
       result: m.meta.result,
@@ -202,14 +210,12 @@ export function buildCompetitionDoc(c: CompetitionInput, matches: MatchRecord[])
   };
 }
 
-/** 팀 별칭: 대표 코드 → 같은 팀으로 볼 코드 목록 (public/config/team-aliases.json) */
-export type TeamAliases = Record<string, string[]>;
-
-export function canonicalTeamCode(code: string, aliases: TeamAliases): string {
-  for (const [main, list] of Object.entries(aliases)) {
-    if (main === code || list.includes(code)) return main;
-  }
-  return code;
+/**
+ * 같은 팀으로 묶는 키 (docs/09 Q9): 팀 코드는 시즌마다 규칙 없이 바뀌므로 약칭(shortCode)으로 묶는다.
+ * 약칭이 비어 있으면 코드를 쓴다
+ */
+export function teamGroupKey(ref: Pick<TeamRef, 'code' | 'shortCode'>): string {
+  return (ref.shortCode.trim() || ref.code).toUpperCase();
 }
 
 export function buildIndex(input: {
@@ -219,26 +225,28 @@ export function buildIndex(input: {
     competition: CompetitionInput;
     matches: Pick<MatchRecord, 'meta' | 'rosters'>[];
   }[];
-  aliases?: TeamAliases;
 }): DataIndex {
-  const aliases = input.aliases ?? {};
   const all = input.competitions.flatMap((c) => c.matches).sort(byDate);
 
-  // 팀: 대표 코드로 묶고, 선수는 ID 로 합친다 (최근 경기 명단이 이긴다)
+  // 팀: 약칭으로 묶고 대표 코드·이름은 가장 최근 경기 것. 선수는 ID 로 합친다 (최근 경기 명단이 이긴다)
   const teams = new Map<string, { meta: TeamMeta; players: Map<string, PlayerMeta> }>();
   const profiles = new Map<string, PlayerMeta['profile']>();
   for (const m of all) {
     for (const s of ['home', 'away'] as const) {
       const ref = m.meta[s];
-      const code = canonicalTeamCode(ref.code, aliases);
-      let t = teams.get(code);
+      const key = teamGroupKey(ref);
+      let t = teams.get(key);
       if (!t) {
-        t = { meta: { ...ref, code, aliases: [], players: [] }, players: new Map() };
-        teams.set(code, t);
+        t = { meta: { ...ref, aliases: [], players: [] }, players: new Map() };
+        teams.set(key, t);
+      }
+      // 날짜순이므로 마지막 경기의 코드가 대표. 이전 코드는 aliases 로
+      if (t.meta.code !== ref.code) {
+        t.meta.aliases = [...t.meta.aliases.filter((c) => c !== ref.code), t.meta.code];
+        t.meta.code = ref.code;
       }
       t.meta.shortCode = ref.shortCode;
       t.meta.name = ref.name;
-      if (ref.code !== code && !t.meta.aliases.includes(ref.code)) t.meta.aliases.push(ref.code);
       for (const p of m.rosters[s]) {
         t.players.set(p.id, p);
         if (p.profile) {

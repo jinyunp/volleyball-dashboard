@@ -13,23 +13,12 @@ export interface CardProps {
   span?: 4 | 6 | 8 | 12;
   /** 랠리 필터가 켜졌을 때 "필터 적용됨" 칩 */
   filtered?: boolean;
-  /** 페이즈 필터가 켜졌지만 이 카드에는 적용되지 않을 때 */
-  phaseNotApplied?: boolean;
   /** 제목 줄 오른쪽 (탭·선택 상자 등) */
   actions?: ReactNode;
   children?: ReactNode;
 }
 
-export function Card({
-  title,
-  k,
-  description,
-  span = 12,
-  filtered,
-  phaseNotApplied,
-  actions,
-  children,
-}: CardProps) {
+export function Card({ title, k, description, span = 12, filtered, actions, children }: CardProps) {
   const { t } = useTranslation();
   const titleId = useId();
   return (
@@ -40,9 +29,6 @@ export function Card({
         </h3>
         <InfoTip k={k} />
         {filtered && <span className={styles.chip}>{t('app.filterApplied')}</span>}
-        {phaseNotApplied && (
-          <span className={`${styles.chip} ${styles.muted}`}>{t('app.phaseNotApplied')}</span>
-        )}
         {actions && <div className={styles.actions}>{actions}</div>}
       </header>
       {description && <p className={styles.desc}>{description}</p>}

@@ -66,6 +66,8 @@
 
 ## 5. Cloudflare Access (팀원 이메일 인증)
 
+> **7장 첫 업데이트보다 먼저** 설정한다. 데이터 커밋이 배포되는 순간 `/data/*.json` 이 공개되기 때문이다. 공개 전 점검은 `docs/10-deployment.md` 1장.
+
 1. Cloudflare 대시보드 → **Zero Trust** → 처음이면 팀 이름을 정하고 **Free** 플랜 선택 (50명까지).
 2. **설정 → 인증 → 로그인 방법**에 **One-time PIN** 이 있는지 확인 (없으면 추가).
 3. **Access → 애플리케이션 → 추가 → Self-hosted**
@@ -100,6 +102,7 @@ Zero Trust → Access → 애플리케이션 → `Volleyball Dashboard` → 정�
 |---|---|
 | Google 로그인 팝업에 `origin_mismatch` | 2-4 의 승인된 JavaScript 원본에 지금 주소가 정확히 있는지 (끝에 `/` 없음) |
 | `access_denied` | 테스트 사용자에 로그인한 계정이 있는지 |
+| `deleted_client` | 클라이언트 ID 를 바꾼 뒤 Cloudflare 에서 다시 배포했는지 (환경변수는 빌드 때 들어간다) |
 | 업데이트 미리보기에 대회가 0개 | 루트 폴더 ID 가 맞는지, 대회 폴더가 루트 **바로 아래**에 있는지 |
 | GitHub 저장 단계에서 401/403 | 토큰 만료·권한(Contents 쓰기)·저장소 선택 확인 |
 | 업데이트 후 화면이 그대로 | Cloudflare Pages → 배포 탭에서 빌드가 끝났는지 (보통 1분), 새로고침 |

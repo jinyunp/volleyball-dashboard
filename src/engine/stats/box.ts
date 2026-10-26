@@ -65,7 +65,8 @@ export function skillBox(c: Tally, assist: number, setsPlayed?: number): SkillBo
       eff: pct(c('A#') - c('A=') - c('A/'), A),
     },
     block: { n: c('B'), point: c('B#'), positive: c('B+'), err: c('B=') },
-    dig: { n: D, success: D - c('D='), successPct: pct(D - c('D='), D) },
+    // 디그 성공: = (실패) 와 / (상대 코트로 넘어감) 를 뺀 모든 디그 (docs/09 Q4)
+    dig: { n: D, success: D - c('D=') - c('D/'), successPct: pct(D - c('D=') - c('D/'), D) },
     set: { n: c('E'), assist },
     points: c('A#') + c('B#') + c('S#'),
   };

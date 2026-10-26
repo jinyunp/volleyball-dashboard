@@ -6,7 +6,7 @@ import { filterRallies } from './filters';
 import { pct } from './round';
 import { phaseSplit } from './stats/phase';
 import { sideoutBreak } from './stats/sideout';
-import { playerBoxesInPhase, teamBoxesInPhase } from './stats/computeStats';
+import { playerBoxes, teamBoxes } from './stats/computeStats';
 import type {
   Filters,
   MatchDoc,
@@ -17,6 +17,7 @@ import type {
   Ratio,
   Side,
   SkillBox,
+  SetDoc,
   TeamRef,
 } from './types';
 
@@ -52,6 +53,8 @@ export interface OrientedMatch {
   team: TeamRef;
   opponent: TeamRef;
   setsPlayed: number;
+  /** 세트별 선발 (분석 팀 = home) */
+  sets: SetDoc[];
   rallies: Rally[];
   rosters: { home: PlayerMeta[]; away: PlayerMeta[] };
 }
@@ -65,6 +68,15 @@ export function orientMatch(doc: MatchDoc, side: Side): OrientedMatch {
     team: doc.meta[side],
     opponent: doc.meta[opp],
     setsPlayed: doc.sets.length,
+    sets:
+      side === 'home'
+        ? doc.sets
+        : doc.sets.map((s) => ({
+            ...s,
+            score: swap(s.score),
+            startingRotation: { home: s.startingRotation.away, away: s.startingRotation.home },
+            startingLineup: { home: s.startingLineup.away, away: s.startingLineup.home },
+          })),
     rallies: orientRallies(doc.rallies, side),
     rosters: { home: doc.rosters[side], away: doc.rosters[opp] },
   };
@@ -125,7 +137,7 @@ export function teamSummary(matches: OrientedMatch[], f: Filters): TeamSummary {
     const { rallies, sets: s } = filtered(m, f);
     all.push(...rallies);
     sets += s;
-    const box = teamBoxesInPhase(rallies, s, f.phase).home;
+    const box = teamBoxes(rallies, s).home;
     boxes.push(box);
     trend.push({
       matchId: m.matchId,
@@ -137,7 +149,7 @@ export function teamSummary(matches: OrientedMatch[], f: Filters): TeamSummary {
       receptionN: box.reception.n,
       sideout: sideoutBreak(rallies).home.sideout,
     });
-    for (const p of playerBoxesInPhase(statsInput(m, rallies, s), f.phase).home) {
+    for (const p of playerBoxes(statsInput(m, rallies, s)).home) {
       let a = players.get(p.playerId);
       if (!a) players.set(p.playerId, (a = { shirtNumber: p.shirtNumber, boxes: [] }));
       a.shirtNumber = p.shirtNumber;
@@ -220,9 +232,7 @@ export function playerSummary(
   let sets = 0;
   for (const { match, shirt } of sorted) {
     const { rallies: rs, sets: s } = filtered(match, f);
-    const p = playerBoxesInPhase(statsInput(match, rs, s), f.phase).home.find(
-      (x) => x.playerId === playerId,
-    );
+    const p = playerBoxes(statsInput(match, rs, s)).home.find((x) => x.playerId === playerId);
     rallies.push(...focusPlayer(rs, shirt));
     if (!p) continue;
     boxes.push(p);

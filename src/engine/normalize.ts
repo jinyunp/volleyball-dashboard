@@ -37,7 +37,6 @@ export interface NormalizedMatch {
   rallies: Rally[];
   events: MatchEvent[];
   dictionaries: MatchDoc['dictionaries'];
-  videoPath: string | null;
   warnings: DataWarning[];
 }
 
@@ -217,7 +216,6 @@ export function normalize(vsm: VsmFile): NormalizedMatch {
       })),
       setterCalls: (vsm.setterCalls ?? []).map((c) => ({ code: c.code, name: c.name })),
     },
-    videoPath: vsm.scout.video?.path ?? null,
     warnings,
   };
 }

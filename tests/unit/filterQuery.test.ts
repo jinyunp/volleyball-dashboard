@@ -25,8 +25,13 @@ describe('필터 ↔ URL 쿼리', () => {
   });
 
   it('왕복하면 같은 쿼리', () => {
-    const s = 'set=1%2C2&rot=3&phase=sideout&score=after20&opp=TJ&from=2026-10-01&to=2026-10-31';
+    const s =
+      'round=1%2C2&set=1%2C2&rot=3&phase=sideout&score=after20&opp=TJ&from=2026-10-01&to=2026-10-31';
     expect(writeFilterQuery(q(''), parseFilterQuery(q(s))).toString()).toBe(s);
+  });
+
+  it('라운드: ?round=2,1 → [1, 2], 잘못된 값은 버린다', () => {
+    expect(parseFilterQuery(q('round=2,1,0,x'))).toEqual({ rounds: [1, 2] });
   });
 
   it('잘못된 값은 버리고, 중복·순서는 정리한다', () => {

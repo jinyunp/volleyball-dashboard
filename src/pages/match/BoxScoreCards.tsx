@@ -7,7 +7,7 @@ import { BoxScoreTable, type BoxRow } from '../../components/BoxScoreTable';
 import { Card } from '../../components/Card';
 import { Segmented } from '../../components/Segmented';
 import { SIDES } from '../../engine/normalize';
-import { playerBoxesInPhase, teamBoxesInPhase } from '../../engine/stats/computeStats';
+import { playerBoxes, teamBoxes } from '../../engine/stats/computeStats';
 import type { Side, SkillBox } from '../../engine/types';
 import type { MatchView } from './useMatchView';
 import styles from './match.module.css';
@@ -27,10 +27,10 @@ export function TeamBoxCard({ view }: { view: MatchView }) {
     const out = {} as Record<Side, SkillBox>;
     for (const s of SIDES) {
       const rs = set === ALL ? view.rallies[s] : view.rallies[s].filter((r) => r.set === set);
-      out[s] = teamBoxesInPhase(rs, set === ALL ? sets.length : 1, filters.phase)[s];
+      out[s] = teamBoxes(rs, set === ALL ? sets.length : 1)[s];
     }
     return out;
-  }, [view.rallies, set, sets.length, filters.phase]);
+  }, [view.rallies, set, sets.length]);
 
   const rows: BoxRow[] = SIDES.map((s) => ({
     key: s,
@@ -71,16 +71,13 @@ function PlayerTable({ view, side }: { view: MatchView; side: Side }) {
   const rallies = view.rallies[side];
   const players = useMemo(
     () =>
-      playerBoxesInPhase(
-        {
-          rallies,
-          setsPlayed: doc.sets.length,
-          teamCodes: { home: doc.meta.home.code, away: doc.meta.away.code },
-          rosters: doc.rosters,
-        },
-        view.filters.phase,
-      )[side],
-    [rallies, view.filters.phase, doc, side],
+      playerBoxes({
+        rallies,
+        setsPlayed: doc.sets.length,
+        teamCodes: { home: doc.meta.home.code, away: doc.meta.away.code },
+        rosters: doc.rosters,
+      })[side],
+    [rallies, doc, side],
   );
   const rows: BoxRow[] = players.map((p) => {
     const info = doc.rosters[side].find((r) => r.shirtNumber === p.shirtNumber);

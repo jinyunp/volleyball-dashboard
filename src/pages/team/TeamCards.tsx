@@ -20,7 +20,6 @@ import styles from './team.module.css';
 
 interface CommonProps {
   filtered: boolean;
-  phaseNotApplied?: boolean;
 }
 
 export function TrendCard({ summary, filtered }: { summary: TeamSummary } & CommonProps) {
@@ -83,7 +82,7 @@ export function PhaseCard({ summary, filtered }: { summary: TeamSummary } & Comm
   const { t } = useTranslation();
   const theme = useEchartsTheme();
   const option = useMemo<EChartOption>(() => {
-    const phases = ['sideout', 'transition'] as const;
+    const phases = ['sideout', 'breakpoint'] as const;
     const metrics = [
       { key: 'killPct', label: t('metric.attack.killPct') },
       { key: 'eff', label: t('metric.attack.eff') },
@@ -110,7 +109,8 @@ export function PhaseCard({ summary, filtered }: { summary: TeamSummary } & Comm
           show: true,
           position: 'top',
           color: theme.textStyle.color,
-          formatter: (p: { value: number | null }) => formatStat(p.value, true),
+          formatter: (p: { value: number | null }) =>
+            p.value === null ? '' : `${formatStat(p.value, true)}%`,
         },
         data: metrics.map((m) => summary.phase[ph][m.key]),
       })),
@@ -118,13 +118,7 @@ export function PhaseCard({ summary, filtered }: { summary: TeamSummary } & Comm
   }, [summary.phase, theme, t]);
 
   return (
-    <Card
-      title={t('card.phase.title')}
-      k="card.phase"
-      span={6}
-      filtered={filtered}
-      phaseNotApplied={filtered}
-    >
+    <Card title={t('card.phase.title')} k="card.phase" span={6} filtered={filtered}>
       <EChart option={option} label={t('card.phase.title')} height={260} />
     </Card>
   );
@@ -168,13 +162,7 @@ export function ReceiversCard({
     },
   ];
   return (
-    <Card
-      title={t('card.receivers.title')}
-      k="card.receivers"
-      span={6}
-      filtered={filtered}
-      phaseNotApplied={filtered}
-    >
+    <Card title={t('card.receivers.title')} k="card.receivers" span={6} filtered={filtered}>
       <div className={styles.scrollX}>
         <table className={styles.table}>
           <thead>
@@ -250,7 +238,6 @@ export function ReceptionZoneCard({
       span={6}
       description={teamName}
       filtered={filtered}
-      phaseNotApplied={filtered}
       actions={
         <LabeledSelect
           label={t('team.receiver')}

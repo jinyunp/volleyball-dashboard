@@ -11,7 +11,6 @@ import {
   makeMatchId,
   type CompetitionInput,
   type IdCandidate,
-  type TeamAliases,
 } from '../engine/build';
 import type {
   CompetitionDoc,
@@ -36,7 +35,6 @@ export const paths = {
   manifest: `${DATA_PREFIX}manifest.json`,
   match: (id: string) => `${DATA_PREFIX}matches/${id}.json`,
   competition: (id: string) => `${DATA_PREFIX}competitions/${id}.json`,
-  aliases: 'public/config/team-aliases.json',
 };
 
 /** Drive 폴더 ID → 대회 ID (docs/04 §3) */
@@ -156,6 +154,8 @@ export async function preview(deps: SyncDeps, opts: { rebuild?: boolean } = {}):
         rebuild ||
         prev.md5Checksum !== versionOf(f) ||
         prev.folderId !== c.folder.id ||
+        // 파일 이름이 바뀌면 다시 만든다 (라운드는 파일 이름에서 읽는다)
+        prev.name !== f.name ||
         // 다시 만들 수 없는 상태면 다시 받는다 (명단 없음, index 에 없음, 중복으로 빠졌던 파일)
         (prev.matchId && (!prev.rosters || !indexed.has(prev.matchId))) ||
         (!prev.matchId && prev.warnings?.some((w) => w.code === 'DUPLICATE_MATCH'))
@@ -388,8 +388,7 @@ export async function run(
   }
 
   // index, manifest
-  const aliases = (await readJson<TeamAliases>(deps.github, paths.aliases)) ?? {};
-  const index = buildIndex({ generatedAt: now.toISOString(), competitions: perComp, aliases });
+  const index = buildIndex({ generatedAt: now.toISOString(), competitions: perComp });
   changes.push({ path: paths.index, content: JSON.stringify(index, null, 2) + '\n' });
 
   const files: Record<string, ManifestFile> = {};

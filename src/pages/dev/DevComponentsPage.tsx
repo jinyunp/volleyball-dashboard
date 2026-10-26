@@ -14,10 +14,11 @@ import { StatValue } from '../../components/StatValue';
 import { WarningBanner } from '../../components/WarningBanner';
 import { useIndex, useMatch } from '../../data/queries';
 import { receptionZoneTotals } from '../../engine/analysis/serveTargets';
-import { filterRallies, hasRallyFilter, rallyAttacksInPhase } from '../../engine/filters';
+import { filterRallies, hasRallyFilter } from '../../engine/filters';
 import { sideoutBreak } from '../../engine/stats/sideout';
 import type { Play, Side } from '../../engine/types';
 import { useFilters } from '../../state/filterStore';
+import { byRotationOrder } from '../../config/rotation';
 import styles from './DevComponentsPage.module.css';
 
 const FIXTURE_MATCH = '20261009-HYUN26-TJ';
@@ -35,10 +36,6 @@ export default function DevComponentsPage() {
     () => (doc ? filterRallies(doc.rallies, filters, side) : []),
     [doc, filters, side],
   );
-  const attackRallies = useMemo(
-    () => rallyAttacksInPhase(rallies, filters.phase),
-    [rallies, filters.phase],
-  );
 
   const describe = (p: Play) =>
     [
@@ -52,7 +49,7 @@ export default function DevComponentsPage() {
       .join(' · ');
 
   const serves = doc ? serveArrows(rallies, side, { describe }) : [];
-  const attacks = doc ? attackArrows(attackRallies, side, { describe }) : [];
+  const attacks = doc ? attackArrows(rallies, side, { describe }) : [];
   const heat: CourtHeat[] = doc
     ? [...receptionZoneTotals(rallies, side)].map(([zone, value]) => ({
         half: RECEPTION_HALF,
@@ -64,6 +61,13 @@ export default function DevComponentsPage() {
   const rotationOption = useMemo<EChartOption | null>(() => {
     if (!doc) return null;
     const sob = sideoutBreak(rallies)[side];
+    const rots = byRotationOrder(sob.rotations, (r) => r.rotation);
+    const pctLabel = {
+      show: true,
+      position: 'top',
+      formatter: (p: { value: number | null }) =>
+        p.value === null ? '' : `${Math.round(p.value)}%`,
+    };
     const so = t('metric.sideout');
     const bp = t('metric.break');
     return {
@@ -72,17 +76,17 @@ export default function DevComponentsPage() {
       tooltip: {
         trigger: 'item',
         formatter: (p: { seriesIndex: number; dataIndex: number }) => {
-          const r = sob.rotations[p.dataIndex]!;
+          const r = rots[p.dataIndex]!;
           return p.seriesIndex === 0
             ? ratioTip(`P${r.rotation}`, so, r.sideout)
             : ratioTip(`P${r.rotation}`, bp, r.break);
         },
       },
-      xAxis: { type: 'category', data: sob.rotations.map((r) => `P${r.rotation}`) },
+      xAxis: { type: 'category', data: rots.map((r) => `P${r.rotation}`) },
       yAxis: { type: 'value', max: 100, axisLabel: { formatter: '{value}%' } },
       series: [
-        { name: so, type: 'bar', data: sob.rotations.map((r) => r.sideout.pct) },
-        { name: bp, type: 'bar', data: sob.rotations.map((r) => r.break.pct) },
+        { name: so, type: 'bar', label: pctLabel, data: rots.map((r) => r.sideout.pct) },
+        { name: bp, type: 'bar', label: pctLabel, data: rots.map((r) => r.break.pct) },
       ],
     };
   }, [doc, rallies, side, t]);
@@ -152,13 +156,7 @@ export default function DevComponentsPage() {
         >
           {rotationOption && <EChart option={rotationOption} label={t('card.rotation.title')} />}
         </Card>
-        <Card
-          title={t('card.teamBox.title')}
-          k="card.teamBox"
-          span={6}
-          filtered={filtered}
-          phaseNotApplied={!!filters.phase}
-        >
+        <Card title={t('card.teamBox.title')} k="card.teamBox" span={6} filtered={filtered}>
           <table className={styles.table}>
             <thead>
               <tr>
@@ -212,7 +210,6 @@ export default function DevComponentsPage() {
           k="card.receptionZones"
           span={4}
           filtered={filtered}
-          phaseNotApplied={!!filters.phase}
           description={teamName}
         >
           <Court label={t('card.receptionZones.title')} heat={heat} heatColor={side} />

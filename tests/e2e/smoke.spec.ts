@@ -63,11 +63,20 @@ test('필터 ↔ URL 동기화', async ({ browser }) => {
   const bar = page.getByRole('search');
   await bar.getByRole('button', { name: '2세트' }).click();
   await bar.getByRole('button', { name: 'P3' }).click();
-  await bar.getByRole('button', { name: '사이드아웃' }).click();
+  // 로테이션 버튼 순서 P1 → P6 → P5 → P4 → P3 → P2
+  await expect(bar.getByRole('button', { name: /^P\d$/ })).toHaveText([
+    'P1',
+    'P6',
+    'P5',
+    'P4',
+    'P3',
+    'P2',
+  ]);
+  await bar.getByRole('button', { name: '브레이크 포인트' }).click();
   await bar.getByLabel('점수 상황').selectOption('after20');
   await expect(page).toHaveURL(/[?&]set=2(&|$)/);
   await expect(page).toHaveURL(/rot=3/);
-  await expect(page).toHaveURL(/phase=sideout/);
+  await expect(page).toHaveURL(/phase=breakpoint/);
   await expect(page).toHaveURL(/score=after20/);
   const url = page.url();
 
@@ -77,7 +86,7 @@ test('필터 ↔ URL 동기화', async ({ browser }) => {
   const bar2 = other.getByRole('search');
   await expect(bar2.getByRole('button', { name: '2세트' })).toHaveAttribute('aria-pressed', 'true');
   await expect(bar2.getByRole('button', { name: 'P3' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(bar2.getByRole('button', { name: '사이드아웃' })).toHaveAttribute(
+  await expect(bar2.getByRole('button', { name: '브레이크 포인트' })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
@@ -297,7 +306,7 @@ test('대회 화면: 순위표 정렬·리더보드 필터, 375px 가로 스크�
 });
 
 // 팀·선수 화면. Fixture Cup 범위 = 픽스처 경기 1개 → 기준값과 비교
-test('팀 화면: 세터 배분 all = F55 B23 C14 P6 S2, 상대팀을 고르면 상대 기록도', async ({
+test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 세터 배분 all = F55 B23 C14 P6 S2, 상대팀 기록', async ({
   browser,
 }) => {
   const context = await browser.newContext({ locale: 'ko-KR' });
@@ -306,6 +315,16 @@ test('팀 화면: 세터 배분 all = F55 B23 C14 P6 S2, 상대팀을 고르면 
   await page.getByLabel('대회 범위').selectOption({ label: 'Fixture Cup' });
   await expect(page).toHaveURL(/[?&]c=c_[0-9a-f]{10}/);
   const team = page.getByTestId('team-section');
+  // 대회 범위를 먼저 고르면 팀 목록은 그 대회 팀만
+  await expect(page.getByRole('combobox', { name: /^팀/ }).locator('option')).toHaveText([
+    'HYUNDAI',
+    'TIANJIN',
+  ]);
+  // 대표 선발 라인업: 4세트 중 2세트 (세터 #20, 아포짓 #6)
+  const court = team.getByTestId('lineup-court');
+  await expect(court).toContainText('50.0%');
+  await expect(court).toContainText('#20');
+  await expect(court).toContainText('#6');
   await expect(team.getByTestId('setter-table').locator('tr[data-context="all"] td')).toHaveText([
     '55',
     '23',
@@ -345,14 +364,16 @@ test('팀 화면: 세터 배분 all = F55 B23 C14 P6 S2, 상대팀을 고르면 
   await context.close();
 });
 
-test('선수 화면: #16 블로커 수별 = 기준값, 포지션 자동 판별, 카드 추가·빼기', async ({
+test('선수 화면: #16 블로커 수별 = 기준값, 포지션 코드 매핑, 카드 추가·빼기', async ({
   browser,
 }) => {
   const context = await browser.newContext({ locale: 'ko-KR' });
   const page = await context.newPage();
   await page.goto('/p/HYUN26%3ALLM-90');
   await page.getByLabel('대회 범위').selectOption({ label: 'Fixture Cup' });
-  await expect(page.getByTestId('position-badge')).toContainText('아웃사이드 히터 (기록으로 판별)');
+  // 코드 1 = OH, 기록도 OH → 보정 표시 없음
+  await expect(page.getByTestId('position-badge')).toContainText('아웃사이드 히터');
+  await expect(page.getByTestId('position-badge')).not.toContainText('보정');
   const blockers = page.locator('section', {
     has: page.getByRole('heading', { name: '블로커 수별 공격' }),
   });

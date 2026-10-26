@@ -34,7 +34,6 @@ export function PointSourcesCard({ view }: { view: MatchView }) {
       k="card.pointSources"
       span={4}
       filtered={view.filtered}
-      phaseNotApplied={!!view.filters.phase}
     >
       <div className={styles.psList}>
         {SIDES.map((s) => {

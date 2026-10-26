@@ -52,6 +52,8 @@ export interface MatchMeta {
   id: string; // `${yyyymmdd}-${homeCode}-${awayCode}` (같은 날 중복이면 -2, -3)
   competitionId: string;
   fileName: string;
+  /** 라운드: 파일 이름 앞의 `1R_` 에서 (없으면 null). 이전 형식 데이터에는 없다 */
+  round?: number | null;
   date: string; // startDate (ISO, UTC)
   home: TeamRef;
   away: TeamRef;
@@ -69,7 +71,7 @@ export interface TeamRef {
 }
 
 export interface TeamMeta extends TeamRef {
-  aliases: string[]; // 같은 팀으로 취급할 다른 code (예: HYUN25, HYUN26)
+  aliases: string[]; // 같은 약칭(shortCode)이라 같은 팀으로 묶은 이전 code (docs/09 Q9)
   players: PlayerMeta[];
 }
 
@@ -145,7 +147,6 @@ export type MatchRecord = Pick<MatchDoc, 'meta' | 'stats' | 'rosters'>;
 export interface MatchDoc {
   schemaVersion: 1;
   meta: MatchMeta;
-  videoPath: string | null;
   dictionaries: {
     attackCombinations: {
       code: string;
@@ -273,7 +274,7 @@ export interface MatchStats {
 }
 
 export type PointSource = 'attack' | 'block' | 'serve' | 'opponentError';
-export type AttackPhase = 'sideout' | 'transition';
+export type AttackPhase = 'sideout' | 'breakpoint';
 export type ClutchState = 'normal' | 'after20' | 'deuce';
 export type ScoreState = 'leading' | 'tied' | 'trailing' | 'after20' | 'deuce';
 export type SetterContext = 'all' | 'recGood' | 'recPoor' | 'transition';
@@ -314,6 +315,7 @@ export interface CompetitionDoc {
   matches: {
     matchId: string;
     date: string;
+    round?: number | null;
     home: string;
     away: string;
     result: MatchMeta['result'];
@@ -324,9 +326,10 @@ export interface CompetitionDoc {
 
 /* ------------------------------------------------------------------ 공통 필터 */
 export interface Filters {
+  rounds?: number[]; // 라운드 (파일 이름의 1R_, 2R_ …)
   sets?: number[]; // 세트
   rotations?: number[]; // 분석 대상 팀의 로테이션 P1~P6
-  phase?: 'sideout' | 'transition'; // 리시브 후 공격 / 그 외
+  phase?: AttackPhase; // 상대 서브 랠리(사이드아웃) / 우리 서브 랠리(브레이크 포인트)
   scoreState?: 'leading' | 'tied' | 'trailing' | 'after20' | 'deuce';
   opponents?: string[]; // 상대 팀 코드
   dateRange?: [string, string]; // 기간 (YYYY-MM-DD)

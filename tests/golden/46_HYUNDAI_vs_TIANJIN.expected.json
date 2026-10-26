@@ -46,7 +46,7 @@
    "blockPoints": 8,
    "servePoints": 3,
    "opponentErrors": 32,
-   "digSuccess": 38,
+   "digSuccess": 36,
    "receptionPositive": 30,
    "setAssists": 43,
    "errors": 19
@@ -58,7 +58,7 @@
    "blockPoints": 16,
    "servePoints": 4,
    "opponentErrors": 19,
-   "digSuccess": 31,
+   "digSuccess": 28,
    "receptionPositive": 30,
    "setAssists": 49,
    "errors": 32
@@ -114,8 +114,8 @@
    },
    "dig": {
     "n": 46,
-    "success": 38,
-    "successPct": 82.6
+    "success": 36,
+    "successPct": 78.3
    },
    "set": {
     "n": 106,
@@ -158,8 +158,8 @@
    },
    "dig": {
     "n": 41,
-    "success": 31,
-    "successPct": 75.6
+    "success": 28,
+    "successPct": 68.3
    },
    "set": {
     "n": 112,
@@ -255,8 +255,8 @@
     },
     "dig": {
      "n": 4,
-     "success": 3,
-     "successPct": 75.0
+     "success": 2,
+     "successPct": 50.0
     },
     "set": {
      "n": 2,
@@ -537,8 +537,8 @@
     },
     "dig": {
      "n": 4,
-     "success": 3,
-     "successPct": 75.0
+     "success": 2,
+     "successPct": 50.0
     },
     "set": {
      "n": 37,
@@ -774,8 +774,8 @@
     },
     "dig": {
      "n": 6,
-     "success": 4,
-     "successPct": 66.7
+     "success": 3,
+     "successPct": 50.0
     },
     "set": {
      "n": 4,
@@ -1244,8 +1244,8 @@
     },
     "dig": {
      "n": 6,
-     "success": 6,
-     "successPct": 100.0
+     "success": 4,
+     "successPct": 66.7
     },
     "set": {
      "n": 73,
@@ -1491,30 +1491,30 @@
  "phase": {
   "home": {
    "sideout": {
-    "n": 60,
-    "kill": 30,
-    "killPct": 50.0,
-    "eff": 26.7
+    "n": 73,
+    "kill": 34,
+    "killPct": 46.6,
+    "eff": 23.3
    },
-   "transition": {
-    "n": 37,
-    "kill": 14,
-    "killPct": 37.8,
-    "eff": 10.8
+   "breakpoint": {
+    "n": 24,
+    "kill": 10,
+    "killPct": 41.7,
+    "eff": 12.5
    }
   },
   "away": {
    "sideout": {
-    "n": 71,
-    "kill": 33,
-    "killPct": 46.5,
-    "eff": 33.8
+    "n": 92,
+    "kill": 44,
+    "killPct": 47.8,
+    "eff": 33.7
    },
-   "transition": {
-    "n": 38,
-    "kill": 17,
-    "killPct": 44.7,
-    "eff": 18.4
+   "breakpoint": {
+    "n": 17,
+    "kill": 6,
+    "killPct": 35.3,
+    "eff": 0.0
    }
   }
  },

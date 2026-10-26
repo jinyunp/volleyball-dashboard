@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { useMatches } from '../../data/queries';
-import { matchPassesFilters } from '../../engine/filters';
+import { availableRounds, matchPassesFilters } from '../../engine/filters';
 import { orientMatch, type OrientedMatch } from '../../engine/team';
 import type { DataIndex, Filters, MatchMeta, Side, TeamMeta } from '../../engine/types';
 
@@ -24,8 +24,21 @@ export interface TeamScope {
   sideOf: (m: MatchMeta) => Side;
   /** 상대팀 후보 (대표 코드) */
   opponents: { code: string; name: string }[];
+  /** 범위 안 경기의 라운드 (파일 이름에 라운드가 없으면 빈 배열) */
+  rounds: number[];
   canonical: (code: string) => string;
   teamName: (code: string) => string;
+}
+
+/** 대회 범위에 나온 팀 (대표 코드). all 이면 모든 팀 */
+export function teamsInScope(index: DataIndex, scope: string): TeamMeta[] {
+  if (scope === ALL_SCOPE) return index.teams;
+  const codes = new Set(
+    index.matches
+      .filter((m) => m.competitionId === scope)
+      .flatMap((m) => [m.home.code, m.away.code]),
+  );
+  return index.teams.filter((t) => codes.has(t.code) || t.aliases.some((a) => codes.has(a)));
 }
 
 export function useTeamScope(index: DataIndex, team: TeamMeta, filters: Filters): TeamScope {
@@ -70,7 +83,12 @@ export function useTeamScope(index: DataIndex, team: TeamMeta, filters: Filters)
   const metas = inScope
     .filter((m) =>
       matchPassesFilters(
-        { date: m.date, home: base.canonical(m.home.code), away: base.canonical(m.away.code) },
+        {
+          date: m.date,
+          round: m.round,
+          home: base.canonical(m.home.code),
+          away: base.canonical(m.away.code),
+        },
         filters,
         team.code,
       ),
@@ -102,6 +120,7 @@ export function useTeamScope(index: DataIndex, team: TeamMeta, filters: Filters)
     metas,
     sideOf,
     opponents,
+    rounds: availableRounds(inScope),
     canonical: base.canonical,
     teamName: base.teamName,
   };

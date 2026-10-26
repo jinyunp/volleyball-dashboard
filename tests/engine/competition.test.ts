@@ -44,11 +44,43 @@ describe('순위표', () => {
   const rows = standings(M);
   const by = (code: string) => rows.find((r) => r.code === code)!;
 
-  it('승 → 승점 순: BBB(1승 3점) > CCC(1승 2점) > AAA(0승 1점)', () => {
+  it('승점 순: BBB(3점) > CCC(2점) > AAA(1점)', () => {
     expect(rows.map((r) => [r.rank, r.code, r.won, r.lost, r.points])).toEqual([
       [1, 'BBB', 1, 0, 3],
       [2, 'CCC', 1, 1, 2],
       [3, 'AAA', 0, 1, 1],
+    ]);
+  });
+
+  it('승점이 승보다 먼저: YYY(1승 5점) > XXX(2승 4점)', () => {
+    const w32: [number, number][] = [
+      [25, 20],
+      [20, 25],
+      [25, 20],
+      [20, 25],
+      [15, 10],
+    ];
+    const w30: [number, number][] = [
+      [25, 20],
+      [25, 20],
+      [25, 20],
+    ];
+    const g = (id: string, home: string, away: string, setScores: [number, number][]) => ({
+      ...M[1]!,
+      matchId: id,
+      home,
+      away,
+      setScores,
+    });
+    const rows2 = standings([
+      g('a', 'XXX', 'YYY', w32),
+      g('b', 'XXX', 'YYY', w32),
+      g('c', 'YYY', 'ZZZ', w30),
+    ]);
+    expect(rows2.map((r) => [r.code, r.won, r.points])).toEqual([
+      ['YYY', 1, 5],
+      ['XXX', 2, 4],
+      ['ZZZ', 0, 0],
     ]);
   });
 

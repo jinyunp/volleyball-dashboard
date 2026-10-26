@@ -81,7 +81,7 @@ function AttackCourt({ view, side }: { view: MatchView; side: Side }) {
   const { t } = useTranslation();
   const [player, setPlayer] = useState(ALL);
   const [combo, setCombo] = useState(ALL);
-  const rallies = view.attackRallies[side];
+  const rallies = view.rallies[side];
   const attacks = useMemo(
     () => rallies.flatMap((r) => r.plays.filter((p) => p.skill === 'A' && p.team === side)),
     [rallies, side],
@@ -138,12 +138,7 @@ function AttackCourt({ view, side }: { view: MatchView; side: Side }) {
 export function ServeMapCard({ view }: { view: MatchView }) {
   const { t } = useTranslation();
   return (
-    <Card
-      title={t('card.serveMap.title')}
-      k="card.serveMap"
-      filtered={view.filtered}
-      phaseNotApplied={!!view.filters.phase}
-    >
+    <Card title={t('card.serveMap.title')} k="card.serveMap" filtered={view.filtered}>
       <div className={styles.pair}>
         {SIDES.map((s) => (
           <ServeCourt key={s} view={view} side={s} />

@@ -6,14 +6,15 @@ import {
   type Canonical,
   type CompetitionMatch,
 } from '../../engine/competition';
+import { availableRounds } from '../../engine/filters';
 import type { CompetitionDoc, DataIndex, Filters, PlayerMeta } from '../../engine/types';
 
 export interface CompetitionView {
   doc: CompetitionDoc;
   filters: Filters;
-  /** 상대팀·기간 필터 적용 (순위표 제외 카드용) */
+  /** 라운드·상대팀·기간 필터 적용 (순위표 제외 카드용) */
   matches: CompetitionMatch[];
-  /** 기간 필터만 적용 (순위표용, docs/06 §5) */
+  /** 라운드·기간 필터만 적용 (순위표용, docs/06 §5) */
   standingsMatches: CompetitionMatch[];
   canonical: Canonical;
   teamName: (code: string) => string;
@@ -22,6 +23,8 @@ export interface CompetitionView {
   player: (id: string) => PlayerMeta | undefined;
   /** 이 대회에 나온 팀 (대표 코드) */
   teams: { code: string; name: string }[];
+  /** 이 대회의 라운드 (파일 이름에 라운드가 없으면 빈 배열) */
+  rounds: number[];
 }
 
 export function useCompetitionView(
@@ -45,7 +48,10 @@ export function useCompetitionView(
       doc,
       filters,
       matches: filterCompetitionMatches(doc.matches, filters),
-      standingsMatches: filterCompetitionMatches(doc.matches, { dateRange: filters.dateRange }),
+      standingsMatches: filterCompetitionMatches(doc.matches, {
+        rounds: filters.rounds,
+        dateRange: filters.dateRange,
+      }),
       canonical,
       teamName,
       teamShort: (c: string) => shorts.get(canonical(c)) ?? c,
@@ -53,6 +59,7 @@ export function useCompetitionView(
       teams: codes
         .map((code) => ({ code, name: teamName(code) }))
         .sort((a, b) => a.name.localeCompare(b.name)),
+      rounds: availableRounds(doc.matches),
     };
   }, [doc, index, filters]);
 }

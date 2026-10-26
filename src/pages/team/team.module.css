@@ -190,3 +190,33 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* 팀 화면 맨 위: 대표 선발 라인업(8칸) + KPI 2×2(4칸). 카드 그리드와 같은 12열 */
+.topRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kpiSide {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.kpiSide > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+  .topRow > section {
+    grid-column: span 12;
+  }
+
+  .kpiSide {
+    grid-column: span 12;
+  }
+
+  .kpiSide > div {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}

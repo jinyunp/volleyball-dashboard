@@ -1,18 +1,20 @@
-// 페이즈 비교: 사이드아웃 공격 vs 트랜지션 공격 (docs/05 §4.1)
+// 페이즈 비교: 사이드아웃 공격 vs 브레이크 포인트 공격 (서브권 기준, docs/05 §4.1)
 import { pct } from '../round';
-import { attackPhase } from '../possessions';
+import { rallyPhase } from '../possessions';
 import type { AttackPhase, PhaseLine, Rally, Side } from '../types';
 
 export function phaseSplit(rallies: Rally[]): Record<Side, Record<AttackPhase, PhaseLine>> {
   const init = () => ({ n: 0, kill: 0, err: 0, blocked: 0 });
   const acc = {
-    home: { sideout: init(), transition: init() },
-    away: { sideout: init(), transition: init() },
+    home: { sideout: init(), breakpoint: init() },
+    away: { sideout: init(), breakpoint: init() },
   };
   for (const r of rallies) {
     for (const p of r.plays) {
       if (p.skill !== 'A') continue;
-      const c = acc[p.team][attackPhase(r.plays, p)];
+      const phase = rallyPhase(r, p.team);
+      if (!phase) continue;
+      const c = acc[p.team][phase];
       c.n++;
       if (p.effect === '#') c.kill++;
       else if (p.effect === '=') c.err++;
@@ -26,7 +28,7 @@ export function phaseSplit(rallies: Rally[]): Record<Side, Record<AttackPhase, P
     eff: pct(c.kill - c.err - c.blocked, c.n),
   });
   return {
-    home: { sideout: line(acc.home.sideout), transition: line(acc.home.transition) },
-    away: { sideout: line(acc.away.sideout), transition: line(acc.away.transition) },
+    home: { sideout: line(acc.home.sideout), breakpoint: line(acc.home.breakpoint) },
+    away: { sideout: line(acc.away.sideout), breakpoint: line(acc.away.breakpoint) },
   };
 }

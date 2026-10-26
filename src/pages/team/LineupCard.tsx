@@ -1,0 +1,195 @@
+// 대표 선발 라인업 (docs/05 §13.1, docs/06 §6.4): 고른 조합을 표준 배치 코트로, 아래에 조합별 % 와 MB 쌍 분배.
+// 계산은 engine/lineup.ts 의 lineupCombos 결과만 그린다.
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Card } from '../../components/Card';
+import { InfoTip } from '../../components/InfoTip';
+import { formatStat } from '../../components/format';
+import type { LineupCombo, LineupSummary } from '../../engine/lineup';
+import type { PlayerMeta } from '../../engine/types';
+import styles from './lineup.module.css';
+
+/** 코트 칸 (코트 아래 팀 기준, 위쪽 = 중앙선): 전위 OP · MB · OH, 후위 OH · MB · S */
+const COURT: {
+  code: string;
+  get: (c: LineupCombo, mb?: LineupCombo['mbs'][number]) => string | undefined;
+}[] = [
+  { code: 'OP', get: (c) => c.op },
+  { code: 'MB', get: (_c, mb) => mb?.mbFront },
+  { code: 'OH', get: (c) => c.ohFront },
+  { code: 'OH', get: (c) => c.ohBack },
+  { code: 'MB', get: (_c, mb) => mb?.mbBack },
+  { code: 'S', get: (c) => c.s },
+];
+
+const SEP = ' · ';
+/** 코트에 표시 중인 조합 표시 (색만으로 전달하지 않게) */
+const SELECTED_MARK = '▶';
+
+export function LineupCard({
+  summary,
+  player,
+  description,
+  filtered,
+}: {
+  summary: LineupSummary;
+  player: (id: string) => PlayerMeta | undefined;
+  description?: string;
+  filtered?: boolean;
+}) {
+  const { t } = useTranslation();
+  const [picked, setPicked] = useState(0);
+  const combos = summary.combos;
+  const sel = combos[picked] ?? combos[0];
+  const topMb = sel?.mbs[0];
+
+  const who = (id: string | undefined) => {
+    if (!id) return '–';
+    const p = player(id);
+    return p ? `#${p.shirtNumber} ${p.name}` : id.split(':').pop()!;
+  };
+  const pctText = (v: number | null) => `${formatStat(v, true)}%`;
+
+  return (
+    <Card
+      title={t('card.lineup.title')}
+      k="card.lineup"
+      span={8}
+      description={description}
+      filtered={filtered}
+    >
+      {!sel ? (
+        <p className={styles.empty}>{t('lineup.none')}</p>
+      ) : (
+        <div className={styles.wrap}>
+          <figure className={styles.courtBox} data-testid="lineup-court">
+            <div className={styles.net}>{t('lineup.net')}</div>
+            <div className={styles.court}>
+              {COURT.map((cell, i) => (
+                <div key={i} className={styles.cell} data-code={cell.code}>
+                  <span className={styles.code}>{cell.code}</span>
+                  <span className={styles.name}>{who(cell.get(sel, topMb))}</span>
+                </div>
+              ))}
+            </div>
+            <figcaption className={styles.caption}>
+              <strong>{pctText(sel.pct)}</strong>{' '}
+              {t('lineup.setsOf', { n: sel.sets, total: summary.totalSets })}
+              {topMb && sel.mbs.length > 1 && (
+                <>
+                  {SEP}
+                  {t('lineup.mbShown', { pct: pctText(topMb.pct) })}
+                </>
+              )}
+            </figcaption>
+          </figure>
+
+          <div className={styles.listBox}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>{t('lineup.combo')}</th>
+                  <th className={styles.num}>
+                    <span className={styles.th}>
+                      {t('lineup.share')}
+                      <InfoTip k="lineup.share" />
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {combos.map((c, i) => (
+                  <ComboRows
+                    key={`${c.s}|${c.op}|${c.ohFront}|${c.ohBack}`}
+                    combo={c}
+                    rank={i + 1}
+                    selected={c === sel}
+                    onSelect={() => setPicked(i)}
+                    who={who}
+                    pctText={pctText}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+function ComboRows({
+  combo,
+  rank,
+  selected,
+  onSelect,
+  who,
+  pctText,
+}: {
+  combo: LineupCombo;
+  rank: number;
+  selected: boolean;
+  onSelect: () => void;
+  who: (id: string | undefined) => string;
+  pctText: (v: number | null) => string;
+}) {
+  const { t } = useTranslation();
+  const names = [
+    ['S', combo.s],
+    ['OP', combo.op],
+    ['OH', combo.ohFront],
+    ['OH', combo.ohBack],
+  ] as const;
+  return (
+    <>
+      <tr className={styles.comboRow} data-selected={selected || undefined}>
+        <td>
+          <button
+            type="button"
+            className={styles.pick}
+            aria-pressed={selected}
+            onClick={onSelect}
+            aria-label={t('lineup.pickAria', { n: rank })}
+          >
+            <span className={styles.rank}>{selected ? SELECTED_MARK : rank}</span>
+            <span className={styles.members}>
+              {names.map(([code, id], j) => (
+                <span key={j} className={styles.member}>
+                  <span className={styles.codeSm}>{code}</span>
+                  {who(id)}
+                </span>
+              ))}
+              {combo.bySlotSets > 0 && (
+                <span className={styles.note}>{t('lineup.bySlot', { n: combo.bySlotSets })}</span>
+              )}
+            </span>
+          </button>
+        </td>
+        <td className={styles.num}>
+          <strong>{pctText(combo.pct)}</strong>
+          <span className={styles.sets}>{t('lineup.setsN', { n: combo.sets })}</span>
+        </td>
+      </tr>
+      {combo.mbs.map((mb) => (
+        <tr key={`${mb.mbFront}|${mb.mbBack}`} className={styles.mbRow}>
+          <td>
+            <span className={styles.members}>
+              <span className={styles.member}>
+                <span className={styles.codeSm}>MB</span>
+                {who(mb.mbFront)}
+              </span>
+              <span className={styles.member}>
+                <span className={styles.codeSm}>MB</span>
+                {who(mb.mbBack)}
+              </span>
+            </span>
+          </td>
+          <td className={styles.num}>
+            {pctText(mb.pct)}
+            <span className={styles.sets}>{t('lineup.setsN', { n: mb.sets })}</span>
+          </td>
+        </tr>
+      ))}
+    </>
+  );
+}

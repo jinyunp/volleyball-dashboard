@@ -6,7 +6,6 @@
     "schemaMismatch": "Data format does not match this version. Ask the analyst to run \"Rebuild all\".",
     "sampleTooSmall": "Small sample (n={{n}})",
     "filterApplied": "Filtered",
-    "phaseNotApplied": "Phase filter not applied",
     "estimated": "estimated",
     "home": "Home",
     "lastUpdatedNone": "not yet",
@@ -34,13 +33,15 @@
     "enShort": "EN"
   },
   "filter": {
+    "round": "Round",
+    "roundN": "R{{n}}",
     "set": "Set",
     "rotation": "Rotation",
     "phase": {
       "label": "Phase",
       "all": "All",
       "sideout": "Side-out",
-      "transition": "Transition"
+      "breakpoint": "Break point"
     },
     "score": {
       "label": "Score state",
@@ -64,15 +65,20 @@
   },
   "help": {
     "filter": {
+      "round": {
+        "what": "Filters matches by round.",
+        "formula": "Round at the start of the vsm file name (e.g. 1R_01_KEPCO vs HYUNDAI.vsm → R1)",
+        "read": "Selecting several rounds combines them. Matches without a round in the file name are left out when a round is selected."
+      },
       "rotation": {
         "what": "Filters rallies by the analysed team’s rotation (setter position P1–P6).",
         "formula": "Rotation number = court position of the setter",
         "read": "Selecting several rotations combines them."
       },
       "phase": {
-        "what": "Splits attacks into after-reception (side-out) and all others (transition).",
-        "formula": "Side-out if the same possession contains a reception",
-        "read": "Not applied to serve and reception metrics."
+        "what": "Splits rallies by serve: side-out = opponent serving, break point = we are serving.",
+        "formula": "Break point if the analysed team served, side-out if the opponent did",
+        "read": "Applied to every card at rally level, from each team's own side."
       },
       "score": {
         "what": "Filters rallies by the score before the rally.",
@@ -272,12 +278,12 @@
     "card": {
       "matchSummary": {
         "what": "Compares the key numbers of both teams side by side.",
-        "formula": "Values with bars (bar = share of the larger of the two)",
+        "formula": "Values with bars (bar scale fixed at 0–100)",
         "read": "Lower is better for errors."
       },
       "standings": {
         "what": "Competition standings.",
-        "formula": "Wins → points → set ratio → point ratio. Points: 3 for 3-0/3-1, 2 for 3-2, 1 for 2-3",
+        "formula": "Points → wins → set ratio → point ratio. Points: 3 for 3-0/3-1, 2 for 3-2, 1 for 2-3",
         "read": "Matches without a final result are excluded from W/L and points."
       },
       "teamRanking": {
@@ -328,7 +334,7 @@
       "rotation": {
         "what": "Side-out % and break % by setter position (P1–P6).",
         "formula": "Side-out % and break % per rotation",
-        "read": "The lowest rotation is the weak spot. Numbers above bars are attempts."
+        "read": "The lowest rotation is the weak spot. Numbers above bars are %; hover a bar for attempts."
       },
       "serveMap": {
         "what": "Where serves started and landed.",
@@ -391,7 +397,7 @@
         "read": "Higher means harder to read."
       },
       "phase": {
-        "what": "Side-out attack vs transition attack.",
+        "what": "Attack in side-out (opponent serving) vs break-point (we serve) rallies.",
         "formula": "Kill % and efficiency by phase",
         "read": ""
       },
@@ -479,12 +485,17 @@
         "what": "Per-file warnings: unreadable files, duplicate matches, no final result, unknown players.",
         "formula": "",
         "read": "They disappear after fixing the source file and updating again."
+      },
+      "lineup": {
+        "what": "The starting combinations used most often at the start of a set. Grouped by S · OP · OH · OH, then split by MB pair.",
+        "formula": "Rotated so the setter is in position 1, standard layout (front OP · MB · OH, back OH · MB · S). If positions are exactly OP 1 · OH 2 · MB 2 they are placed by position and their order relative to each other (the OH/MB that comes first after the setter is front row), otherwise (e.g. an OH starting in the opposite spot) by the spot they actually stand in. Share = sets with the combination ÷ all sets",
+        "read": "Click a combination to show it on the court. Court MBs are the most used MB pair in that combination. Only the set filter applies."
       }
     },
     "standings": {
       "rank": {
         "what": "Rank.",
-        "formula": "Sorted by wins → points → set ratio → point ratio",
+        "formula": "Sorted by points → wins → set ratio → point ratio",
         "read": "Matches without a final result are excluded from W/L and points."
       },
       "played": {
@@ -530,9 +541,9 @@
     },
     "leader": {
       "position": {
-        "what": "Player position (estimated).",
-        "formula": "Temporary mapping of the source position code (libero list first)",
-        "read": "The code meaning is not confirmed, so this may be wrong."
+        "what": "Player position.",
+        "formula": "Source position code (libero list first), corrected from plays when they clearly disagree",
+        "read": "Same as the position badge on the player page."
       },
       "attempts": {
         "what": "Attempts for this metric.",
@@ -547,9 +558,16 @@
     },
     "player": {
       "position": {
-        "what": "Player position, detected automatically from all plays in the scope.",
-        "formula": "Libero list → L, mostly sets → S, mostly quick attacks → MB, attacker who also receives → OH, attacks mostly from the right → OP. With too few plays, estimated from the source position code",
+        "what": "Player position. Taken from the source position code, corrected from plays when they clearly disagree.",
+        "formula": "Libero list → L. Otherwise code 0=L, 1=OH, 2=OP, 3=MB, 4=S. With 20+ touches, sets ≥45% (S), quick ≥60% (MB), right-side attacks with receptions <10% (OP) or receptions ≥20% with left-side attacks (OH) override a different code",
         "read": "Cards for the position are shown by default. Use \"Add card\" to show others."
+      }
+    },
+    "lineup": {
+      "share": {
+        "what": "Share of sets started with the combination.",
+        "formula": "Sets with the combination ÷ all sets × 100. MB rows use the same denominator, so they add up to the combination share",
+        "read": ""
       }
     }
   },
@@ -777,6 +795,9 @@
     },
     "adminWarnings": {
       "title": "Warnings"
+    },
+    "lineup": {
+      "title": "Typical starting lineup"
     }
   },
   "warn": {
@@ -962,8 +983,19 @@
     "resetWidgets": "Reset to position default",
     "basis": {
       "libero": "libero list",
-      "plays": "from plays",
+      "plays": "corrected from plays",
       "code": "from code"
     }
+  },
+  "lineup": {
+    "none": "No starting lineups.",
+    "net": "Center line",
+    "setsOf": "{{n}}/{{total}} sets",
+    "mbShown": "MBs: most used pair ({{pct}})",
+    "combo": "Combination (S · OP · OH · OH) / MB pair",
+    "share": "Share",
+    "pickAria": "Show combination {{n}} on the court",
+    "bySlot": "{{n}} set(s) placed by court spot",
+    "setsN": "{{n}} sets"
   }
 }

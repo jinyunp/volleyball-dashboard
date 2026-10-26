@@ -8,6 +8,7 @@ import { LabeledSelect } from '../../components/Segmented';
 import { WarningBanner } from '../../components/WarningBanner';
 import { DataNotFoundError, SchemaMismatchError } from '../../data/fetchJson';
 import { useIndex, useMatch } from '../../data/queries';
+import { availableRounds, matchPassesFilters } from '../../engine/filters';
 import type { DataIndex, MatchDoc } from '../../engine/types';
 import { toAppLanguage } from '../../i18n';
 import { formatKstDay } from '../../i18n/format';
@@ -67,6 +68,17 @@ function MatchBody({ doc, index }: { doc: MatchDoc; index: DataIndex }) {
     index.matches
       .filter((m) => m.competitionId === id)
       .sort((a, b) => b.date.localeCompare(a.date));
+  const rounds = availableRounds(matchesOf(compId));
+  // 라운드 필터 = 경기 선택 목록을 좁힌다 (보고 있는 경기는 남긴다)
+  const inRound = (id: string) =>
+    matchesOf(id).filter(
+      (m) =>
+        m.id === doc.meta.id ||
+        matchPassesFilters(
+          { date: m.date, round: m.round, home: m.home.code, away: m.away.code },
+          { rounds: filters.rounds },
+        ),
+    );
   const go = (id: string) => void navigate(`/m/${encodeURIComponent(id)}${search}`);
 
   return (
@@ -82,7 +94,7 @@ function MatchBody({ doc, index }: { doc: MatchDoc; index: DataIndex }) {
             label={t('nav.competition')}
             value={compId}
             onChange={(id) => {
-              const latest = matchesOf(id)[0];
+              const latest = inRound(id)[0] ?? matchesOf(id)[0];
               if (latest) go(latest.id);
             }}
             options={index.competitions.map((c) => ({ value: c.id, label: compName(c) }))}
@@ -91,13 +103,13 @@ function MatchBody({ doc, index }: { doc: MatchDoc; index: DataIndex }) {
             label={t('nav.match')}
             value={doc.meta.id}
             onChange={go}
-            options={matchesOf(compId).map((m) => ({
+            options={inRound(compId).map((m) => ({
               value: m.id,
               label: `${formatKstDay(m.date, lang)} ${m.home.name} vs ${m.away.name}`,
             }))}
           />
         </div>
-        <FilterBar show={PAGE_FILTERS.match} sets={doc.sets.map((s) => s.set)} />
+        <FilterBar show={PAGE_FILTERS.match} rounds={rounds} sets={doc.sets.map((s) => s.set)} />
       </div>
 
       {/* 두 팀 기록을 한 화면에. 각 팀 카드는 그 팀 기준으로 필터 적용 */}

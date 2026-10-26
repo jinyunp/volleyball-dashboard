@@ -91,11 +91,11 @@ def possessions(plays):
 
 
 def attack_phase(rally, play):
-    """공격의 페이즈: 같은 공격권 안에 리시브가 있으면 sideout, 아니면 transition."""
-    for poss in possessions(rally["plays"]):
-        if any(p is play for p in poss):
-            return "sideout" if any(p["skill"] == "R" for p in poss) else "transition"
-    return "transition"
+    """공격의 페이즈 (랠리 단위, 서브권 기준): 공격한 팀이 서브한 랠리면 breakpoint,
+    상대가 서브한 랠리면 sideout. 서브팀이 없는 랠리는 None (페이즈 집계에서 뺀다)."""
+    if not rally["serveTeam"]:
+        return None
+    return "breakpoint" if rally["serveTeam"] == play["team"] else "sideout"
 
 
 # ---------------------------------------------------------------- 2. 기본 집계
@@ -139,7 +139,8 @@ def box(c, rallies_for_assist=None, team=None, player=None, sets_played=None):
         "attack": {"n": A, "kill": c["A#"], "err": c["A="], "blocked": c["A/"],
                    "killPct": pct(c["A#"], A), "eff": pct(c["A#"] - c["A="] - c["A/"], A)},
         "block": {"n": c["B"], "point": c["B#"], "positive": c["B+"], "err": c["B="]},
-        "dig": {"n": D, "success": D - c["D="], "successPct": pct(D - c["D="], D)},
+        # 디그 성공: = (실패) 와 / (상대 코트로 넘어감) 를 뺀 모든 디그 (docs/09 Q4)
+        "dig": {"n": D, "success": D - c["D="] - c["D/"], "successPct": pct(D - c["D="] - c["D/"], D)},
         "set": {"n": E, "assist": assists(rallies_for_assist, team, player) if rallies_for_assist else None},
         "points": c["A#"] + c["B#"] + c["S#"],
     }
@@ -226,12 +227,13 @@ def so_bp(rallies):
 
 # ---------------------------------------------------------------- 5. 페이즈 / 클러치
 def phase_and_clutch(rallies):
-    ph = {s: {"sideout": Counter(), "transition": Counter()} for s in ("home", "away")}
+    ph = {s: {"sideout": Counter(), "breakpoint": Counter()} for s in ("home", "away")}
     cl = {s: {k: Counter() for k in ("normal", "after20", "deuce")} for s in ("home", "away")}
     for r in rallies:
         for p in r["plays"]:
-            if p["skill"] == "A":
-                c = ph[p["team"]][attack_phase(r, p)]
+            phase = attack_phase(r, p) if p["skill"] == "A" else None
+            if phase:
+                c = ph[p["team"]][phase]
                 c["n"] += 1; c[p["effect"]] += 1
         h, a = r["scoreBefore"]
         tgt = 15 if r["set"] == 5 else 25

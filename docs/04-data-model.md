@@ -29,10 +29,11 @@ public/data/
 |---|---|---|
 | 대회 | `c_${folderId 앞 10자}` | Drive 폴더 ID 기반. 폴더 이름을 바꿔도 ID 유지 |
 | 경기 | `20261009-HYUN26-TJ` | `startDate`(KST 기준 날짜) + 홈 코드 + 원정 코드. 같은 날 같은 대진이 또 있으면 `-2`, `-3` |
-| 팀 | `HYUN26` | vsm `team.*.code`. 별칭으로 통합 (§5) |
+| 팀 | `HYUN26` | vsm `team.*.code`. 약칭(shortCode)이 같으면 한 팀으로 자동 통합 (§5) |
 | 선수 | `HYUN26:KMG-97` | `팀코드:선수코드`. 선수코드가 없으면 `HYUN26:#6` |
 
-- 파일 이름(`46_HYUNDAI vs TIANJIN.vsm`)은 표시용으로만 쓴다. 분석관이 파일 이름을 바꿔도 ID 는 그대로다.
+- 파일 이름(`46_HYUNDAI vs TIANJIN.vsm`)은 표시와 **라운드**에만 쓴다. 분석관이 파일 이름을 바꿔도 ID 는 그대로다.
+- 라운드 `MatchMeta.round` (CompetitionDoc 경기 항목에도 `round`): 파일 이름 앞의 `1R_`, `2R-`, `3R ` 형식에서 읽는다 (`1R_01_KEPCO vs HYUNDAI.vsm` → 1). 없으면 `null`. 파일 이름을 바꾸면 다음 동기화 때 그 경기를 다시 만든다.
 - 같은 경기 ID 를 만드는 파일이 둘이면 `modifiedTime` 이 최신인 파일을 쓰고 `DUPLICATE_MATCH` 경고를 남긴다 (관리자 화면에 표시).
 
 ## 4. 변환 순서 (src/engine)
@@ -50,22 +51,22 @@ raw vsm JSON
 
 모든 함수는 **순수 함수**(입력 → 출력, 부수효과 없음)로 만들어 Vitest 로 검증한다. 기준값은 `tests/golden/*.expected.json`.
 
-## 5. 팀 별칭
+## 5. 같은 팀 묶기 (자동, docs/09 Q9)
 
-시즌마다 팀 코드가 바뀔 수 있다 (`HYUN26` 처럼 연도가 붙음). `public/config/team-aliases.json` 으로 통합한다.
+팀 코드는 시즌마다 규칙 없이 바뀐다 (`HYUN26` 은 있지만 `HYUN25` 는 없다). 그래서 코드가 아니라 **약칭**(`shortCode`, vsm 의 팀 약칭, 예: `HYU`)으로 같은 팀을 묶는다. 별칭 파일은 쓰지 않는다.
 
-```json
-{ "HYUNDAI": ["HYUN25", "HYUN26"] }
-```
-- 키 = 대표 코드, 값 = 같은 팀으로 볼 코드 목록. 파일이 없으면 별칭 없이 동작.
-- 이 파일은 분석관이 GitHub 에서 직접 고치거나, 관리자 화면의 "팀 별칭" 편집으로 커밋한다 (2차 기능).
+- 묶는 키 = `shortCode` 를 대문자로 (비어 있으면 `code`). `engine/build.ts` 의 `teamGroupKey`.
+- `TeamMeta.code` = 가장 최근 경기의 코드 (팀 화면 주소 `/t/<code>`), `name`·`shortCode` 도 최근 경기 것.
+- `TeamMeta.aliases` = 같은 약칭으로 묶인 이전 코드. 예전 코드로 된 주소도 같은 팀 화면을 연다.
+- 선수 ID 는 원래 경기의 팀 코드를 그대로 쓴다 (`HYUN26:7`). 시즌을 넘는 선수 추적은 Q11 (보류).
+- 주의: 다른 팀이 같은 약칭을 쓰면 한 팀으로 묶인다. 그런 경우 vsm 의 약칭을 고친다.
 
-## 6. 포지션 (보류 항목 처리)
+## 6. 포지션
 
 - 원본 `position`(0~4)은 `positionCode` 로 그대로 보존한다.
-- 화면용 `position` 은 `src/config/positions.ts` 의 임시 매핑으로 만든다: `0=L, 1=OH, 2=OP, 3=MB, 4=S`.
+- 화면용 `position` 은 `src/config/positions.ts` 의 코드 매핑으로 만든다 (확정, docs/09 Q1): `0=L, 1=OH, 2=OP, 3=MB, 4=S`.
 - `libero` 목록에 있는 선수는 매핑과 상관없이 `L`.
-- 매핑이 확정되면 이 설정 파일만 바꾸고 다시 동기화한다. **포지션별 맞춤 뷰는 이 값을 쓰므로, 선수 화면에서 "포지션(추정)" 표시를 붙인다.**
+- 대회 전체 플레이 기록(`profile`: 세트·공격·리시브·디그·속공·공격 위치 수)이 매핑과 **분명히** 다르면 기록으로 보정한다 (`POSITION_RULES`, 터치 20회 이상). 보정한 선수는 `positionBasis: 'plays'` 이고 선수 화면 배지에 "(기록으로 보정)" 을 붙인다. 그 외는 `'code'`, 리베로 목록은 `'libero'`.
 
 ## 7. 경기 결과
 

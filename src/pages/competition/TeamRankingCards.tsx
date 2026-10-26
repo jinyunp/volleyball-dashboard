@@ -67,7 +67,8 @@ export function TeamRankingCard({ view }: { view: CompetitionView }) {
             show: true,
             position: 'right',
             color: theme.textStyle.color,
-            formatter: (p: { value: number | null }) => formatStat(p.value, isPct),
+            formatter: (p: { value: number | null }) =>
+              p.value === null ? '' : `${formatStat(p.value, isPct)}${unit}`,
           },
           data: rows.map((r) => r.metric.value),
         },

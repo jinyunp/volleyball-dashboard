@@ -10,6 +10,7 @@ import { TARGETS } from '../../engine/analysis/setterDistribution';
 import { pct } from '../../engine/round';
 import type { SetterContext, SetterDistribution, Target } from '../../engine/types';
 import { useEchartsTheme } from '../../theme/echartsTheme';
+import { byRotationOrder } from '../../config/rotation';
 import styles from './team.module.css';
 
 const CONTEXTS: SetterContext[] = ['all', 'recGood', 'recPoor', 'transition'];
@@ -18,7 +19,6 @@ interface SetterCardProps {
   dist: SetterDistribution;
   description?: string;
   filtered?: boolean;
-  phaseNotApplied?: boolean;
   span?: 4 | 6 | 8 | 12;
   /** 카드 키·제목 키 (선수 화면은 card.setterChoice) */
   k?: string;
@@ -33,7 +33,6 @@ export function SetterContextCard({
   dist,
   description,
   filtered,
-  phaseNotApplied,
   span = 6,
   k = 'card.setterDistribution',
   titleKey = 'card.setterDistribution.title',
@@ -89,7 +88,6 @@ export function SetterContextCard({
       span={span}
       description={description}
       filtered={filtered}
-      phaseNotApplied={phaseNotApplied}
       actions={actions}
     >
       {rows.length ? (
@@ -131,15 +129,13 @@ export function SetterRotationCard({
   dist,
   description,
   filtered,
-  phaseNotApplied,
   span = 6,
   actions,
 }: SetterCardProps) {
   const { t } = useTranslation();
   const theme = useEchartsTheme();
-  const rots = Object.keys(dist.byRotation)
-    .map(Number)
-    .sort((a, b) => a - b);
+  // 위에서부터 P1 → P6 → P5 → P4 → P3 → P2
+  const rots = byRotationOrder(Object.keys(dist.byRotation).map(Number), (r) => r);
 
   const option = useMemo<EChartOption>(() => {
     const data: [number, number, number | null, number][] = [];
@@ -163,7 +159,11 @@ export function SetterRotationCard({
         data: TARGETS.map((x) => t(`target.${x}`)),
         splitArea: { show: false },
       },
-      yAxis: { type: 'category', data: rots.map((r) => t('filter.rotationN', { n: r })) },
+      yAxis: {
+        type: 'category',
+        inverse: true,
+        data: rots.map((r) => t('filter.rotationN', { n: r })),
+      },
       visualMap: {
         show: false,
         min: 0,
@@ -196,7 +196,6 @@ export function SetterRotationCard({
       span={span}
       description={description}
       filtered={filtered}
-      phaseNotApplied={phaseNotApplied}
       actions={actions}
     >
       {rots.length ? (

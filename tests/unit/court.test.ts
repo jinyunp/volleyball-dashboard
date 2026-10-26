@@ -39,10 +39,26 @@ describe('court 좌표', () => {
     expect(Math.abs(f4.y - NET_Y)).toBeCloseTo(Math.abs(n2.y - NET_Y));
   });
 
-  it('세부구역 A = 네트 쪽 (자기 코트 기준)', () => {
-    const c = zonePoint('near', 8)!;
-    const a = zonePoint('near', 8, 'A')!;
-    expect(Math.abs(a.y - NET_Y)).toBeLessThan(Math.abs(c.y - NET_Y));
+  it('세부구역: 아래 팀 A 우하·B 우상·C 좌상·D 좌하 / 위 팀 A 좌상·B 좌하·C 우하·D 우상', () => {
+    const dir = (half: 'near' | 'far', s: 'A' | 'B' | 'C' | 'D') => {
+      const c = zonePoint(half, 8)!;
+      const p = zonePoint(half, 8, s)!;
+      return `${p.y > c.y ? '하' : '상'}${p.x > c.x ? '우' : '좌'}`;
+    };
+    const below = zonePoint('near', 8)!.y > NET_Y ? 'near' : 'far';
+    const above = below === 'near' ? 'far' : 'near';
+    expect((['A', 'B', 'C', 'D'] as const).map((s) => dir(below, s))).toEqual([
+      '하우',
+      '상우',
+      '상좌',
+      '하좌',
+    ]);
+    expect((['A', 'B', 'C', 'D'] as const).map((s) => dir(above, s))).toEqual([
+      '상좌',
+      '하좌',
+      '하우',
+      '상우',
+    ]);
   });
 
   it('구역 사각형은 겹치지 않고 한쪽 코트를 채운다', () => {

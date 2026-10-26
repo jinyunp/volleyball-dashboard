@@ -21,7 +21,6 @@ import {
   makeMatchId,
   resolveMatchIds,
   type CompetitionInput,
-  type TeamAliases,
 } from '../src/engine/build';
 import type { MatchDoc } from '../src/engine/types';
 
@@ -102,7 +101,6 @@ for (const b of built) {
   matches.push(b.doc);
 }
 
-const aliases = readJson<TeamAliases>('public/config/team-aliases.json', {});
 const perCompetition = competitions.map((c) => ({
   competition: c,
   matches: matches.filter((m) => m.meta.competitionId === c.id),
@@ -110,7 +108,6 @@ const perCompetition = competitions.map((c) => ({
 const index = buildIndex({
   generatedAt: new Date().toISOString(),
   competitions: perCompetition,
-  aliases,
 });
 
 // 쓰기: 이전 결과를 지우고 새로 만든다

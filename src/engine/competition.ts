@@ -294,11 +294,11 @@ export function standings(
     setRatio: ratio(r.setsWon, r.setsLost),
     pointRatio: ratio(r.pointsFor, r.pointsAgainst),
   }));
-  // 승 → 승점 → 세트득실률 → 점수득실률 (docs/05 §12), 같으면 팀 코드
+  // 승점 → 승 → 세트득실률 → 점수득실률 (docs/05 §12), 같으면 팀 코드
   rows.sort(
     (a, b) =>
-      b.won - a.won ||
       b.points - a.points ||
+      b.won - a.won ||
       sortRatio(b.setRatio, b.setsWon) - sortRatio(a.setRatio, a.setsWon) ||
       sortRatio(b.pointRatio, b.pointsFor) - sortRatio(a.pointRatio, a.pointsFor) ||
       a.code.localeCompare(b.code),

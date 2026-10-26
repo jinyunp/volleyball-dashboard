@@ -7,6 +7,7 @@ import {
   buildMatchDoc,
   resolveMatchIds,
   type MatchIdCandidate,
+  roundFromFileName,
 } from '../../src/engine/build';
 
 const raw = () => JSON.parse(readFileSync('tests/fixtures/46_HYUNDAI_vs_TIANJIN.vsm', 'utf8'));
@@ -70,17 +71,17 @@ describe('buildCompetitionDoc / buildIndex', () => {
     expect(buildCompetitionDoc({ id: 'c_e', name: 'Empty' }, []).meta.dateRange).toBeNull();
   });
 
-  it('인덱스: 팀 별칭으로 묶고 선수는 ID 로 합친다', () => {
+  it('인덱스: 약칭이 같으면 같은 팀 (대표 코드 = 최근 경기), 선수는 ID 로 합친다', () => {
     const index = buildIndex({
       generatedAt: '2026-10-21T02:40:00.000Z',
       competitions: [{ competition: { id: 'c_a', name: 'Cup', order: 1 }, matches: [a, b] }],
-      aliases: { TIANJIN: ['TJ', 'TJ25'] },
     });
     expect(index.schemaVersion).toBe(1);
     expect(index.matches.map((m) => m.id)).toEqual(['m-b', 'm-a']);
-    expect(index.teams.map((t) => t.code)).toEqual(['HYUN26', 'TIANJIN']);
-    const tj = index.teams.find((t) => t.code === 'TIANJIN')!;
-    expect(tj.aliases.sort()).toEqual(['TJ', 'TJ25']);
+    // m-b(10-01) 원정 TJ25, m-a(10-09) 원정 TJ — 약칭 TIA 로 묶이고 최근 코드 TJ 가 대표
+    expect(index.teams.map((t) => t.code)).toEqual(['HYUN26', 'TJ']);
+    const tj = index.teams.find((t) => t.code === 'TJ')!;
+    expect(tj.aliases).toEqual(['TJ25']);
     // 선수 ID 는 원래 팀 코드를 쓴다 (TJ:..., TJ25:...)
     expect(new Set(tj.players.map((p) => p.id.split(':')[0]))).toEqual(new Set(['TJ', 'TJ25']));
     expect(index.competitions[0]).toMatchObject({ id: 'c_a', order: 1, matchIds: ['m-b', 'm-a'] });
@@ -133,5 +134,15 @@ describe('assignMatchIds (동기화: 배포된 ID 는 유지)', () => {
       },
     ]);
     expect(ids.get('x')).toBe('20261003-OK26-JT26');
+  });
+});
+
+describe('roundFromFileName', () => {
+  it('파일 이름 앞의 nR_ 를 읽는다', () => {
+    expect(roundFromFileName('1R_01_KEPO vs HYUNDAI.vsm')).toBe(1);
+    expect(roundFromFileName('12r-03 KB vs OK.vsm')).toBe(12);
+    expect(roundFromFileName('2R 05_SAMSUNG vs WOORI.vsm')).toBe(2);
+    expect(roundFromFileName('46_HYUNDAI_vs_TIANJIN.vsm')).toBeNull();
+    expect(roundFromFileName('51_HYUNDAI vs HANYANG UNIV..vsm')).toBeNull();
   });
 });

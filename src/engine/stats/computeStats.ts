@@ -1,8 +1,7 @@
 // 경기 단위 통계 (필터 없음) → MatchStats (docs/04 §4)
 import { setterDistribution } from '../analysis/setterDistribution';
-import { rallyAttacksInPhase } from '../filters';
 import { playerId, SIDES } from '../normalize';
-import type { AttackPhase, MatchStats, Play, PlayerMeta, Rally, Side, SkillBox } from '../types';
+import type { MatchStats, Play, PlayerMeta, Rally, Side, SkillBox } from '../types';
 import { attackByBlockers } from './blockers';
 import { assists, skillBox, tally } from './box';
 import { clutch } from './clutch';
@@ -87,32 +86,4 @@ export function computeStats(input: StatsInput): MatchStats {
     };
   }
   return { teams, players: playerBoxes(input) };
-}
-
-/* ------------------------------------------------------------------ 필터 적용 (경기·팀·선수 화면) */
-// 페이즈 필터는 공격 지표에만 적용한다 (docs/06 §5). 나머지 열과 득점은 페이즈와 무관.
-
-export function teamBoxesInPhase(
-  rallies: Rally[],
-  setsPlayed: number,
-  phase?: AttackPhase,
-): Record<Side, SkillBox> {
-  const base = teamBoxes(rallies, setsPlayed);
-  if (!phase) return base;
-  const ph = teamBoxes(rallyAttacksInPhase(rallies, phase), setsPlayed);
-  return {
-    home: { ...base.home, attack: ph.home.attack },
-    away: { ...base.away, attack: ph.away.attack },
-  };
-}
-
-export function playerBoxesInPhase(input: StatsInput, phase?: AttackPhase): MatchStats['players'] {
-  const base = playerBoxes(input);
-  if (!phase) return base;
-  const ph = playerBoxes({ ...input, rallies: rallyAttacksInPhase(input.rallies, phase) });
-  const attackOf = (s: Side, no: number) => ph[s].find((p) => p.shirtNumber === no)?.attack;
-  return {
-    home: base.home.map((p) => ({ ...p, attack: attackOf('home', p.shirtNumber) ?? p.attack })),
-    away: base.away.map((p) => ({ ...p, attack: attackOf('away', p.shirtNumber) ?? p.attack })),
-  };
 }
