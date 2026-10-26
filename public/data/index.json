@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-26T05:48:39.998Z",
+  "generatedAt": "2026-10-26T23:58:42.781Z",
   "competitions": [
     {
       "id": "c_1fMXm7YQln",
@@ -137,7 +137,9 @@
         "20260201-HYUN-OK",
         "20260202-WOO-KEP",
         "20260203-SAM-KAL",
+        "20260204-OK-KB",
         "20260206-HYUN-WOO",
+        "20260207-KAL-KEP",
         "20260208-OK-SAM",
         "20260209-HYUN-KB",
         "20260210-KAL-WOO",
@@ -158,6 +160,10 @@
         "20260228-WOO-KB",
         "20260301-HYUN-OK",
         "20260302-KEP-KAL",
+        "20260304-SAM-OK",
+        "20260305-HYUN-KB",
+        "20260306-KAL-WOO",
+        "20260307-KEP-SAM",
         "20260308-OK-KB",
         "20260310-HYUN-WOO",
         "20260311-OK-KEP",
@@ -167,17 +173,11 @@
         "20260315-OK-KAL",
         "20260317-SAM-WOO",
         "20260318-KEP-KB",
-        "20260319-HYUN-KAL",
-        "20260402-OK-KB",
-        "20260403-SAM-OK",
-        "20260503-HYUN-KB",
-        "20260603-KAL-WOO",
-        "20260702-KAL-KEP",
-        "20260703-KEP-SAM"
+        "20260319-HYUN-KAL"
       ],
       "dateRange": [
         "2025-10-20T10:00:00.000Z",
-        "2026-07-03T05:00:00.000Z"
+        "2026-03-19T10:00:00.000Z"
       ]
     }
   ],
@@ -6065,6 +6065,73 @@
       "warnings": []
     },
     {
+      "id": "20260204-OK-KB",
+      "competitionId": "c_1ON5j7fgXl",
+      "fileName": "5R_07_OK vs KB.vsm",
+      "round": 5,
+      "date": "2026-02-04T10:00:00.000Z",
+      "home": {
+        "code": "OK",
+        "shortCode": "OK",
+        "name": "OK"
+      },
+      "away": {
+        "code": "KB",
+        "shortCode": "KB",
+        "name": "KB"
+      },
+      "setScores": [
+        [
+          21,
+          25
+        ],
+        [
+          32,
+          30
+        ],
+        [
+          25,
+          21
+        ],
+        [
+          28,
+          26
+        ]
+      ],
+      "setsWon": [
+        3,
+        1
+      ],
+      "result": "home",
+      "summary": {
+        "home": {
+          "totalPoints": 106,
+          "attackKillPct": 50,
+          "attackPoints": 67,
+          "blockPoints": 10,
+          "servePoints": 5,
+          "opponentErrors": 24,
+          "digSuccess": 45,
+          "receptionPositive": 43,
+          "setAssists": 65,
+          "errors": 27
+        },
+        "away": {
+          "totalPoints": 102,
+          "attackKillPct": 50.4,
+          "attackPoints": 61,
+          "blockPoints": 8,
+          "servePoints": 6,
+          "opponentErrors": 27,
+          "digSuccess": 41,
+          "receptionPositive": 35,
+          "setAssists": 61,
+          "errors": 24
+        }
+      },
+      "warnings": []
+    },
+    {
       "id": "20260206-HYUN-WOO",
       "competitionId": "c_1ON5j7fgXl",
       "fileName": "5R_08_HYUNDAI vs WOORI.vsm",
@@ -6122,6 +6189,73 @@
           "receptionPositive": 21,
           "setAssists": 46,
           "errors": 20
+        }
+      },
+      "warnings": []
+    },
+    {
+      "id": "20260207-KAL-KEP",
+      "competitionId": "c_1ON5j7fgXl",
+      "fileName": "5R_09_KAL vs KEPCO.vsm",
+      "round": 5,
+      "date": "2026-02-07T05:00:00.000Z",
+      "home": {
+        "code": "KAL",
+        "shortCode": "KAL",
+        "name": "KOREAN AIR"
+      },
+      "away": {
+        "code": "KEP",
+        "shortCode": "KEP",
+        "name": "KEPCO"
+      },
+      "setScores": [
+        [
+          25,
+          18
+        ],
+        [
+          25,
+          20
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          25,
+          14
+        ]
+      ],
+      "setsWon": [
+        3,
+        1
+      ],
+      "result": "home",
+      "summary": {
+        "home": {
+          "totalPoints": 95,
+          "attackKillPct": 60.4,
+          "attackPoints": 58,
+          "blockPoints": 11,
+          "servePoints": 7,
+          "opponentErrors": 19,
+          "digSuccess": 32,
+          "receptionPositive": 37,
+          "setAssists": 54,
+          "errors": 19
+        },
+        "away": {
+          "totalPoints": 77,
+          "attackKillPct": 45.9,
+          "attackPoints": 45,
+          "blockPoints": 6,
+          "servePoints": 7,
+          "opponentErrors": 19,
+          "digSuccess": 27,
+          "receptionPositive": 44,
+          "setAssists": 44,
+          "errors": 19
         }
       },
       "warnings": []
@@ -7437,6 +7571,270 @@
       "warnings": []
     },
     {
+      "id": "20260304-SAM-OK",
+      "competitionId": "c_1ON5j7fgXl",
+      "fileName": "6R_09_SAMSUNG vs OK.vsm",
+      "round": 6,
+      "date": "2026-03-04T10:00:00.000Z",
+      "home": {
+        "code": "SAM",
+        "shortCode": "SAM",
+        "name": "SAMSUNG"
+      },
+      "away": {
+        "code": "OK",
+        "shortCode": "OK",
+        "name": "OK"
+      },
+      "setScores": [
+        [
+          25,
+          16
+        ],
+        [
+          28,
+          26
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          13,
+          15
+        ]
+      ],
+      "setsWon": [
+        2,
+        3
+      ],
+      "result": "away",
+      "summary": {
+        "home": {
+          "totalPoints": 109,
+          "attackKillPct": 54,
+          "attackPoints": 68,
+          "blockPoints": 11,
+          "servePoints": 0,
+          "opponentErrors": 30,
+          "digSuccess": 41,
+          "receptionPositive": 60,
+          "setAssists": 67,
+          "errors": 23
+        },
+        "away": {
+          "totalPoints": 107,
+          "attackKillPct": 47.7,
+          "attackPoints": 72,
+          "blockPoints": 9,
+          "servePoints": 3,
+          "opponentErrors": 23,
+          "digSuccess": 38,
+          "receptionPositive": 53,
+          "setAssists": 69,
+          "errors": 30
+        }
+      },
+      "warnings": []
+    },
+    {
+      "id": "20260305-HYUN-KB",
+      "competitionId": "c_1ON5j7fgXl",
+      "fileName": "6R_10_HYUNDAI vs KB.vsm",
+      "round": 6,
+      "date": "2026-03-05T10:00:00.000Z",
+      "home": {
+        "code": "HYUN",
+        "shortCode": "HYU",
+        "name": "HYUNDAI"
+      },
+      "away": {
+        "code": "KB",
+        "shortCode": "KB",
+        "name": "KB"
+      },
+      "setScores": [
+        [
+          25,
+          20
+        ],
+        [
+          26,
+          24
+        ],
+        [
+          25,
+          21
+        ]
+      ],
+      "setsWon": [
+        3,
+        0
+      ],
+      "result": "home",
+      "summary": {
+        "home": {
+          "totalPoints": 76,
+          "attackKillPct": 47.3,
+          "attackPoints": 43,
+          "blockPoints": 14,
+          "servePoints": 2,
+          "opponentErrors": 17,
+          "digSuccess": 31,
+          "receptionPositive": 33,
+          "setAssists": 41,
+          "errors": 23
+        },
+        "away": {
+          "totalPoints": 65,
+          "attackKillPct": 36.1,
+          "attackPoints": 35,
+          "blockPoints": 7,
+          "servePoints": 0,
+          "opponentErrors": 23,
+          "digSuccess": 40,
+          "receptionPositive": 35,
+          "setAssists": 35,
+          "errors": 17
+        }
+      },
+      "warnings": []
+    },
+    {
+      "id": "20260306-KAL-WOO",
+      "competitionId": "c_1ON5j7fgXl",
+      "fileName": "6R_11_KAL vs WOORI.vsm",
+      "round": 6,
+      "date": "2026-03-06T10:00:00.000Z",
+      "home": {
+        "code": "KAL",
+        "shortCode": "KAL",
+        "name": "KOREAN AIR"
+      },
+      "away": {
+        "code": "WOO",
+        "shortCode": "WOO",
+        "name": "WOORI"
+      },
+      "setScores": [
+        [
+          27,
+          25
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          23,
+          25
+        ]
+      ],
+      "setsWon": [
+        1,
+        3
+      ],
+      "result": "away",
+      "summary": {
+        "home": {
+          "totalPoints": 84,
+          "attackKillPct": 44.2,
+          "attackPoints": 46,
+          "blockPoints": 9,
+          "servePoints": 2,
+          "opponentErrors": 27,
+          "digSuccess": 31,
+          "receptionPositive": 48,
+          "setAssists": 44,
+          "errors": 26
+        },
+        "away": {
+          "totalPoints": 100,
+          "attackKillPct": 57.7,
+          "attackPoints": 60,
+          "blockPoints": 9,
+          "servePoints": 5,
+          "opponentErrors": 26,
+          "digSuccess": 34,
+          "receptionPositive": 37,
+          "setAssists": 58,
+          "errors": 27
+        }
+      },
+      "warnings": []
+    },
+    {
+      "id": "20260307-KEP-SAM",
+      "competitionId": "c_1ON5j7fgXl",
+      "fileName": "6R_12_KEPCO vs SAMSUNG.vsm",
+      "round": 6,
+      "date": "2026-03-07T05:00:00.000Z",
+      "home": {
+        "code": "KEP",
+        "shortCode": "KEP",
+        "name": "KEPCO"
+      },
+      "away": {
+        "code": "SAM",
+        "shortCode": "SAM",
+        "name": "SAMSUNG"
+      },
+      "setScores": [
+        [
+          25,
+          16
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          25,
+          17
+        ]
+      ],
+      "setsWon": [
+        3,
+        0
+      ],
+      "result": "home",
+      "summary": {
+        "home": {
+          "totalPoints": 75,
+          "attackKillPct": 56.9,
+          "attackPoints": 41,
+          "blockPoints": 16,
+          "servePoints": 3,
+          "opponentErrors": 15,
+          "digSuccess": 25,
+          "receptionPositive": 27,
+          "setAssists": 39,
+          "errors": 6
+        },
+        "away": {
+          "totalPoints": 46,
+          "attackKillPct": 39.3,
+          "attackPoints": 35,
+          "blockPoints": 4,
+          "servePoints": 1,
+          "opponentErrors": 6,
+          "digSuccess": 26,
+          "receptionPositive": 46,
+          "setAssists": 34,
+          "errors": 15
+        }
+      },
+      "warnings": []
+    },
+    {
       "id": "20260308-OK-KB",
       "competitionId": "c_1ON5j7fgXl",
       "fileName": "6R_13_OK vs KB.vsm",
@@ -8098,398 +8496,6 @@
           "receptionPositive": 38,
           "setAssists": 34,
           "errors": 26
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260402-OK-KB",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "5R_07_OK vs KB.vsm",
-      "date": "2026-04-02T10:00:00.000Z",
-      "home": {
-        "code": "OK",
-        "shortCode": "OK",
-        "name": "OK"
-      },
-      "away": {
-        "code": "KB",
-        "shortCode": "KB",
-        "name": "KB"
-      },
-      "setScores": [
-        [
-          21,
-          25
-        ],
-        [
-          32,
-          30
-        ],
-        [
-          25,
-          21
-        ],
-        [
-          28,
-          26
-        ]
-      ],
-      "setsWon": [
-        3,
-        1
-      ],
-      "result": "home",
-      "summary": {
-        "home": {
-          "totalPoints": 106,
-          "attackKillPct": 50,
-          "attackPoints": 67,
-          "blockPoints": 10,
-          "servePoints": 5,
-          "opponentErrors": 24,
-          "digSuccess": 46,
-          "receptionPositive": 43,
-          "setAssists": 65,
-          "errors": 27
-        },
-        "away": {
-          "totalPoints": 102,
-          "attackKillPct": 50.4,
-          "attackPoints": 61,
-          "blockPoints": 8,
-          "servePoints": 6,
-          "opponentErrors": 27,
-          "digSuccess": 46,
-          "receptionPositive": 35,
-          "setAssists": 61,
-          "errors": 24
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260403-SAM-OK",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "6R_09_SAMSUNG vs OK.vsm",
-      "date": "2026-04-03T10:00:00.000Z",
-      "home": {
-        "code": "SAM",
-        "shortCode": "SAM",
-        "name": "SAMSUNG"
-      },
-      "away": {
-        "code": "OK",
-        "shortCode": "OK",
-        "name": "OK"
-      },
-      "setScores": [
-        [
-          25,
-          16
-        ],
-        [
-          28,
-          26
-        ],
-        [
-          20,
-          25
-        ],
-        [
-          23,
-          25
-        ],
-        [
-          13,
-          15
-        ]
-      ],
-      "setsWon": [
-        2,
-        3
-      ],
-      "result": "away",
-      "summary": {
-        "home": {
-          "totalPoints": 109,
-          "attackKillPct": 54,
-          "attackPoints": 68,
-          "blockPoints": 11,
-          "servePoints": 0,
-          "opponentErrors": 30,
-          "digSuccess": 47,
-          "receptionPositive": 60,
-          "setAssists": 67,
-          "errors": 23
-        },
-        "away": {
-          "totalPoints": 107,
-          "attackKillPct": 47.7,
-          "attackPoints": 72,
-          "blockPoints": 9,
-          "servePoints": 3,
-          "opponentErrors": 23,
-          "digSuccess": 40,
-          "receptionPositive": 53,
-          "setAssists": 69,
-          "errors": 30
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260503-HYUN-KB",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "6R_10_HYUNDAI vs KB.vsm",
-      "date": "2026-05-03T10:00:00.000Z",
-      "home": {
-        "code": "HYUN",
-        "shortCode": "HYU",
-        "name": "HYUNDAI"
-      },
-      "away": {
-        "code": "KB",
-        "shortCode": "KB",
-        "name": "KB"
-      },
-      "setScores": [
-        [
-          25,
-          20
-        ],
-        [
-          26,
-          24
-        ],
-        [
-          25,
-          21
-        ]
-      ],
-      "setsWon": [
-        3,
-        0
-      ],
-      "result": "home",
-      "summary": {
-        "home": {
-          "totalPoints": 76,
-          "attackKillPct": 47.3,
-          "attackPoints": 43,
-          "blockPoints": 14,
-          "servePoints": 2,
-          "opponentErrors": 17,
-          "digSuccess": 32,
-          "receptionPositive": 33,
-          "setAssists": 41,
-          "errors": 23
-        },
-        "away": {
-          "totalPoints": 65,
-          "attackKillPct": 36.1,
-          "attackPoints": 35,
-          "blockPoints": 7,
-          "servePoints": 0,
-          "opponentErrors": 23,
-          "digSuccess": 44,
-          "receptionPositive": 35,
-          "setAssists": 35,
-          "errors": 17
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260603-KAL-WOO",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "6R_11_KAL vs WOORI.vsm",
-      "date": "2026-06-03T10:00:00.000Z",
-      "home": {
-        "code": "KAL",
-        "shortCode": "KAL",
-        "name": "KOREAN AIR"
-      },
-      "away": {
-        "code": "WOO",
-        "shortCode": "WOO",
-        "name": "WOORI"
-      },
-      "setScores": [
-        [
-          27,
-          25
-        ],
-        [
-          19,
-          25
-        ],
-        [
-          15,
-          25
-        ],
-        [
-          23,
-          25
-        ]
-      ],
-      "setsWon": [
-        1,
-        3
-      ],
-      "result": "away",
-      "summary": {
-        "home": {
-          "totalPoints": 84,
-          "attackKillPct": 44.2,
-          "attackPoints": 46,
-          "blockPoints": 9,
-          "servePoints": 2,
-          "opponentErrors": 27,
-          "digSuccess": 33,
-          "receptionPositive": 48,
-          "setAssists": 44,
-          "errors": 26
-        },
-        "away": {
-          "totalPoints": 100,
-          "attackKillPct": 57.7,
-          "attackPoints": 60,
-          "blockPoints": 9,
-          "servePoints": 5,
-          "opponentErrors": 26,
-          "digSuccess": 35,
-          "receptionPositive": 37,
-          "setAssists": 58,
-          "errors": 27
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260702-KAL-KEP",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "5R_09_KAL vs KEPCO.vsm",
-      "date": "2026-07-02T05:00:00.000Z",
-      "home": {
-        "code": "KAL",
-        "shortCode": "KAL",
-        "name": "KOREAN AIR"
-      },
-      "away": {
-        "code": "KEP",
-        "shortCode": "KEP",
-        "name": "KEPCO"
-      },
-      "setScores": [
-        [
-          25,
-          18
-        ],
-        [
-          25,
-          20
-        ],
-        [
-          20,
-          25
-        ],
-        [
-          25,
-          14
-        ]
-      ],
-      "setsWon": [
-        3,
-        1
-      ],
-      "result": "home",
-      "summary": {
-        "home": {
-          "totalPoints": 95,
-          "attackKillPct": 60.4,
-          "attackPoints": 58,
-          "blockPoints": 11,
-          "servePoints": 7,
-          "opponentErrors": 19,
-          "digSuccess": 32,
-          "receptionPositive": 37,
-          "setAssists": 54,
-          "errors": 19
-        },
-        "away": {
-          "totalPoints": 77,
-          "attackKillPct": 45.9,
-          "attackPoints": 45,
-          "blockPoints": 6,
-          "servePoints": 7,
-          "opponentErrors": 19,
-          "digSuccess": 29,
-          "receptionPositive": 44,
-          "setAssists": 44,
-          "errors": 19
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260703-KEP-SAM",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "6R_12_KEPCO vs SAMSUNG.vsm",
-      "date": "2026-07-03T05:00:00.000Z",
-      "home": {
-        "code": "KEP",
-        "shortCode": "KEP",
-        "name": "KEPCO"
-      },
-      "away": {
-        "code": "SAM",
-        "shortCode": "SAM",
-        "name": "SAMSUNG"
-      },
-      "setScores": [
-        [
-          25,
-          16
-        ],
-        [
-          25,
-          13
-        ],
-        [
-          25,
-          17
-        ]
-      ],
-      "setsWon": [
-        3,
-        0
-      ],
-      "result": "home",
-      "summary": {
-        "home": {
-          "totalPoints": 75,
-          "attackKillPct": 56.9,
-          "attackPoints": 41,
-          "blockPoints": 16,
-          "servePoints": 3,
-          "opponentErrors": 15,
-          "digSuccess": 25,
-          "receptionPositive": 27,
-          "setAssists": 39,
-          "errors": 6
-        },
-        "away": {
-          "totalPoints": 46,
-          "attackKillPct": 39.3,
-          "attackPoints": 35,
-          "blockPoints": 4,
-          "servePoints": 1,
-          "opponentErrors": 6,
-          "digSuccess": 29,
-          "receptionPositive": 46,
-          "setAssists": 34,
-          "errors": 15
         }
       },
       "warnings": []
@@ -10771,10 +10777,12 @@
   ],
   "teams": [
     {
-      "code": "HYUN",
+      "code": "HYUN26",
       "shortCode": "HYU",
       "name": "HYUNDAI",
-      "aliases": [],
+      "aliases": [
+        "HYUN"
+      ],
       "players": [
         {
           "id": "HYUN:PJH-87",
@@ -10798,6 +10806,17 @@
           }
         },
         {
+          "id": "HYUN26:JC-94",
+          "code": "JC-94",
+          "shirtNumber": 2,
+          "name": "Jiang Chuan",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "HYUN:HSB-92",
           "code": "HSB-92",
           "shirtNumber": 3,
@@ -10806,7 +10825,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 1818,
             "attacks": 20,
@@ -10817,6 +10836,17 @@
             "middle": 5,
             "right": 1
           }
+        },
+        {
+          "id": "HYUN26:HSB-92",
+          "code": "HSB-92",
+          "shirtNumber": 3,
+          "name": "Hwang Seungbin",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "HYUN:PKM-99",
@@ -10840,6 +10870,28 @@
           }
         },
         {
+          "id": "HYUN26:PKM-99",
+          "code": "PKM-99",
+          "shirtNumber": 5,
+          "name": "Park Kyungmin",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
+        },
+        {
+          "id": "HYUN26:KMG-97",
+          "code": "KMG-97",
+          "shirtNumber": 6,
+          "name": "Kim Myeonggwan",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "HYUN:HSB-98",
           "code": "HSB-98",
           "shirtNumber": 7,
@@ -10848,7 +10900,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 142,
             "attacks": 863,
@@ -10859,6 +10911,17 @@
             "middle": 150,
             "right": 48
           }
+        },
+        {
+          "id": "HYUN26:HSB-98",
+          "code": "HSB-98",
+          "shirtNumber": 7,
+          "name": "Heo Soobong",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "HYUN:LJH-021",
@@ -10890,7 +10953,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 14,
             "attacks": 127,
@@ -10901,374 +10964,6 @@
             "middle": 122,
             "right": 0
           }
-        },
-        {
-          "id": "HYUN:CMH-88",
-          "code": "CMH-88",
-          "shirtNumber": 11,
-          "name": "Choi Minho",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 39,
-            "attacks": 229,
-            "receptions": 36,
-            "digs": 54,
-            "quick": 205,
-            "left": 16,
-            "middle": 213,
-            "right": 0
-          }
-        },
-        {
-          "id": "HYUN:BYR-98",
-          "code": "BYR-98",
-          "shirtNumber": 12,
-          "name": "Batsukh Bayarsaikhan",
-          "positionCode": 2,
-          "position": "MB",
-          "isForeign": true,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 26,
-            "attacks": 309,
-            "receptions": 31,
-            "digs": 61,
-            "quick": 177,
-            "left": 18,
-            "middle": 189,
-            "right": 102
-          }
-        },
-        {
-          "id": "HYUN:LLM-90",
-          "code": "LLM-90",
-          "shirtNumber": 16,
-          "name": "Leyva Leonardo",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": true,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 88,
-            "attacks": 1209,
-            "receptions": 485,
-            "digs": 189,
-            "quick": 0,
-            "left": 856,
-            "middle": 181,
-            "right": 172
-          }
-        },
-        {
-          "id": "HYUN:HDS-01",
-          "code": "HDS-01",
-          "shirtNumber": 18,
-          "name": "Hong Dongseon",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 5,
-            "attacks": 64,
-            "receptions": 27,
-            "digs": 9,
-            "quick": 0,
-            "left": 54,
-            "middle": 9,
-            "right": 1
-          }
-        },
-        {
-          "id": "HYUN:LJH-01",
-          "code": "LJH-01",
-          "shirtNumber": 20,
-          "name": "Lee Junhyeop",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 1088,
-            "attacks": 3,
-            "receptions": 5,
-            "digs": 115,
-            "quick": 0,
-            "left": 3,
-            "middle": 0,
-            "right": 0
-          }
-        },
-        {
-          "id": "HYUN:SCH-02",
-          "code": "SCH-02",
-          "shirtNumber": 21,
-          "name": "Son Chanhong",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code",
-          "profile": {
-            "sets": 0,
-            "attacks": 5,
-            "receptions": 0,
-            "digs": 1,
-            "quick": 4,
-            "left": 1,
-            "middle": 4,
-            "right": 0
-          }
-        },
-        {
-          "id": "HYUN:LSJ-00",
-          "code": "LSJ-00",
-          "shirtNumber": 23,
-          "name": "Lee Seungjun",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 8,
-            "attacks": 68,
-            "receptions": 37,
-            "digs": 16,
-            "quick": 0,
-            "left": 27,
-            "middle": 5,
-            "right": 36
-          }
-        },
-        {
-          "id": "HYUN:LSH-00",
-          "code": "LSH-00",
-          "shirtNumber": 24,
-          "name": "Lim Sungha",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero",
-          "profile": {
-            "sets": 13,
-            "attacks": 0,
-            "receptions": 31,
-            "digs": 82,
-            "quick": 0,
-            "left": 0,
-            "middle": 0,
-            "right": 0
-          }
-        },
-        {
-          "id": "HYUN:SHJ-01",
-          "code": "SHJ-01",
-          "shirtNumber": 30,
-          "name": "Shin Hojin",
-          "positionCode": 2,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 95,
-            "attacks": 575,
-            "receptions": 468,
-            "digs": 229,
-            "quick": 0,
-            "left": 12,
-            "middle": 19,
-            "right": 544
-          }
-        },
-        {
-          "id": "HYUN:JTJ-00",
-          "code": "JTJ-00",
-          "shirtNumber": 31,
-          "name": "Jeong Taejun",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 5,
-            "attacks": 49,
-            "receptions": 6,
-            "digs": 6,
-            "quick": 46,
-            "left": 3,
-            "middle": 46,
-            "right": 0
-          }
-        },
-        {
-          "id": "HYUN:BJS-06",
-          "code": "BJS-06",
-          "shirtNumber": 33,
-          "name": "Bae Junsol",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "HYUN:LSW-94",
-          "code": "LSW-94",
-          "shirtNumber": 56,
-          "name": "Lee Siwoo",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code",
-          "profile": {
-            "sets": 4,
-            "attacks": 0,
-            "receptions": 0,
-            "digs": 12,
-            "quick": 0,
-            "left": 0,
-            "middle": 0,
-            "right": 0
-          }
-        },
-        {
-          "id": "HYUN:KMG-97",
-          "code": "KMG-97",
-          "shirtNumber": 66,
-          "name": "Kim Myeonggwan",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 63,
-            "attacks": 3,
-            "receptions": 0,
-            "digs": 6,
-            "quick": 0,
-            "left": 3,
-            "middle": 0,
-            "right": 0
-          }
-        },
-        {
-          "id": "HYUN:JAS-02",
-          "code": "JAS-02",
-          "shirtNumber": 67,
-          "name": "Jang Ahsung",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code",
-          "profile": {
-            "sets": 6,
-            "attacks": 2,
-            "receptions": 20,
-            "digs": 4,
-            "quick": 0,
-            "left": 1,
-            "middle": 0,
-            "right": 1
-          }
-        },
-        {
-          "id": "HYUN:SWG-97",
-          "code": "SWG-97",
-          "shirtNumber": 71,
-          "name": "Song Wongeun",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code",
-          "profile": {
-            "sets": 1,
-            "attacks": 3,
-            "receptions": 0,
-            "digs": 1,
-            "quick": 3,
-            "left": 0,
-            "middle": 3,
-            "right": 0
-          }
-        }
-      ]
-    },
-    {
-      "code": "HYUN26",
-      "shortCode": "HYU",
-      "name": "HYUNDAI",
-      "aliases": [],
-      "players": [
-        {
-          "id": "HYUN26:JC-94",
-          "code": "JC-94",
-          "shirtNumber": 2,
-          "name": "Jiang Chuan",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "HYUN26:HSB-92",
-          "code": "HSB-92",
-          "shirtNumber": 3,
-          "name": "Hwang Seungbin",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "HYUN26:PKM-99",
-          "code": "PKM-99",
-          "shirtNumber": 5,
-          "name": "Park Kyungmin",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "HYUN26:KMG-97",
-          "code": "KMG-97",
-          "shirtNumber": 6,
-          "name": "Kim Myeonggwan",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "HYUN26:HSB-98",
-          "code": "HSB-98",
-          "shirtNumber": 7,
-          "name": "Heo Soobong",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
         },
         {
           "id": "HYUN26:KJY-02",
@@ -11282,6 +10977,27 @@
           "positionBasis": "code"
         },
         {
+          "id": "HYUN:CMH-88",
+          "code": "CMH-88",
+          "shirtNumber": 11,
+          "name": "Choi Minho",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 39,
+            "attacks": 229,
+            "receptions": 36,
+            "digs": 54,
+            "quick": 205,
+            "left": 16,
+            "middle": 213,
+            "right": 0
+          }
+        },
+        {
           "id": "HYUN26:CMH-88",
           "code": "CMH-88",
           "shirtNumber": 11,
@@ -11291,6 +11007,27 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "HYUN:BYR-98",
+          "code": "BYR-98",
+          "shirtNumber": 12,
+          "name": "Batsukh Bayarsaikhan",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": true,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 26,
+            "attacks": 309,
+            "receptions": 31,
+            "digs": 61,
+            "quick": 177,
+            "left": 18,
+            "middle": 189,
+            "right": 102
+          }
         },
         {
           "id": "HYUN26:HDS-01",
@@ -11326,6 +11063,27 @@
           "positionBasis": "libero"
         },
         {
+          "id": "HYUN:LLM-90",
+          "code": "LLM-90",
+          "shirtNumber": 16,
+          "name": "Leyva Leonardo",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": true,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 88,
+            "attacks": 1209,
+            "receptions": 485,
+            "digs": 189,
+            "quick": 0,
+            "left": 856,
+            "middle": 181,
+            "right": 172
+          }
+        },
+        {
           "id": "HYUN26:LLM-90",
           "code": "LLM-90",
           "shirtNumber": 16,
@@ -11348,6 +11106,48 @@
           "positionBasis": "code"
         },
         {
+          "id": "HYUN:HDS-01",
+          "code": "HDS-01",
+          "shirtNumber": 18,
+          "name": "Hong Dongseon",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 5,
+            "attacks": 64,
+            "receptions": 27,
+            "digs": 9,
+            "quick": 0,
+            "left": 54,
+            "middle": 9,
+            "right": 1
+          }
+        },
+        {
+          "id": "HYUN:LJH-01",
+          "code": "LJH-01",
+          "shirtNumber": 20,
+          "name": "Lee Junhyeop",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 1088,
+            "attacks": 3,
+            "receptions": 5,
+            "digs": 115,
+            "quick": 0,
+            "left": 3,
+            "middle": 0,
+            "right": 0
+          }
+        },
+        {
           "id": "HYUN26:LJH-01",
           "code": "LJH-01",
           "shirtNumber": 20,
@@ -11357,6 +11157,27 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "HYUN:SCH-02",
+          "code": "SCH-02",
+          "shirtNumber": 21,
+          "name": "Son Chanhong",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 0,
+            "attacks": 5,
+            "receptions": 0,
+            "digs": 1,
+            "quick": 4,
+            "left": 1,
+            "middle": 4,
+            "right": 0
+          }
         },
         {
           "id": "HYUN26:SCH-02",
@@ -11370,6 +11191,27 @@
           "positionBasis": "code"
         },
         {
+          "id": "HYUN:LSJ-00",
+          "code": "LSJ-00",
+          "shirtNumber": 23,
+          "name": "Lee Seungjun",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 8,
+            "attacks": 68,
+            "receptions": 37,
+            "digs": 16,
+            "quick": 0,
+            "left": 27,
+            "middle": 5,
+            "right": 36
+          }
+        },
+        {
           "id": "HYUN26:LSJ-00",
           "code": "LSJ-00",
           "shirtNumber": 23,
@@ -11379,6 +11221,27 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "HYUN:LSH-00",
+          "code": "LSH-00",
+          "shirtNumber": 24,
+          "name": "Lim Sungha",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero",
+          "profile": {
+            "sets": 13,
+            "attacks": 0,
+            "receptions": 31,
+            "digs": 82,
+            "quick": 0,
+            "left": 0,
+            "middle": 0,
+            "right": 0
+          }
         },
         {
           "id": "HYUN26:LSH-00",
@@ -11392,6 +11255,27 @@
           "positionBasis": "libero"
         },
         {
+          "id": "HYUN:SHJ-01",
+          "code": "SHJ-01",
+          "shirtNumber": 30,
+          "name": "Shin Hojin",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 95,
+            "attacks": 575,
+            "receptions": 468,
+            "digs": 229,
+            "quick": 0,
+            "left": 12,
+            "middle": 19,
+            "right": 544
+          }
+        },
+        {
           "id": "HYUN26:SHJ-01",
           "code": "SHJ-01",
           "shirtNumber": 30,
@@ -11403,12 +11287,44 @@
           "positionBasis": "code"
         },
         {
+          "id": "HYUN:JTJ-00",
+          "code": "JTJ-00",
+          "shirtNumber": 31,
+          "name": "Jeong Taejun",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 5,
+            "attacks": 49,
+            "receptions": 6,
+            "digs": 6,
+            "quick": 46,
+            "left": 3,
+            "middle": 46,
+            "right": 0
+          }
+        },
+        {
           "id": "HYUN26:JTJ-00",
           "code": "JTJ-00",
           "shirtNumber": 31,
           "name": "Jeong Taejun",
           "positionCode": 3,
           "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "HYUN:BJS-06",
+          "code": "BJS-06",
+          "shirtNumber": 33,
+          "name": "Bae Junsol",
+          "positionCode": 4,
+          "position": "S",
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
@@ -11425,6 +11341,27 @@
           "positionBasis": "code"
         },
         {
+          "id": "HYUN:LSW-94",
+          "code": "LSW-94",
+          "shirtNumber": 56,
+          "name": "Lee Siwoo",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 4,
+            "attacks": 0,
+            "receptions": 0,
+            "digs": 12,
+            "quick": 0,
+            "left": 0,
+            "middle": 0,
+            "right": 0
+          }
+        },
+        {
           "id": "HYUN26:LSW-94",
           "code": "LSW-94",
           "shirtNumber": 56,
@@ -11436,6 +11373,48 @@
           "positionBasis": "code"
         },
         {
+          "id": "HYUN:KMG-97",
+          "code": "KMG-97",
+          "shirtNumber": 66,
+          "name": "Kim Myeonggwan",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 63,
+            "attacks": 3,
+            "receptions": 0,
+            "digs": 6,
+            "quick": 0,
+            "left": 3,
+            "middle": 0,
+            "right": 0
+          }
+        },
+        {
+          "id": "HYUN:JAS-02",
+          "code": "JAS-02",
+          "shirtNumber": 67,
+          "name": "Jang Ahsung",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 6,
+            "attacks": 2,
+            "receptions": 20,
+            "digs": 4,
+            "quick": 0,
+            "left": 1,
+            "middle": 0,
+            "right": 1
+          }
+        },
+        {
           "id": "HYUN26:JAS-02",
           "code": "JAS-02",
           "shirtNumber": 67,
@@ -11445,6 +11424,27 @@
           "isForeign": false,
           "isLibero": true,
           "positionBasis": "libero"
+        },
+        {
+          "id": "HYUN:SWG-97",
+          "code": "SWG-97",
+          "shirtNumber": 71,
+          "name": "Song Wongeun",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 1,
+            "attacks": 3,
+            "receptions": 0,
+            "digs": 1,
+            "quick": 3,
+            "left": 0,
+            "middle": 3,
+            "right": 0
+          }
         },
         {
           "id": "HYUN26:SWG-97",
@@ -11614,7 +11614,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 20,
             "attacks": 210,
@@ -11635,7 +11635,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 2428,
             "attacks": 37,
@@ -11698,7 +11698,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 389,
             "attacks": 1,
@@ -11719,7 +11719,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 33,
             "attacks": 0,
@@ -11738,9 +11738,9 @@
           "name": "Garrett Ethan",
           "positionCode": 1,
           "position": "OH",
-          "isForeign": true,
+          "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 15,
             "attacks": 126,
@@ -11779,10 +11779,10 @@
           "shirtNumber": 9,
           "name": "Kwak Seungseok",
           "positionCode": 1,
-          "position": "L",
+          "position": "OH",
           "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero",
+          "isLibero": false,
+          "positionBasis": "code",
           "profile": {
             "sets": 13,
             "attacks": 25,
@@ -11803,7 +11803,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 102,
             "attacks": 629,
@@ -11824,7 +11824,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 14,
             "attacks": 66,
@@ -11845,7 +11845,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 4,
             "attacks": 21,
@@ -11887,7 +11887,7 @@
           "position": "OP",
           "isForeign": true,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 56,
             "attacks": 1087,
@@ -11908,7 +11908,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 116,
             "attacks": 547,
@@ -11929,7 +11929,7 @@
           "position": "OP",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 7,
             "attacks": 237,
@@ -11950,7 +11950,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 16,
             "attacks": 93,
@@ -12013,7 +12013,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 11,
             "attacks": 249,
@@ -12066,7 +12066,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 137,
             "attacks": 5,
@@ -12108,7 +12108,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 22,
             "attacks": 154,
@@ -12361,10 +12361,12 @@
       ]
     },
     {
-      "code": "KB",
+      "code": "KB26",
       "shortCode": "KB",
       "name": "KB",
-      "aliases": [],
+      "aliases": [
+        "KB"
+      ],
       "players": [
         {
           "id": "KB:CYS-94",
@@ -12375,7 +12377,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 51,
             "attacks": 263,
@@ -12388,6 +12390,17 @@
           }
         },
         {
+          "id": "KB26:CYS-94",
+          "code": "CYS-94",
+          "shirtNumber": 1,
+          "name": "Cha Youngseok",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:HTE-96",
           "code": "HTE-96",
           "shirtNumber": 2,
@@ -12396,7 +12409,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 2867,
             "attacks": 43,
@@ -12409,6 +12422,17 @@
           }
         },
         {
+          "id": "KB26:HTE-96",
+          "code": "HTE-96",
+          "shirtNumber": 2,
+          "name": "Hawng Taekeui",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:LHS-01",
           "code": "LHS-01",
           "shirtNumber": 3,
@@ -12417,7 +12441,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 198,
             "attacks": 1,
@@ -12430,6 +12454,17 @@
           }
         },
         {
+          "id": "KB26:SSH-00",
+          "code": "SSH-00",
+          "shirtNumber": 3,
+          "name": "Shin Seunghun",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:NWJ-02",
           "code": "NWJ-02",
           "shirtNumber": 4,
@@ -12439,6 +12474,17 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "KB26:JJW-01",
+          "code": "JJW-01",
+          "shirtNumber": 4,
+          "name": "Jang Jiwon",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
         },
         {
           "id": "KB:KDH-98",
@@ -12460,6 +12506,17 @@
             "middle": 0,
             "right": 0
           }
+        },
+        {
+          "id": "KB26:TRC-02",
+          "code": "TRC-02",
+          "shirtNumber": 5,
+          "name": "Chamath Tharusha",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": true,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "KB:PHB-04",
@@ -12491,7 +12548,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 66,
             "attacks": 329,
@@ -12512,7 +12569,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 5,
             "attacks": 43,
@@ -12525,6 +12582,17 @@
           }
         },
         {
+          "id": "KB26:HSH-98",
+          "code": "HSH-98",
+          "shirtNumber": 8,
+          "name": "Hong Sanghyeok",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:LSJ-99",
           "code": "LSJ-99",
           "shirtNumber": 9,
@@ -12533,7 +12601,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 120,
             "attacks": 584,
@@ -12546,6 +12614,17 @@
           }
         },
         {
+          "id": "KB26:NWJ-02",
+          "code": "NWJ-02",
+          "shirtNumber": 9,
+          "name": "Na Woongjin",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:NGB-94",
           "code": "NGB-94",
           "shirtNumber": 10,
@@ -12554,7 +12633,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 107,
             "attacks": 728,
@@ -12565,6 +12644,28 @@
             "middle": 146,
             "right": 4
           }
+        },
+        {
+          "id": "KB26:NGB-94",
+          "code": "NGB-94",
+          "shirtNumber": 10,
+          "name": "Na Gyeongbok",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "KB26:KHJ-95",
+          "code": "KHJ-95",
+          "shirtNumber": 11,
+          "name": "Kim Hyeongjin",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "KB:LDG-04",
@@ -12588,6 +12689,17 @@
           }
         },
         {
+          "id": "KB26:HKM-96",
+          "code": "HKM-96",
+          "shirtNumber": 12,
+          "name": "Hwang Kyeongmin",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:AVN-93",
           "code": "AVN-93",
           "shirtNumber": 13,
@@ -12596,7 +12708,7 @@
           "position": "OP",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 96,
             "attacks": 1403,
@@ -12609,6 +12721,17 @@
           }
         },
         {
+          "id": "KB26:ACH-02",
+          "code": "ACH-02",
+          "shirtNumber": 13,
+          "name": "An Changho",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:WSJ-92",
           "code": "WSJ-92",
           "shirtNumber": 15,
@@ -12617,7 +12740,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 8,
             "attacks": 84,
@@ -12630,6 +12753,17 @@
           }
         },
         {
+          "id": "KB26:WSJ-92",
+          "code": "WSJ-92",
+          "shirtNumber": 15,
+          "name": "Woo Sangjo",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:PSH-86",
           "code": "PSH-86",
           "shirtNumber": 17,
@@ -12638,7 +12772,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 29,
             "attacks": 150,
@@ -12651,6 +12785,17 @@
           }
         },
         {
+          "id": "KB26:PSH-86",
+          "code": "PSH-86",
+          "shirtNumber": 17,
+          "name": "Park Sangha",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:JHR-00",
           "code": "JHR-00",
           "shirtNumber": 18,
@@ -12658,6 +12803,28 @@
           "positionCode": 3,
           "position": "MB",
           "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "KB26:JHR-00",
+          "code": "JHR-00",
+          "shirtNumber": 18,
+          "name": "Jang Harang",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "KB26:LWB-99",
+          "code": "LWB-99",
+          "shirtNumber": 20,
+          "name": "Weber Linus",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": true,
           "isLibero": false,
           "positionBasis": "code"
         },
@@ -12681,7 +12848,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 12,
             "attacks": 80,
@@ -12694,6 +12861,17 @@
           }
         },
         {
+          "id": "KB26:LJY-03",
+          "code": "LJY-03",
+          "shirtNumber": 23,
+          "name": "Lee Junyeong",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KB:AMG-98",
           "code": "AMG-98",
           "shirtNumber": 24,
@@ -12702,7 +12880,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 0,
             "attacks": 9,
@@ -12715,6 +12893,17 @@
           }
         },
         {
+          "id": "KB26:SHH-02",
+          "code": "SHH-02",
+          "shirtNumber": 24,
+          "name": "Sung Hanhee",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
+        },
+        {
           "id": "KB:HKM-97",
           "code": "HKM-97",
           "shirtNumber": 25,
@@ -12723,7 +12912,7 @@
           "position": "OP",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 2,
             "attacks": 20,
@@ -12734,6 +12923,17 @@
             "middle": 2,
             "right": 18
           }
+        },
+        {
+          "id": "KB26:HKM-97",
+          "code": "HKM-97",
+          "shirtNumber": 25,
+          "name": "Han Kukmin",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "KB:SJY-99",
@@ -12797,7 +12997,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 70,
             "attacks": 2,
@@ -12808,6 +13008,17 @@
             "middle": 0,
             "right": 0
           }
+        },
+        {
+          "id": "KB26:JEW-02",
+          "code": "JEW-02",
+          "shirtNumber": 41,
+          "name": "Ji Eunwoo",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "KB:LHJ-07",
@@ -12829,244 +13040,6 @@
             "middle": 0,
             "right": 0
           }
-        },
-        {
-          "id": "KB:YSJ-05",
-          "code": "YSJ-05",
-          "shirtNumber": 77,
-          "name": "Yoon Seojin",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 7,
-            "attacks": 45,
-            "receptions": 58,
-            "digs": 12,
-            "quick": 0,
-            "left": 35,
-            "middle": 10,
-            "right": 0
-          }
-        }
-      ]
-    },
-    {
-      "code": "KB26",
-      "shortCode": "KB",
-      "name": "KB",
-      "aliases": [],
-      "players": [
-        {
-          "id": "KB26:CYS-94",
-          "code": "CYS-94",
-          "shirtNumber": 1,
-          "name": "Cha Youngseok",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:HTE-96",
-          "code": "HTE-96",
-          "shirtNumber": 2,
-          "name": "Hawng Taekeui",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:SSH-00",
-          "code": "SSH-00",
-          "shirtNumber": 3,
-          "name": "Shin Seunghun",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:JJW-01",
-          "code": "JJW-01",
-          "shirtNumber": 4,
-          "name": "Jang Jiwon",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "KB26:TRC-02",
-          "code": "TRC-02",
-          "shirtNumber": 5,
-          "name": "Chamath Tharusha",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": true,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:HSH-98",
-          "code": "HSH-98",
-          "shirtNumber": 8,
-          "name": "Hong Sanghyeok",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:NWJ-02",
-          "code": "NWJ-02",
-          "shirtNumber": 9,
-          "name": "Na Woongjin",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:NGB-94",
-          "code": "NGB-94",
-          "shirtNumber": 10,
-          "name": "Na Gyeongbok",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:KHJ-95",
-          "code": "KHJ-95",
-          "shirtNumber": 11,
-          "name": "Kim Hyeongjin",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:HKM-96",
-          "code": "HKM-96",
-          "shirtNumber": 12,
-          "name": "Hwang Kyeongmin",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:ACH-02",
-          "code": "ACH-02",
-          "shirtNumber": 13,
-          "name": "An Changho",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:WSJ-92",
-          "code": "WSJ-92",
-          "shirtNumber": 15,
-          "name": "Woo Sangjo",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:PSH-86",
-          "code": "PSH-86",
-          "shirtNumber": 17,
-          "name": "Park Sangha",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:JHR-00",
-          "code": "JHR-00",
-          "shirtNumber": 18,
-          "name": "Jang Harang",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:LWB-99",
-          "code": "LWB-99",
-          "shirtNumber": 20,
-          "name": "Weber Linus",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": true,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:LJY-03",
-          "code": "LJY-03",
-          "shirtNumber": 23,
-          "name": "Lee Junyeong",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:SHH-02",
-          "code": "SHH-02",
-          "shirtNumber": 24,
-          "name": "Sung Hanhee",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "KB26:HKM-97",
-          "code": "HKM-97",
-          "shirtNumber": 25,
-          "name": "Han Kukmin",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KB26:JEW-02",
-          "code": "JEW-02",
-          "shirtNumber": 41,
-          "name": "Ji Eunwoo",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
         },
         {
           "id": "KB26:LHJ-07",
@@ -13091,6 +13064,27 @@
           "positionBasis": "code"
         },
         {
+          "id": "KB:YSJ-05",
+          "code": "YSJ-05",
+          "shirtNumber": 77,
+          "name": "Yoon Seojin",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 7,
+            "attacks": 45,
+            "receptions": 58,
+            "digs": 12,
+            "quick": 0,
+            "left": 35,
+            "middle": 10,
+            "right": 0
+          }
+        },
+        {
           "id": "KB26:YSJ-05",
           "code": "YSJ-05",
           "shirtNumber": 77,
@@ -13104,10 +13098,12 @@
       ]
     },
     {
-      "code": "KEP",
+      "code": "KEP26",
       "shortCode": "KEP",
       "name": "KEPCO",
-      "aliases": [],
+      "aliases": [
+        "KEP"
+      ],
       "players": [
         {
           "id": "KEP:SJD-89",
@@ -13118,7 +13114,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 83,
             "attacks": 341,
@@ -13131,6 +13127,17 @@
           }
         },
         {
+          "id": "KEP26:SJD-89",
+          "code": "SJD-89",
+          "shirtNumber": 1,
+          "name": "Seo Jaedeok",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KEP:KJY-04",
           "code": "KJY-04",
           "shirtNumber": 2,
@@ -13139,7 +13146,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 139,
             "attacks": 6,
@@ -13152,6 +13159,17 @@
           }
         },
         {
+          "id": "KEP26:LMG-92",
+          "code": "LMG-92",
+          "shirtNumber": 2,
+          "name": "Lee Mingyu",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KEP:BHCS-03",
           "code": "BHCS-03",
           "shirtNumber": 3,
@@ -13160,7 +13178,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 29,
             "attacks": 0,
@@ -13171,6 +13189,17 @@
             "middle": 0,
             "right": 0
           }
+        },
+        {
+          "id": "KEP26:BHCS-03",
+          "code": "BHCS-03",
+          "shirtNumber": 3,
+          "name": "Bae Haechansol",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "KEP:JMS-91",
@@ -13194,6 +13223,17 @@
           }
         },
         {
+          "id": "KEP26:JMS-91",
+          "code": "JMS-91",
+          "shirtNumber": 4,
+          "name": "Jeong Minsu",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
+        },
+        {
           "id": "KEP:KGH-02",
           "code": "KGH-02",
           "shirtNumber": 5,
@@ -13215,6 +13255,17 @@
           }
         },
         {
+          "id": "KEP26:KSK-03",
+          "code": "KSK-03",
+          "shirtNumber": 5,
+          "name": "Kang Seonkyu",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
+        },
+        {
           "id": "KEP:HSW-95",
           "code": "HSW-95",
           "shirtNumber": 6,
@@ -13223,7 +13274,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 2827,
             "attacks": 41,
@@ -13236,10 +13287,32 @@
           }
         },
         {
+          "id": "KEP26:HSW-95",
+          "code": "HSW-95",
+          "shirtNumber": 6,
+          "name": "Ha Seungwoo",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KEP:SSH-01",
           "code": "SSH-01",
           "shirtNumber": 7,
           "name": "Shin Seongho",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "KEP26:USM-99",
+          "code": "USM-99",
+          "shirtNumber": 7,
+          "name": "Usman Faryad Ali",
           "positionCode": 1,
           "position": "OH",
           "isForeign": false,
@@ -13255,7 +13328,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 27,
             "attacks": 146,
@@ -13266,6 +13339,17 @@
             "middle": 9,
             "right": 1
           }
+        },
+        {
+          "id": "KEP26:PSS-02",
+          "code": "PSS-02",
+          "shirtNumber": 8,
+          "name": "Park Seungsu",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "KEP:GKH-00",
@@ -13279,6 +13363,17 @@
           "positionBasis": "code"
         },
         {
+          "id": "KEP26:JJW-93",
+          "code": "JJW-93",
+          "shirtNumber": 9,
+          "name": "Jin Jiwi",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KEP:KJH-97",
           "code": "KJH-97",
           "shirtNumber": 10,
@@ -13287,7 +13382,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 90,
             "attacks": 725,
@@ -13308,7 +13403,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 1,
             "attacks": 13,
@@ -13321,6 +13416,17 @@
           }
         },
         {
+          "id": "KEP26:BKH-07",
+          "code": "BKH-07",
+          "shirtNumber": 11,
+          "name": "Bang Kangho",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KEP:SVE-98",
           "code": "SVE-98",
           "shirtNumber": 13,
@@ -13329,7 +13435,7 @@
           "position": "OP",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 70,
             "attacks": 1473,
@@ -13342,6 +13448,17 @@
           }
         },
         {
+          "id": "KEP26:SVE-98",
+          "code": "SVE-98",
+          "shirtNumber": 13,
+          "name": "Sharone Vernon-Evans",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "KEP:ED-99",
           "code": "ED-99",
           "shirtNumber": 14,
@@ -13350,7 +13467,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 6,
             "attacks": 50,
@@ -13371,7 +13488,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 27,
             "attacks": 188,
@@ -13403,7 +13520,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 24,
             "attacks": 104,
@@ -13414,6 +13531,17 @@
             "middle": 94,
             "right": 1
           }
+        },
+        {
+          "id": "KEP26:JJS-96",
+          "code": "JJS-96",
+          "shirtNumber": 18,
+          "name": "Jeon Jinseon",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "KEP:LWG-95",
@@ -13435,7 +13563,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 3,
             "attacks": 10,
@@ -13477,7 +13605,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 52,
             "attacks": 369,
@@ -13488,178 +13616,6 @@
             "middle": 349,
             "right": 0
           }
-        },
-        {
-          "id": "KEP:KMC-04",
-          "code": "KMC-04",
-          "shirtNumber": 44,
-          "name": "Kim Mincheol",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP:YHJ-06",
-          "code": "YHJ-06",
-          "shirtNumber": 77,
-          "name": "Yoon Hajun",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 3,
-            "attacks": 77,
-            "receptions": 78,
-            "digs": 16,
-            "quick": 0,
-            "left": 66,
-            "middle": 7,
-            "right": 4
-          }
-        }
-      ]
-    },
-    {
-      "code": "KEP26",
-      "shortCode": "KEP",
-      "name": "KEPCO",
-      "aliases": [],
-      "players": [
-        {
-          "id": "KEP26:SJD-89",
-          "code": "SJD-89",
-          "shirtNumber": 1,
-          "name": "Seo Jaedeok",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP26:LMG-92",
-          "code": "LMG-92",
-          "shirtNumber": 2,
-          "name": "Lee Mingyu",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP26:BHCS-03",
-          "code": "BHCS-03",
-          "shirtNumber": 3,
-          "name": "Bae Haechansol",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP26:JMS-91",
-          "code": "JMS-91",
-          "shirtNumber": 4,
-          "name": "Jeong Minsu",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "KEP26:KSK-03",
-          "code": "KSK-03",
-          "shirtNumber": 5,
-          "name": "Kang Seonkyu",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "KEP26:HSW-95",
-          "code": "HSW-95",
-          "shirtNumber": 6,
-          "name": "Ha Seungwoo",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP26:USM-99",
-          "code": "USM-99",
-          "shirtNumber": 7,
-          "name": "Usman Faryad Ali",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP26:PSS-02",
-          "code": "PSS-02",
-          "shirtNumber": 8,
-          "name": "Park Seungsu",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP26:JJW-93",
-          "code": "JJW-93",
-          "shirtNumber": 9,
-          "name": "Jin Jiwi",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP26:BKH-07",
-          "code": "BKH-07",
-          "shirtNumber": 11,
-          "name": "Bang Kangho",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP26:SVE-98",
-          "code": "SVE-98",
-          "shirtNumber": 13,
-          "name": "Sharone Vernon-Evans",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "KEP26:JJS-96",
-          "code": "JJS-96",
-          "shirtNumber": 18,
-          "name": "Jeon Jinseon",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
         },
         {
           "id": "KEP26:SYS-86",
@@ -13682,6 +13638,38 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "KEP:KMC-04",
+          "code": "KMC-04",
+          "shirtNumber": 44,
+          "name": "Kim Mincheol",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "KEP:YHJ-06",
+          "code": "YHJ-06",
+          "shirtNumber": 77,
+          "name": "Yoon Hajun",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 3,
+            "attacks": 77,
+            "receptions": 78,
+            "digs": 16,
+            "quick": 0,
+            "left": 66,
+            "middle": 7,
+            "right": 4
+          }
         },
         {
           "id": "KEP26:YHJ-06",
@@ -13881,10 +13869,12 @@
       ]
     },
     {
-      "code": "OK",
+      "code": "OK26",
       "shortCode": "OK",
       "name": "OK",
-      "aliases": [],
+      "aliases": [
+        "OK"
+      ],
       "players": [
         {
           "id": "OK:JJH-00",
@@ -13908,6 +13898,17 @@
           }
         },
         {
+          "id": "OK26:KJH-97",
+          "code": "KJH-97",
+          "shirtNumber": 1,
+          "name": "Kim Jeongho",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:PTS-01",
           "code": "PTS-01",
           "shirtNumber": 2,
@@ -13916,7 +13917,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 36,
             "attacks": 0,
@@ -13950,6 +13951,17 @@
           }
         },
         {
+          "id": "OK26:JSH-91",
+          "code": "JSH-91",
+          "shirtNumber": 3,
+          "name": "Jeong Seonghyeon",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
+        },
+        {
           "id": "OK:KWB-97",
           "code": "KWB-97",
           "shirtNumber": 4,
@@ -13972,6 +13984,17 @@
           "positionBasis": "code"
         },
         {
+          "id": "OK26:KDH-98",
+          "code": "KDH-98",
+          "shirtNumber": 5,
+          "name": "Kim Dohoon",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
+        },
+        {
           "id": "OK:LMG-92",
           "code": "LMG-92",
           "shirtNumber": 6,
@@ -13980,7 +14003,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 3072,
             "attacks": 48,
@@ -13993,6 +14016,17 @@
           }
         },
         {
+          "id": "OK26:KDH-05",
+          "code": "KDH-05",
+          "shirtNumber": 6,
+          "name": "Kim Daehwan",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:SJH-96",
           "code": "SJH-96",
           "shirtNumber": 7,
@@ -14001,7 +14035,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 8,
             "attacks": 46,
@@ -14014,6 +14048,17 @@
           }
         },
         {
+          "id": "OK26:SJH-96",
+          "code": "SJH-96",
+          "shirtNumber": 7,
+          "name": "Shin Jangho",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:CJH-96",
           "code": "CJH-96",
           "shirtNumber": 8,
@@ -14022,7 +14067,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 50,
             "attacks": 743,
@@ -14033,6 +14078,17 @@
             "middle": 108,
             "right": 137
           }
+        },
+        {
+          "id": "OK26:CJH-96",
+          "code": "CJH-96",
+          "shirtNumber": 8,
+          "name": "Cha Jihwan",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "OK:KSK-03",
@@ -14077,6 +14133,17 @@
           }
         },
         {
+          "id": "OK26:FEYZ-01",
+          "code": "FEYZ-01",
+          "shirtNumber": 10,
+          "name": "Feyzemamdoust Mehran",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:PWB-92",
           "code": "PWB-92",
           "shirtNumber": 11,
@@ -14085,7 +14152,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 12,
             "attacks": 85,
@@ -14098,6 +14165,17 @@
           }
         },
         {
+          "id": "OK26:PWB-92",
+          "code": "PWB-92",
+          "shirtNumber": 11,
+          "name": "Park Wonbin",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:JGI-91",
           "code": "JGI-91",
           "shirtNumber": 12,
@@ -14106,7 +14184,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 106,
             "attacks": 751,
@@ -14119,15 +14197,26 @@
           }
         },
         {
+          "id": "OK26:JGI-91",
+          "code": "JGI-91",
+          "shirtNumber": 12,
+          "name": "Jeon Kwangin",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:DMT-00",
           "code": "DMT-00",
           "shirtNumber": 13,
           "name": "Dimitrov Dimitar",
           "positionCode": 2,
           "position": "OP",
-          "isForeign": false,
+          "isForeign": true,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 64,
             "attacks": 1297,
@@ -14148,7 +14237,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 56,
             "attacks": 319,
@@ -14159,6 +14248,28 @@
             "middle": 63,
             "right": 0
           }
+        },
+        {
+          "id": "OK26:SHC-92",
+          "code": "SHC-92",
+          "shirtNumber": 14,
+          "name": "Song Huichae",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "OK26:NJW-92",
+          "code": "NJW-92",
+          "shirtNumber": 15,
+          "name": "Noh Jaewook",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "OK:JSH-86",
@@ -14182,6 +14293,17 @@
           }
         },
         {
+          "id": "OK26:JSH-86",
+          "code": "JSH-86",
+          "shirtNumber": 16,
+          "name": "Jin Sangheon",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:PCS-98",
           "code": "PCS-98",
           "shirtNumber": 17,
@@ -14190,7 +14312,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 29,
             "attacks": 285,
@@ -14203,15 +14325,26 @@
           }
         },
         {
+          "id": "OK26:PCS-98",
+          "code": "PCS-98",
+          "shirtNumber": 17,
+          "name": "Park Changseong",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:TOD-94",
           "code": "TOD-94",
           "shirtNumber": 18,
           "name": "Trent O'dea",
           "positionCode": 3,
           "position": "MB",
-          "isForeign": true,
+          "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 43,
             "attacks": 246,
@@ -14232,7 +14365,7 @@
           "position": "MB",
           "isForeign": true,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 5,
             "attacks": 13,
@@ -14266,6 +14399,17 @@
           }
         },
         {
+          "id": "OK26:JST-93",
+          "code": "JST-93",
+          "shirtNumber": 19,
+          "name": "Jin Seongtae",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:PIW-03",
           "code": "PIW-03",
           "shirtNumber": 22,
@@ -14287,6 +14431,17 @@
           }
         },
         {
+          "id": "OK26:PIW-03",
+          "code": "PIW-03",
+          "shirtNumber": 22,
+          "name": "Park Inwoo",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "OK:MYM-02",
           "code": "MYM-02",
           "shirtNumber": 23,
@@ -14295,7 +14450,7 @@
           "position": "OP",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 1,
             "attacks": 35,
@@ -14316,7 +14471,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 179,
             "attacks": 2,
@@ -14327,179 +14482,6 @@
             "middle": 0,
             "right": 0
           }
-        }
-      ]
-    },
-    {
-      "code": "OK26",
-      "shortCode": "OK",
-      "name": "OK",
-      "aliases": [],
-      "players": [
-        {
-          "id": "OK26:KJH-97",
-          "code": "KJH-97",
-          "shirtNumber": 1,
-          "name": "Kim Jeongho",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:JSH-91",
-          "code": "JSH-91",
-          "shirtNumber": 3,
-          "name": "Jeong Seonghyeon",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "OK26:KDH-98",
-          "code": "KDH-98",
-          "shirtNumber": 5,
-          "name": "Kim Dohoon",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "OK26:KDH-05",
-          "code": "KDH-05",
-          "shirtNumber": 6,
-          "name": "Kim Daehwan",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:SJH-96",
-          "code": "SJH-96",
-          "shirtNumber": 7,
-          "name": "Shin Jangho",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:CJH-96",
-          "code": "CJH-96",
-          "shirtNumber": 8,
-          "name": "Cha Jihwan",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:FEYZ-01",
-          "code": "FEYZ-01",
-          "shirtNumber": 10,
-          "name": "Feyzemamdoust Mehran",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:PWB-92",
-          "code": "PWB-92",
-          "shirtNumber": 11,
-          "name": "Park Wonbin",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:JGI-91",
-          "code": "JGI-91",
-          "shirtNumber": 12,
-          "name": "Jeon Kwangin",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:SHC-92",
-          "code": "SHC-92",
-          "shirtNumber": 14,
-          "name": "Song Huichae",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:NJW-92",
-          "code": "NJW-92",
-          "shirtNumber": 15,
-          "name": "Noh Jaewook",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:JSH-86",
-          "code": "JSH-86",
-          "shirtNumber": 16,
-          "name": "Jin Sangheon",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:PCS-98",
-          "code": "PCS-98",
-          "shirtNumber": 17,
-          "name": "Park Changseong",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:JST-93",
-          "code": "JST-93",
-          "shirtNumber": 19,
-          "name": "Jin Seongtae",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "OK26:PIW-03",
-          "code": "PIW-03",
-          "shirtNumber": 22,
-          "name": "Park Inwoo",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
         },
         {
           "id": "OK26:KJH-02",
@@ -14526,10 +14508,12 @@
       ]
     },
     {
-      "code": "SAM",
+      "code": "SAM26",
       "shortCode": "SAM",
       "name": "SAMSUNG",
-      "aliases": [],
+      "aliases": [
+        "SAM"
+      ],
       "players": [
         {
           "id": "SAM:KWJ-00",
@@ -14540,7 +14524,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 66,
             "attacks": 771,
@@ -14553,6 +14537,17 @@
           }
         },
         {
+          "id": "SAM26:KWJ-00",
+          "code": "KWJ-00",
+          "shirtNumber": 1,
+          "name": "Kim Woojin",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:DSJ-96",
           "code": "DSJ-96",
           "shirtNumber": 2,
@@ -14561,7 +14556,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 1693,
             "attacks": 87,
@@ -14582,7 +14577,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 1193,
             "attacks": 24,
@@ -14593,6 +14588,17 @@
             "middle": 3,
             "right": 0
           }
+        },
+        {
+          "id": "SAM26:PJS-02",
+          "code": "PJS-02",
+          "shirtNumber": 3,
+          "name": "Park Junseo",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "SAM:JGG-89",
@@ -14616,6 +14622,17 @@
           }
         },
         {
+          "id": "SAM26:JGG-89",
+          "code": "JGG-89",
+          "shirtNumber": 4,
+          "name": "Jo Gukgi",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
+        },
+        {
           "id": "SAM:LSW-95",
           "code": "LSW-95",
           "shirtNumber": 5,
@@ -14637,6 +14654,17 @@
           }
         },
         {
+          "id": "SAM26:KSI-05",
+          "code": "KSI-05",
+          "shirtNumber": 5,
+          "name": "Kang Seungil",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
+        },
+        {
           "id": "SAM:AHY-98",
           "code": "AHY-98",
           "shirtNumber": 6,
@@ -14645,7 +14673,7 @@
           "position": "OP",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 65,
             "attacks": 1319,
@@ -14656,6 +14684,17 @@
             "middle": 34,
             "right": 1260
           }
+        },
+        {
+          "id": "SAM26:NDH-00",
+          "code": "NDH-00",
+          "shirtNumber": 6,
+          "name": "Na Duhwan",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
         },
         {
           "id": "SAM:PJY-96",
@@ -14679,6 +14718,17 @@
           }
         },
         {
+          "id": "SAM26:YGW-85",
+          "code": "YGW-85",
+          "shirtNumber": 7,
+          "name": "Yoo Gwangwoo",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:LJH-02",
           "code": "LJH-02",
           "shirtNumber": 8,
@@ -14687,7 +14737,7 @@
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 78,
             "attacks": 3,
@@ -14700,6 +14750,17 @@
           }
         },
         {
+          "id": "SAM26:LJH-02",
+          "code": "LJH-02",
+          "shirtNumber": 8,
+          "name": "Lee Jaehyun",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:HDY-93",
           "code": "HDY-93",
           "shirtNumber": 9,
@@ -14708,7 +14769,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 39,
             "attacks": 121,
@@ -14719,6 +14780,17 @@
             "middle": 21,
             "right": 2
           }
+        },
+        {
+          "id": "SAM26:HDY-93",
+          "code": "HDY-93",
+          "shirtNumber": 9,
+          "name": "Hwang Duyeon",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "SAM:NDH-00",
@@ -14742,6 +14814,17 @@
           }
         },
         {
+          "id": "SAM26:BYC-89",
+          "code": "BYC-89",
+          "shirtNumber": 10,
+          "name": "Bu Yongchan",
+          "positionCode": 0,
+          "position": "L",
+          "isForeign": false,
+          "isLibero": true,
+          "positionBasis": "libero"
+        },
+        {
           "id": "SAM:YSH-02",
           "code": "YSH-02",
           "shirtNumber": 11,
@@ -14750,7 +14833,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 9,
             "attacks": 100,
@@ -14761,6 +14844,17 @@
             "middle": 93,
             "right": 0
           }
+        },
+        {
+          "id": "SAM26:YSH-02",
+          "code": "YSH-02",
+          "shirtNumber": 11,
+          "name": "Yang Soohyun",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "SAM:LHJ-01",
@@ -14774,6 +14868,17 @@
           "positionBasis": "code"
         },
         {
+          "id": "SAM26:LYS-03",
+          "code": "LYS-03",
+          "shirtNumber": 12,
+          "name": "Lee Yoonsu",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:KJW-00",
           "code": "KJW-00",
           "shirtNumber": 13,
@@ -14782,7 +14887,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 66,
             "attacks": 254,
@@ -14795,6 +14900,17 @@
           }
         },
         {
+          "id": "SAM26:KJW-00",
+          "code": "KJW-00",
+          "shirtNumber": 13,
+          "name": "Kim Junwoo",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:LWJ-05",
           "code": "LWJ-05",
           "shirtNumber": 14,
@@ -14803,7 +14919,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 41,
             "attacks": 298,
@@ -14814,6 +14930,17 @@
             "middle": 39,
             "right": 1
           }
+        },
+        {
+          "id": "SAM26:LWJ-05",
+          "code": "LWJ-05",
+          "shirtNumber": 14,
+          "name": "Lee Woojin",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "SAM:SHJ-92",
@@ -14837,6 +14964,17 @@
           }
         },
         {
+          "id": "SAM26:SHJ-92",
+          "code": "SHJ-92",
+          "shirtNumber": 15,
+          "name": "Son Hyunjong",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:LYJ-03",
           "code": "LYJ-03",
           "shirtNumber": 16,
@@ -14845,7 +14983,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 0,
             "attacks": 14,
@@ -14858,6 +14996,17 @@
           }
         },
         {
+          "id": "SAM26:LYJ-03",
+          "code": "LYJ-03",
+          "shirtNumber": 16,
+          "name": "Lee Yoonjae",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:LYS-03",
           "code": "LYS-03",
           "shirtNumber": 17,
@@ -14866,7 +15015,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 44,
             "attacks": 312,
@@ -14879,10 +15028,32 @@
           }
         },
         {
+          "id": "SAM26:PCW-97",
+          "code": "PCW-97",
+          "shirtNumber": 17,
+          "name": "Park Chanwoong",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:KMH-03",
           "code": "KMH-03",
           "shirtNumber": 18,
           "name": "Kim Minhyuk",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "SAM26:KMH-03",
+          "code": "KMH-03",
+          "shirtNumber": 18,
+          "name": "Kim Minhyeok",
           "positionCode": 2,
           "position": "OP",
           "isForeign": false,
@@ -14898,7 +15069,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 6,
             "attacks": 37,
@@ -14911,6 +15082,17 @@
           }
         },
         {
+          "id": "SAM26:FR-97",
+          "code": "FR-97",
+          "shirtNumber": 19,
+          "name": "Roque Felipe",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:CHM-06",
           "code": "CHM-06",
           "shirtNumber": 21,
@@ -14919,7 +15101,7 @@
           "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 2,
             "attacks": 27,
@@ -14930,6 +15112,17 @@
             "middle": 1,
             "right": 21
           }
+        },
+        {
+          "id": "SAM26:CHM-06",
+          "code": "CHM-06",
+          "shirtNumber": 21,
+          "name": "Choi Hyunmin",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "SAM:PJS-02",
@@ -14951,6 +15144,28 @@
             "middle": 0,
             "right": 0
           }
+        },
+        {
+          "id": "SAM26:PTS-02",
+          "code": "PTS-02",
+          "shirtNumber": 22,
+          "name": "Park Taesung",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "SAM26:WB-01",
+          "code": "WB-01",
+          "shirtNumber": 23,
+          "name": "Bin Wang",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
         },
         {
           "id": "SAM:HHJ-95",
@@ -14982,7 +15197,7 @@
           "position": "OP",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 8,
             "attacks": 80,
@@ -14995,7 +15210,29 @@
           }
         },
         {
+          "id": "SAM26:KYH-03",
+          "code": "KYH-03",
+          "shirtNumber": 75,
+          "name": "Kim Yohan",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "SAM:SMG-93",
+          "code": "SMG-93",
+          "shirtNumber": 77,
+          "name": "Song Myeonggeun",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "SAM26:SMG-93",
           "code": "SMG-93",
           "shirtNumber": 77,
           "name": "Song Myeonggeun",
@@ -15014,7 +15251,7 @@
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 15,
             "attacks": 46,
@@ -15036,267 +15273,6 @@
           "isForeign": false,
           "isLibero": true,
           "positionBasis": "libero"
-        }
-      ]
-    },
-    {
-      "code": "SAM26",
-      "shortCode": "SAM",
-      "name": "SAMSUNG",
-      "aliases": [],
-      "players": [
-        {
-          "id": "SAM26:KWJ-00",
-          "code": "KWJ-00",
-          "shirtNumber": 1,
-          "name": "Kim Woojin",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:PJS-02",
-          "code": "PJS-02",
-          "shirtNumber": 3,
-          "name": "Park Junseo",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:JGG-89",
-          "code": "JGG-89",
-          "shirtNumber": 4,
-          "name": "Jo Gukgi",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "SAM26:KSI-05",
-          "code": "KSI-05",
-          "shirtNumber": 5,
-          "name": "Kang Seungil",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "SAM26:NDH-00",
-          "code": "NDH-00",
-          "shirtNumber": 6,
-          "name": "Na Duhwan",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "SAM26:YGW-85",
-          "code": "YGW-85",
-          "shirtNumber": 7,
-          "name": "Yoo Gwangwoo",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:LJH-02",
-          "code": "LJH-02",
-          "shirtNumber": 8,
-          "name": "Lee Jaehyun",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:HDY-93",
-          "code": "HDY-93",
-          "shirtNumber": 9,
-          "name": "Hwang Duyeon",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:BYC-89",
-          "code": "BYC-89",
-          "shirtNumber": 10,
-          "name": "Bu Yongchan",
-          "positionCode": 0,
-          "position": "L",
-          "isForeign": false,
-          "isLibero": true,
-          "positionBasis": "libero"
-        },
-        {
-          "id": "SAM26:YSH-02",
-          "code": "YSH-02",
-          "shirtNumber": 11,
-          "name": "Yang Soohyun",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:LYS-03",
-          "code": "LYS-03",
-          "shirtNumber": 12,
-          "name": "Lee Yoonsu",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:KJW-00",
-          "code": "KJW-00",
-          "shirtNumber": 13,
-          "name": "Kim Junwoo",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:LWJ-05",
-          "code": "LWJ-05",
-          "shirtNumber": 14,
-          "name": "Lee Woojin",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:SHJ-92",
-          "code": "SHJ-92",
-          "shirtNumber": 15,
-          "name": "Son Hyunjong",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:LYJ-03",
-          "code": "LYJ-03",
-          "shirtNumber": 16,
-          "name": "Lee Yoonjae",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:PCW-97",
-          "code": "PCW-97",
-          "shirtNumber": 17,
-          "name": "Park Chanwoong",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:KMH-03",
-          "code": "KMH-03",
-          "shirtNumber": 18,
-          "name": "Kim Minhyeok",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:FR-97",
-          "code": "FR-97",
-          "shirtNumber": 19,
-          "name": "Roque Felipe",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:CHM-06",
-          "code": "CHM-06",
-          "shirtNumber": 21,
-          "name": "Choi Hyunmin",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:PTS-02",
-          "code": "PTS-02",
-          "shirtNumber": 22,
-          "name": "Park Taesung",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:WB-01",
-          "code": "WB-01",
-          "shirtNumber": 23,
-          "name": "Bin Wang",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:KYH-03",
-          "code": "KYH-03",
-          "shirtNumber": 75,
-          "name": "Kim Yohan",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "SAM26:SMG-93",
-          "code": "SMG-93",
-          "shirtNumber": 77,
-          "name": "Song Myeonggeun",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
         },
         {
           "id": "SAM26:YHJ-99",
@@ -16081,21 +16057,23 @@
       ]
     },
     {
-      "code": "WOO",
+      "code": "WOO26",
       "shortCode": "WOO",
       "name": "WOORI",
-      "aliases": [],
+      "aliases": [
+        "WOO"
+      ],
       "players": [
         {
           "id": "WOO:PJW-90",
           "code": "PJW-90",
           "shirtNumber": 1,
-          "name": "Park Jinwoo",
+          "name": "Jinu",
           "positionCode": 3,
           "position": "MB",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 23,
             "attacks": 192,
@@ -16108,15 +16086,26 @@
           }
         },
         {
+          "id": "WOO26:LSM-92",
+          "code": "LSM-92",
+          "shirtNumber": 1,
+          "name": "Lee Simon",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "WOO:HTJ-04",
           "code": "HTJ-04",
           "shirtNumber": 2,
-          "name": "Han Taejun",
+          "name": "Taejun",
           "positionCode": 4,
           "position": "S",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 2875,
             "attacks": 26,
@@ -16129,10 +16118,21 @@
           }
         },
         {
+          "id": "WOO26:HTJ-04",
+          "code": "HTJ-04",
+          "shirtNumber": 2,
+          "name": "Han Taejun",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "WOO:OJS-92",
           "code": "OJS-92",
           "shirtNumber": 3,
-          "name": "Oh Jaesung",
+          "name": "Jaesung",
           "positionCode": 0,
           "position": "L",
           "isForeign": false,
@@ -16150,10 +16150,21 @@
           }
         },
         {
+          "id": "WOO26:PSU-03",
+          "code": "PSU-03",
+          "shirtNumber": 3,
+          "name": "Park Sangwoo",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "WOO:KYJ-00",
           "code": "KYJ-00",
           "shirtNumber": 5,
-          "name": "Kim Youngjun",
+          "name": "Youngjun",
           "positionCode": 0,
           "position": "L",
           "isForeign": false,
@@ -16171,406 +16182,6 @@
           }
         },
         {
-          "id": "WOO:KGI-98",
-          "code": "KGI-98",
-          "shirtNumber": 6,
-          "name": "Kim Gwangil",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "WOO:LSH-99",
-          "code": "LSH-99",
-          "shirtNumber": 7,
-          "name": "Lee Sanghyun",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 18,
-            "attacks": 222,
-            "receptions": 19,
-            "digs": 50,
-            "quick": 214,
-            "left": 5,
-            "middle": 217,
-            "right": 0
-          }
-        },
-        {
-          "id": "WOO:PJH-97",
-          "code": "PJH-97",
-          "shirtNumber": 10,
-          "name": "Park Junhyuk",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 8,
-            "attacks": 84,
-            "receptions": 7,
-            "digs": 19,
-            "quick": 81,
-            "left": 0,
-            "middle": 84,
-            "right": 0
-          }
-        },
-        {
-          "id": "WOO:HSJ-96",
-          "code": "HSJ-96",
-          "shirtNumber": 11,
-          "name": "Han Seongjeong",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 15,
-            "attacks": 95,
-            "receptions": 122,
-            "digs": 44,
-            "quick": 0,
-            "left": 88,
-            "middle": 7,
-            "right": 0
-          }
-        },
-        {
-          "id": "WOO:LYB-02",
-          "code": "LYB-02",
-          "shirtNumber": 12,
-          "name": "Lee Yubin",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 18,
-            "attacks": 0,
-            "receptions": 0,
-            "digs": 3,
-            "quick": 0,
-            "left": 0,
-            "middle": 0,
-            "right": 0
-          }
-        },
-        {
-          "id": "WOO:KDM-97",
-          "code": "KDM-97",
-          "shirtNumber": 14,
-          "name": "Kim Dongmin",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code",
-          "profile": {
-            "sets": 2,
-            "attacks": 2,
-            "receptions": 9,
-            "digs": 2,
-            "quick": 0,
-            "left": 2,
-            "middle": 0,
-            "right": 0
-          }
-        },
-        {
-          "id": "WOO:LSM-92",
-          "code": "LSM-92",
-          "shirtNumber": 15,
-          "name": "Lee Simon",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 48,
-            "attacks": 122,
-            "receptions": 208,
-            "digs": 75,
-            "quick": 0,
-            "left": 115,
-            "middle": 7,
-            "right": 0
-          }
-        },
-        {
-          "id": "WOO:KDY-96",
-          "code": "KDY-96",
-          "shirtNumber": 16,
-          "name": "Kim Dongyeong",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 2,
-            "attacks": 18,
-            "receptions": 1,
-            "digs": 10,
-            "quick": 0,
-            "left": 0,
-            "middle": 0,
-            "right": 18
-          }
-        },
-        {
-          "id": "WOO:JGH-90",
-          "code": "JGH-90",
-          "shirtNumber": 17,
-          "name": "Jo Geunho",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 4,
-            "attacks": 51,
-            "receptions": 6,
-            "digs": 17,
-            "quick": 49,
-            "left": 2,
-            "middle": 49,
-            "right": 0
-          }
-        },
-        {
-          "id": "WOO:HPL-91",
-          "code": "HPL-91",
-          "shirtNumber": 20,
-          "name": "Araujo Rafael",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": true,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 47,
-            "attacks": 1298,
-            "receptions": 34,
-            "digs": 249,
-            "quick": 0,
-            "left": 33,
-            "middle": 24,
-            "right": 1241
-          }
-        },
-        {
-          "id": "WOO:KGH-03",
-          "code": "KGH-03",
-          "shirtNumber": 20,
-          "name": "Kang Gunhui",
-          "positionCode": 2,
-          "position": "OP",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 3,
-            "attacks": 35,
-            "receptions": 1,
-            "digs": 12,
-            "quick": 0,
-            "left": 2,
-            "middle": 1,
-            "right": 32
-          }
-        },
-        {
-          "id": "WOO:HGP-04",
-          "code": "HGP-04",
-          "shirtNumber": 22,
-          "name": "Haghparast Ali",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": true,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 85,
-            "attacks": 859,
-            "receptions": 830,
-            "digs": 212,
-            "quick": 0,
-            "left": 674,
-            "middle": 177,
-            "right": 8
-          }
-        },
-        {
-          "id": "WOO:KHG-02",
-          "code": "KHG-02",
-          "shirtNumber": 23,
-          "name": "Kim Hyeonggeun",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 4,
-            "attacks": 46,
-            "receptions": 26,
-            "digs": 10,
-            "quick": 0,
-            "left": 27,
-            "middle": 3,
-            "right": 16
-          }
-        },
-        {
-          "id": "WOO:SWJ-02",
-          "code": "SWJ-02",
-          "shirtNumber": 29,
-          "name": "Seo Wonjin",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "WOO:PSU-03",
-          "code": "PSU-03",
-          "shirtNumber": 38,
-          "name": "Park Sangwoo",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "WOO:JSG-98",
-          "code": "JSG-98",
-          "shirtNumber": 61,
-          "name": "Jeong Sungkyu",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 6,
-            "attacks": 13,
-            "receptions": 12,
-            "digs": 19,
-            "quick": 0,
-            "left": 10,
-            "middle": 3,
-            "right": 0
-          }
-        },
-        {
-          "id": "WOO:LSW-93",
-          "code": "LSW-93",
-          "shirtNumber": 62,
-          "name": "Lee Seungwon",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 290,
-            "attacks": 3,
-            "receptions": 1,
-            "digs": 25,
-            "quick": 0,
-            "left": 3,
-            "middle": 0,
-            "right": 0
-          }
-        },
-        {
-          "id": "WOO:SYM-04",
-          "code": "SYM-04",
-          "shirtNumber": 77,
-          "name": "Youmin",
-          "positionCode": 3,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "WOO:KJH-99",
-          "code": "KJH-99",
-          "shirtNumber": 99,
-          "name": "Kim Jihan",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 87,
-            "attacks": 600,
-            "receptions": 634,
-            "digs": 140,
-            "quick": 0,
-            "left": 520,
-            "middle": 74,
-            "right": 6
-          }
-        }
-      ]
-    },
-    {
-      "code": "WOO26",
-      "shortCode": "WOO",
-      "name": "WOORI",
-      "aliases": [],
-      "players": [
-        {
-          "id": "WOO26:LSM-92",
-          "code": "LSM-92",
-          "shirtNumber": 1,
-          "name": "Lee Simon",
-          "positionCode": 1,
-          "position": "OH",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "WOO26:HTJ-04",
-          "code": "HTJ-04",
-          "shirtNumber": 2,
-          "name": "Han Taejun",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
-          "id": "WOO26:PSU-03",
-          "code": "PSU-03",
-          "shirtNumber": 3,
-          "name": "Park Sangwoo",
-          "positionCode": 4,
-          "position": "S",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "code"
-        },
-        {
           "id": "WOO26:OJS-92",
           "code": "OJS-92",
           "shirtNumber": 5,
@@ -16582,6 +16193,17 @@
           "positionBasis": "libero"
         },
         {
+          "id": "WOO:KGI-98",
+          "code": "KGI-98",
+          "shirtNumber": 6,
+          "name": "Kim Gwangil",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
           "id": "WOO26:LSW-93",
           "code": "LSW-93",
           "shirtNumber": 6,
@@ -16591,6 +16213,27 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "WOO:LSH-99",
+          "code": "LSH-99",
+          "shirtNumber": 7,
+          "name": "Sanghyun",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 18,
+            "attacks": 222,
+            "receptions": 19,
+            "digs": 50,
+            "quick": 214,
+            "left": 5,
+            "middle": 217,
+            "right": 0
+          }
         },
         {
           "id": "WOO26:PJW-90",
@@ -16615,6 +16258,27 @@
           "positionBasis": "libero"
         },
         {
+          "id": "WOO:PJH-97",
+          "code": "PJH-97",
+          "shirtNumber": 10,
+          "name": "Park Junhyuk",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 8,
+            "attacks": 84,
+            "receptions": 7,
+            "digs": 19,
+            "quick": 81,
+            "left": 0,
+            "middle": 84,
+            "right": 0
+          }
+        },
+        {
           "id": "WOO26:PJH-97",
           "code": "PJH-97",
           "shirtNumber": 10,
@@ -16624,6 +16288,27 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "WOO:HSJ-96",
+          "code": "HSJ-96",
+          "shirtNumber": 11,
+          "name": "Han Seongjeong",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 15,
+            "attacks": 95,
+            "receptions": 122,
+            "digs": 44,
+            "quick": 0,
+            "left": 88,
+            "middle": 7,
+            "right": 0
+          }
         },
         {
           "id": "WOO26:HSJ-96",
@@ -16637,6 +16322,27 @@
           "positionBasis": "code"
         },
         {
+          "id": "WOO:LYB-02",
+          "code": "LYB-02",
+          "shirtNumber": 12,
+          "name": "Lee Yubin",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 18,
+            "attacks": 0,
+            "receptions": 0,
+            "digs": 3,
+            "quick": 0,
+            "left": 0,
+            "middle": 0,
+            "right": 0
+          }
+        },
+        {
           "id": "WOO26:LYB-02",
           "code": "LYB-02",
           "shirtNumber": 12,
@@ -16646,6 +16352,27 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "WOO:KDM-97",
+          "code": "KDM-97",
+          "shirtNumber": 14,
+          "name": "Kim Dongmin",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 2,
+            "attacks": 2,
+            "receptions": 9,
+            "digs": 2,
+            "quick": 0,
+            "left": 2,
+            "middle": 0,
+            "right": 0
+          }
         },
         {
           "id": "WOO26:KDM-97",
@@ -16659,6 +16386,48 @@
           "positionBasis": "code"
         },
         {
+          "id": "WOO:LSM-92",
+          "code": "LSM-92",
+          "shirtNumber": 15,
+          "name": "Simon",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 48,
+            "attacks": 122,
+            "receptions": 208,
+            "digs": 75,
+            "quick": 0,
+            "left": 115,
+            "middle": 7,
+            "right": 0
+          }
+        },
+        {
+          "id": "WOO:KDY-96",
+          "code": "KDY-96",
+          "shirtNumber": 16,
+          "name": "Dongyeong",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 2,
+            "attacks": 18,
+            "receptions": 1,
+            "digs": 10,
+            "quick": 0,
+            "left": 0,
+            "middle": 0,
+            "right": 18
+          }
+        },
+        {
           "id": "WOO26:KDY-96",
           "code": "KDY-96",
           "shirtNumber": 16,
@@ -16668,6 +16437,27 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "WOO:JGH-90",
+          "code": "JGH-90",
+          "shirtNumber": 17,
+          "name": "Jo Geunho",
+          "positionCode": 3,
+          "position": "MB",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 4,
+            "attacks": 51,
+            "receptions": 6,
+            "digs": 17,
+            "quick": 49,
+            "left": 2,
+            "middle": 49,
+            "right": 0
+          }
         },
         {
           "id": "WOO26:JGH-90",
@@ -16681,6 +16471,48 @@
           "positionBasis": "code"
         },
         {
+          "id": "WOO:HPL-91",
+          "code": "HPL-91",
+          "shirtNumber": 20,
+          "name": "Araujo",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 47,
+            "attacks": 1298,
+            "receptions": 34,
+            "digs": 249,
+            "quick": 0,
+            "left": 33,
+            "middle": 24,
+            "right": 1241
+          }
+        },
+        {
+          "id": "WOO:KGH-03",
+          "code": "KGH-03",
+          "shirtNumber": 20,
+          "name": "Kang Gunhui",
+          "positionCode": 2,
+          "position": "OP",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 3,
+            "attacks": 35,
+            "receptions": 1,
+            "digs": 12,
+            "quick": 0,
+            "left": 2,
+            "middle": 1,
+            "right": 32
+          }
+        },
+        {
           "id": "WOO26:HPL-91",
           "code": "HPL-91",
           "shirtNumber": 20,
@@ -16690,6 +16522,27 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "WOO:HGP-04",
+          "code": "HGP-04",
+          "shirtNumber": 22,
+          "name": "Ali",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 85,
+            "attacks": 859,
+            "receptions": 830,
+            "digs": 212,
+            "quick": 0,
+            "left": 674,
+            "middle": 177,
+            "right": 8
+          }
         },
         {
           "id": "WOO26:MAT-01",
@@ -16703,12 +16556,44 @@
           "positionBasis": "code"
         },
         {
+          "id": "WOO:KHG-02",
+          "code": "KHG-02",
+          "shirtNumber": 23,
+          "name": "Kim Hyeonggeun",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 4,
+            "attacks": 46,
+            "receptions": 26,
+            "digs": 10,
+            "quick": 0,
+            "left": 27,
+            "middle": 3,
+            "right": 16
+          }
+        },
+        {
           "id": "WOO26:KHG-02",
           "code": "KHG-02",
           "shirtNumber": 23,
           "name": "Kim Hyunggeun",
           "positionCode": 1,
           "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "WOO:SWJ-02",
+          "code": "SWJ-02",
+          "shirtNumber": 29,
+          "name": "Seo Wonjin",
+          "positionCode": 3,
+          "position": "MB",
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
@@ -16725,12 +16610,76 @@
           "positionBasis": "code"
         },
         {
+          "id": "WOO:PSU-03",
+          "code": "PSU-03",
+          "shirtNumber": 38,
+          "name": "Park Sangwoo",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "WOO:JSG-98",
+          "code": "JSG-98",
+          "shirtNumber": 61,
+          "name": "Seonggu",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 6,
+            "attacks": 13,
+            "receptions": 12,
+            "digs": 19,
+            "quick": 0,
+            "left": 10,
+            "middle": 3,
+            "right": 0
+          }
+        },
+        {
           "id": "WOO26:JSG-98",
           "code": "JSG-98",
           "shirtNumber": 61,
           "name": "Jeong Seonggyu",
           "positionCode": 1,
           "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code"
+        },
+        {
+          "id": "WOO:LSW-93",
+          "code": "LSW-93",
+          "shirtNumber": 62,
+          "name": "Lee Seungwon",
+          "positionCode": 4,
+          "position": "S",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 290,
+            "attacks": 3,
+            "receptions": 1,
+            "digs": 25,
+            "quick": 0,
+            "left": 3,
+            "middle": 0,
+            "right": 0
+          }
+        },
+        {
+          "id": "WOO:SYM-04",
+          "code": "SYM-04",
+          "shirtNumber": 77,
+          "name": "Youmin",
+          "positionCode": 3,
+          "position": "MB",
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
@@ -16745,6 +16694,27 @@
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
+        },
+        {
+          "id": "WOO:KJH-99",
+          "code": "KJH-99",
+          "shirtNumber": 99,
+          "name": "Jihan",
+          "positionCode": 1,
+          "position": "OH",
+          "isForeign": false,
+          "isLibero": false,
+          "positionBasis": "code",
+          "profile": {
+            "sets": 87,
+            "attacks": 600,
+            "receptions": 634,
+            "digs": 140,
+            "quick": 0,
+            "left": 520,
+            "middle": 74,
+            "right": 6
+          }
         }
       ]
     }
