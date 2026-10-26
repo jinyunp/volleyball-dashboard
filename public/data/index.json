@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-26T05:41:15.745Z",
+  "generatedAt": "2026-10-26T05:48:39.998Z",
   "competitions": [
     {
       "id": "c_1fMXm7YQln",
@@ -168,16 +168,8 @@
         "20260317-SAM-WOO",
         "20260318-KEP-KB",
         "20260319-HYUN-KAL",
-        "20260325-KB-WOO",
-        "20260327-HYUN-WOO",
-        "20260330-HYUN-WOO",
-        "20260402-HYUN-KAL",
         "20260402-OK-KB",
         "20260403-SAM-OK",
-        "20260404-HYUN-KAL",
-        "20260406-HYUN-KAL",
-        "20260408-HYUN-KAL",
-        "20260410-HYUN-KAL",
         "20260503-HYUN-KB",
         "20260603-KAL-WOO",
         "20260702-KAL-KEP",
@@ -8111,278 +8103,6 @@
       "warnings": []
     },
     {
-      "id": "20260325-KB-WOO",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "SPO_01_KB vs WOORI.vsm",
-      "date": "2026-03-25T10:00:00.000Z",
-      "home": {
-        "code": "KB",
-        "shortCode": "KB",
-        "name": "KB"
-      },
-      "away": {
-        "code": "WOO",
-        "shortCode": "WOO",
-        "name": "WOORI"
-      },
-      "setScores": [
-        [
-          20,
-          25
-        ],
-        [
-          18,
-          25
-        ],
-        [
-          18,
-          25
-        ]
-      ],
-      "setsWon": [
-        0,
-        3
-      ],
-      "result": "away",
-      "summary": {
-        "home": {
-          "totalPoints": 56,
-          "attackKillPct": 40,
-          "attackPoints": 24,
-          "blockPoints": 4,
-          "servePoints": 1,
-          "opponentErrors": 27,
-          "digSuccess": 21,
-          "receptionPositive": 24,
-          "setAssists": 23,
-          "errors": 22
-        },
-        "away": {
-          "totalPoints": 75,
-          "attackKillPct": 61.8,
-          "attackPoints": 42,
-          "blockPoints": 4,
-          "servePoints": 7,
-          "opponentErrors": 22,
-          "digSuccess": 23,
-          "receptionPositive": 23,
-          "setAssists": 41,
-          "errors": 27
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260327-HYUN-WOO",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "PO_01_HYUNDAI vs WOORI.vsm",
-      "date": "2026-03-27T10:00:00.000Z",
-      "home": {
-        "code": "HYUN",
-        "shortCode": "HYU",
-        "name": "HYUNDAI"
-      },
-      "away": {
-        "code": "WOO",
-        "shortCode": "WOO",
-        "name": "WOORI"
-      },
-      "setScores": [
-        [
-          23,
-          25
-        ],
-        [
-          21,
-          25
-        ],
-        [
-          25,
-          18
-        ],
-        [
-          25,
-          22
-        ],
-        [
-          15,
-          13
-        ]
-      ],
-      "setsWon": [
-        3,
-        2
-      ],
-      "result": "home",
-      "summary": {
-        "home": {
-          "totalPoints": 109,
-          "attackKillPct": 57.1,
-          "attackPoints": 56,
-          "blockPoints": 13,
-          "servePoints": 6,
-          "opponentErrors": 34,
-          "digSuccess": 33,
-          "receptionPositive": 45,
-          "setAssists": 53,
-          "errors": 25
-        },
-        "away": {
-          "totalPoints": 103,
-          "attackKillPct": 49.6,
-          "attackPoints": 61,
-          "blockPoints": 9,
-          "servePoints": 8,
-          "opponentErrors": 25,
-          "digSuccess": 32,
-          "receptionPositive": 48,
-          "setAssists": 59,
-          "errors": 34
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260330-HYUN-WOO",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "PO_02_HYUNDAI vs WOORI.vsm",
-      "date": "2026-03-30T10:00:00.000Z",
-      "home": {
-        "code": "HYUN",
-        "shortCode": "HYU",
-        "name": "HYUNDAI"
-      },
-      "away": {
-        "code": "WOO",
-        "shortCode": "WOO",
-        "name": "WOORI"
-      },
-      "setScores": [
-        [
-          22,
-          25
-        ],
-        [
-          22,
-          25
-        ],
-        [
-          25,
-          18
-        ],
-        [
-          41,
-          39
-        ],
-        [
-          15,
-          12
-        ]
-      ],
-      "setsWon": [
-        3,
-        2
-      ],
-      "result": "home",
-      "summary": {
-        "home": {
-          "totalPoints": 125,
-          "attackKillPct": 54.8,
-          "attackPoints": 74,
-          "blockPoints": 12,
-          "servePoints": 11,
-          "opponentErrors": 28,
-          "digSuccess": 47,
-          "receptionPositive": 54,
-          "setAssists": 72,
-          "errors": 35
-        },
-        "away": {
-          "totalPoints": 119,
-          "attackKillPct": 45.8,
-          "attackPoints": 60,
-          "blockPoints": 17,
-          "servePoints": 7,
-          "opponentErrors": 35,
-          "digSuccess": 38,
-          "receptionPositive": 43,
-          "setAssists": 59,
-          "errors": 28
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260402-HYUN-KAL",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "CH_01_HYUNDAI vs KAL.vsm",
-      "date": "2026-04-02T10:00:00.000Z",
-      "home": {
-        "code": "HYUN",
-        "shortCode": "HYU",
-        "name": "HYUNDAI"
-      },
-      "away": {
-        "code": "KAL",
-        "shortCode": "KAL",
-        "name": "KOREAN AIR"
-      },
-      "setScores": [
-        [
-          19,
-          25
-        ],
-        [
-          25,
-          19
-        ],
-        [
-          25,
-          23
-        ],
-        [
-          20,
-          25
-        ],
-        [
-          11,
-          15
-        ]
-      ],
-      "setsWon": [
-        2,
-        3
-      ],
-      "result": "away",
-      "summary": {
-        "home": {
-          "totalPoints": 100,
-          "attackKillPct": 47.7,
-          "attackPoints": 53,
-          "blockPoints": 9,
-          "servePoints": 4,
-          "opponentErrors": 34,
-          "digSuccess": 41,
-          "receptionPositive": 39,
-          "setAssists": 50,
-          "errors": 33
-        },
-        "away": {
-          "totalPoints": 107,
-          "attackKillPct": 55,
-          "attackPoints": 61,
-          "blockPoints": 9,
-          "servePoints": 4,
-          "opponentErrors": 33,
-          "digSuccess": 29,
-          "receptionPositive": 44,
-          "setAssists": 59,
-          "errors": 34
-        }
-      },
-      "warnings": []
-    },
-    {
       "id": "20260402-OK-KB",
       "competitionId": "c_1ON5j7fgXl",
       "fileName": "5R_07_OK vs KB.vsm",
@@ -8514,266 +8234,6 @@
           "receptionPositive": 53,
           "setAssists": 69,
           "errors": 30
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260404-HYUN-KAL",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "CH_02_HYUNDAI vs KAL.vsm",
-      "date": "2026-04-04T04:23:50.070Z",
-      "home": {
-        "code": "HYUN",
-        "shortCode": "HYU",
-        "name": "HYUNDAI"
-      },
-      "away": {
-        "code": "KAL",
-        "shortCode": "KAL",
-        "name": "KOREAN AIR"
-      },
-      "setScores": [
-        [
-          23,
-          25
-        ],
-        [
-          18,
-          25
-        ],
-        [
-          26,
-          24
-        ],
-        [
-          25,
-          18
-        ],
-        [
-          16,
-          18
-        ]
-      ],
-      "setsWon": [
-        2,
-        3
-      ],
-      "result": "away",
-      "summary": {
-        "home": {
-          "totalPoints": 108,
-          "attackKillPct": 46.9,
-          "attackPoints": 61,
-          "blockPoints": 10,
-          "servePoints": 3,
-          "opponentErrors": 34,
-          "digSuccess": 40,
-          "receptionPositive": 57,
-          "setAssists": 58,
-          "errors": 34
-        },
-        "away": {
-          "totalPoints": 110,
-          "attackKillPct": 49.6,
-          "attackPoints": 63,
-          "blockPoints": 9,
-          "servePoints": 4,
-          "opponentErrors": 34,
-          "digSuccess": 46,
-          "receptionPositive": 39,
-          "setAssists": 58,
-          "errors": 34
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260406-HYUN-KAL",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "CH_03_HYUNDAI vs KAL.vsm",
-      "date": "2026-04-06T10:00:00.000Z",
-      "home": {
-        "code": "HYUN",
-        "shortCode": "HYU",
-        "name": "HYUNDAI"
-      },
-      "away": {
-        "code": "KAL",
-        "shortCode": "KAL",
-        "name": "KOREAN AIR"
-      },
-      "setScores": [
-        [
-          25,
-          16
-        ],
-        [
-          25,
-          23
-        ],
-        [
-          26,
-          24
-        ]
-      ],
-      "setsWon": [
-        3,
-        0
-      ],
-      "result": "home",
-      "summary": {
-        "home": {
-          "totalPoints": 76,
-          "attackKillPct": 65.4,
-          "attackPoints": 51,
-          "blockPoints": 5,
-          "servePoints": 5,
-          "opponentErrors": 15,
-          "digSuccess": 25,
-          "receptionPositive": 28,
-          "setAssists": 50,
-          "errors": 11
-        },
-        "away": {
-          "totalPoints": 63,
-          "attackKillPct": 57.9,
-          "attackPoints": 44,
-          "blockPoints": 5,
-          "servePoints": 3,
-          "opponentErrors": 11,
-          "digSuccess": 19,
-          "receptionPositive": 27,
-          "setAssists": 44,
-          "errors": 15
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260408-HYUN-KAL",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "CH_04_HYUNDAI vs KAL.vsm",
-      "date": "2026-04-08T10:00:00.000Z",
-      "home": {
-        "code": "HYUN",
-        "shortCode": "HYU",
-        "name": "HYUNDAI"
-      },
-      "away": {
-        "code": "KAL",
-        "shortCode": "KAL",
-        "name": "KOREAN AIR"
-      },
-      "setScores": [
-        [
-          25,
-          23
-        ],
-        [
-          25,
-          23
-        ],
-        [
-          31,
-          29
-        ]
-      ],
-      "setsWon": [
-        3,
-        0
-      ],
-      "result": "home",
-      "summary": {
-        "home": {
-          "totalPoints": 81,
-          "attackKillPct": 51.2,
-          "attackPoints": 44,
-          "blockPoints": 12,
-          "servePoints": 1,
-          "opponentErrors": 24,
-          "digSuccess": 34,
-          "receptionPositive": 32,
-          "setAssists": 43,
-          "errors": 18
-        },
-        "away": {
-          "totalPoints": 75,
-          "attackKillPct": 50,
-          "attackPoints": 46,
-          "blockPoints": 8,
-          "servePoints": 3,
-          "opponentErrors": 18,
-          "digSuccess": 23,
-          "receptionPositive": 34,
-          "setAssists": 45,
-          "errors": 24
-        }
-      },
-      "warnings": []
-    },
-    {
-      "id": "20260410-HYUN-KAL",
-      "competitionId": "c_1ON5j7fgXl",
-      "fileName": "CH_05_HYUNDAI vs KAL.vsm",
-      "date": "2026-04-10T10:00:00.000Z",
-      "home": {
-        "code": "HYUN",
-        "shortCode": "HYU",
-        "name": "HYUNDAI"
-      },
-      "away": {
-        "code": "KAL",
-        "shortCode": "KAL",
-        "name": "KOREAN AIR"
-      },
-      "setScores": [
-        [
-          18,
-          25
-        ],
-        [
-          21,
-          25
-        ],
-        [
-          25,
-          19
-        ],
-        [
-          23,
-          25
-        ]
-      ],
-      "setsWon": [
-        1,
-        3
-      ],
-      "result": "away",
-      "summary": {
-        "home": {
-          "totalPoints": 87,
-          "attackKillPct": 44.3,
-          "attackPoints": 43,
-          "blockPoints": 12,
-          "servePoints": 5,
-          "opponentErrors": 27,
-          "digSuccess": 26,
-          "receptionPositive": 47,
-          "setAssists": 40,
-          "errors": 31
-        },
-        "away": {
-          "totalPoints": 94,
-          "attackKillPct": 51.6,
-          "attackPoints": 49,
-          "blockPoints": 10,
-          "servePoints": 4,
-          "opponentErrors": 31,
-          "digSuccess": 35,
-          "receptionPositive": 40,
-          "setAssists": 49,
-          "errors": 27
         }
       },
       "warnings": []
@@ -11348,13 +10808,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 2273,
-            "attacks": 23,
-            "receptions": 4,
-            "digs": 226,
+            "sets": 1818,
+            "attacks": 20,
+            "receptions": 2,
+            "digs": 175,
             "quick": 0,
-            "left": 16,
-            "middle": 6,
+            "left": 14,
+            "middle": 5,
             "right": 1
           }
         },
@@ -11369,10 +10829,10 @@
           "isLibero": true,
           "positionBasis": "libero",
           "profile": {
-            "sets": 91,
+            "sets": 77,
             "attacks": 0,
-            "receptions": 643,
-            "digs": 410,
+            "receptions": 522,
+            "digs": 310,
             "quick": 0,
             "left": 0,
             "middle": 0,
@@ -11390,14 +10850,14 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 173,
-            "attacks": 1084,
-            "receptions": 1007,
-            "digs": 245,
+            "sets": 142,
+            "attacks": 863,
+            "receptions": 823,
+            "digs": 197,
             "quick": 0,
-            "left": 853,
-            "middle": 176,
-            "right": 55
+            "left": 665,
+            "middle": 150,
+            "right": 48
           }
         },
         {
@@ -11432,13 +10892,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 21,
-            "attacks": 187,
-            "receptions": 28,
-            "digs": 57,
-            "quick": 182,
+            "sets": 14,
+            "attacks": 127,
+            "receptions": 25,
+            "digs": 43,
+            "quick": 122,
             "left": 5,
-            "middle": 182,
+            "middle": 122,
             "right": 0
           }
         },
@@ -11453,13 +10913,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 45,
-            "attacks": 255,
-            "receptions": 37,
-            "digs": 58,
-            "quick": 228,
-            "left": 19,
-            "middle": 236,
+            "sets": 39,
+            "attacks": 229,
+            "receptions": 36,
+            "digs": 54,
+            "quick": 205,
+            "left": 16,
+            "middle": 213,
             "right": 0
           }
         },
@@ -11474,13 +10934,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 28,
-            "attacks": 348,
-            "receptions": 44,
-            "digs": 69,
-            "quick": 215,
-            "left": 19,
-            "middle": 227,
+            "sets": 26,
+            "attacks": 309,
+            "receptions": 31,
+            "digs": 61,
+            "quick": 177,
+            "left": 18,
+            "middle": 189,
             "right": 102
           }
         },
@@ -11495,14 +10955,14 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 109,
-            "attacks": 1482,
-            "receptions": 548,
-            "digs": 242,
+            "sets": 88,
+            "attacks": 1209,
+            "receptions": 485,
+            "digs": 189,
             "quick": 0,
-            "left": 1050,
-            "middle": 219,
-            "right": 213
+            "left": 856,
+            "middle": 181,
+            "right": 172
           }
         },
         {
@@ -11517,12 +10977,12 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 5,
-            "attacks": 66,
+            "attacks": 64,
             "receptions": 27,
-            "digs": 10,
+            "digs": 9,
             "quick": 0,
-            "left": 55,
-            "middle": 10,
+            "left": 54,
+            "middle": 9,
             "right": 1
           }
         },
@@ -11537,13 +10997,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 1253,
-            "attacks": 4,
-            "receptions": 6,
-            "digs": 124,
+            "sets": 1088,
+            "attacks": 3,
+            "receptions": 5,
+            "digs": 115,
             "quick": 0,
             "left": 3,
-            "middle": 1,
+            "middle": 0,
             "right": 0
           }
         },
@@ -11558,14 +11018,14 @@
           "isLibero": false,
           "positionBasis": "code",
           "profile": {
-            "sets": 2,
-            "attacks": 6,
+            "sets": 0,
+            "attacks": 5,
             "receptions": 0,
             "digs": 1,
             "quick": 4,
             "left": 1,
             "middle": 4,
-            "right": 1
+            "right": 0
           }
         },
         {
@@ -11579,14 +11039,14 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 9,
-            "attacks": 85,
-            "receptions": 48,
-            "digs": 23,
+            "sets": 8,
+            "attacks": 68,
+            "receptions": 37,
+            "digs": 16,
             "quick": 0,
-            "left": 30,
+            "left": 27,
             "middle": 5,
-            "right": 50
+            "right": 36
           }
         },
         {
@@ -11602,8 +11062,8 @@
           "profile": {
             "sets": 13,
             "attacks": 0,
-            "receptions": 32,
-            "digs": 85,
+            "receptions": 31,
+            "digs": 82,
             "quick": 0,
             "left": 0,
             "middle": 0,
@@ -11621,14 +11081,14 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 118,
-            "attacks": 667,
-            "receptions": 595,
-            "digs": 274,
+            "sets": 95,
+            "attacks": 575,
+            "receptions": 468,
+            "digs": 229,
             "quick": 0,
-            "left": 14,
-            "middle": 21,
-            "right": 632
+            "left": 12,
+            "middle": 19,
+            "right": 544
           }
         },
         {
@@ -11674,10 +11134,10 @@
           "isLibero": false,
           "positionBasis": "code",
           "profile": {
-            "sets": 5,
+            "sets": 4,
             "attacks": 0,
             "receptions": 0,
-            "digs": 15,
+            "digs": 12,
             "quick": 0,
             "left": 0,
             "middle": 0,
@@ -11711,15 +11171,15 @@
           "shirtNumber": 67,
           "name": "Jang Ahsung",
           "positionCode": 1,
-          "position": "L",
+          "position": "OH",
           "isForeign": false,
           "isLibero": false,
-          "positionBasis": "plays",
+          "positionBasis": "code",
           "profile": {
             "sets": 6,
             "attacks": 2,
-            "receptions": 36,
-            "digs": 5,
+            "receptions": 20,
+            "digs": 4,
             "quick": 0,
             "left": 1,
             "middle": 0,
@@ -12156,13 +11616,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 21,
-            "attacks": 230,
-            "receptions": 11,
-            "digs": 69,
-            "quick": 204,
+            "sets": 20,
+            "attacks": 210,
+            "receptions": 9,
+            "digs": 62,
+            "quick": 184,
             "left": 17,
-            "middle": 213,
+            "middle": 193,
             "right": 0
           }
         },
@@ -12177,13 +11637,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 2837,
-            "attacks": 43,
-            "receptions": 7,
-            "digs": 262,
+            "sets": 2428,
+            "attacks": 37,
+            "receptions": 5,
+            "digs": 232,
             "quick": 0,
-            "left": 29,
-            "middle": 13,
+            "left": 24,
+            "middle": 12,
             "right": 1
           }
         },
@@ -12240,10 +11700,10 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 401,
+            "sets": 389,
             "attacks": 1,
             "receptions": 1,
-            "digs": 39,
+            "digs": 38,
             "quick": 0,
             "left": 1,
             "middle": 0,
@@ -12282,14 +11742,14 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 16,
-            "attacks": 130,
-            "receptions": 140,
-            "digs": 34,
+            "sets": 15,
+            "attacks": 126,
+            "receptions": 136,
+            "digs": 33,
             "quick": 0,
-            "left": 97,
+            "left": 94,
             "middle": 32,
-            "right": 1
+            "right": 0
           }
         },
         {
@@ -12324,13 +11784,13 @@
           "isLibero": true,
           "positionBasis": "libero",
           "profile": {
-            "sets": 15,
-            "attacks": 26,
-            "receptions": 103,
-            "digs": 39,
-            "quick": 1,
+            "sets": 13,
+            "attacks": 25,
+            "receptions": 64,
+            "digs": 16,
+            "quick": 0,
             "left": 22,
-            "middle": 4,
+            "middle": 3,
             "right": 0
           }
         },
@@ -12345,13 +11805,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 123,
-            "attacks": 750,
-            "receptions": 654,
-            "digs": 262,
-            "quick": 1,
-            "left": 606,
-            "middle": 143,
+            "sets": 102,
+            "attacks": 629,
+            "receptions": 529,
+            "digs": 217,
+            "quick": 0,
+            "left": 502,
+            "middle": 126,
             "right": 1
           }
         },
@@ -12450,13 +11910,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 133,
-            "attacks": 625,
-            "receptions": 800,
-            "digs": 266,
+            "sets": 116,
+            "attacks": 547,
+            "receptions": 706,
+            "digs": 231,
             "quick": 0,
-            "left": 426,
-            "middle": 163,
+            "left": 363,
+            "middle": 148,
             "right": 36
           }
         },
@@ -12471,14 +11931,14 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 15,
-            "attacks": 381,
-            "receptions": 9,
-            "digs": 77,
+            "sets": 7,
+            "attacks": 237,
+            "receptions": 4,
+            "digs": 46,
             "quick": 0,
             "left": 3,
             "middle": 6,
-            "right": 372
+            "right": 228
           }
         },
         {
@@ -12493,12 +11953,12 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 16,
-            "attacks": 94,
+            "attacks": 93,
             "receptions": 9,
-            "digs": 35,
+            "digs": 32,
             "quick": 88,
             "left": 3,
-            "middle": 91,
+            "middle": 90,
             "right": 0
           }
         },
@@ -12534,10 +11994,10 @@
           "isLibero": true,
           "positionBasis": "libero",
           "profile": {
-            "sets": 71,
+            "sets": 54,
             "attacks": 0,
-            "receptions": 417,
-            "digs": 132,
+            "receptions": 346,
+            "digs": 106,
             "quick": 0,
             "left": 0,
             "middle": 0,
@@ -12555,13 +12015,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 17,
-            "attacks": 276,
-            "receptions": 25,
-            "digs": 69,
-            "quick": 265,
-            "left": 7,
-            "middle": 269,
+            "sets": 11,
+            "attacks": 249,
+            "receptions": 20,
+            "digs": 63,
+            "quick": 240,
+            "left": 6,
+            "middle": 243,
             "right": 0
           }
         },
@@ -12608,10 +12068,10 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 138,
+            "sets": 137,
             "attacks": 5,
             "receptions": 1,
-            "digs": 18,
+            "digs": 17,
             "quick": 0,
             "left": 4,
             "middle": 1,
@@ -12650,13 +12110,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 23,
-            "attacks": 173,
-            "receptions": 152,
-            "digs": 47,
+            "sets": 22,
+            "attacks": 154,
+            "receptions": 138,
+            "digs": 45,
             "quick": 0,
-            "left": 108,
-            "middle": 40,
+            "left": 92,
+            "middle": 37,
             "right": 25
           }
         },
@@ -12678,27 +12138,6 @@
             "quick": 0,
             "left": 0,
             "middle": 0,
-            "right": 2
-          }
-        },
-        {
-          "id": "KAL:JOS-97",
-          "code": "JOS-97",
-          "shirtNumber": 99,
-          "name": "Masso Jose",
-          "positionCode": 2,
-          "position": "MB",
-          "isForeign": false,
-          "isLibero": false,
-          "positionBasis": "plays",
-          "profile": {
-            "sets": 5,
-            "attacks": 80,
-            "receptions": 8,
-            "digs": 5,
-            "quick": 72,
-            "left": 2,
-            "middle": 76,
             "right": 2
           }
         }
@@ -12938,13 +12377,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 52,
-            "attacks": 266,
+            "sets": 51,
+            "attacks": 263,
             "receptions": 32,
-            "digs": 102,
-            "quick": 254,
+            "digs": 100,
+            "quick": 251,
             "left": 7,
-            "middle": 259,
+            "middle": 256,
             "right": 0
           }
         },
@@ -12959,10 +12398,10 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 2922,
+            "sets": 2867,
             "attacks": 43,
             "receptions": 9,
-            "digs": 323,
+            "digs": 318,
             "quick": 0,
             "left": 28,
             "middle": 14,
@@ -13012,10 +12451,10 @@
           "isLibero": true,
           "positionBasis": "libero",
           "profile": {
-            "sets": 125,
+            "sets": 124,
             "attacks": 0,
-            "receptions": 715,
-            "digs": 249,
+            "receptions": 696,
+            "digs": 243,
             "quick": 0,
             "left": 0,
             "middle": 0,
@@ -13097,12 +12536,12 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 120,
-            "attacks": 600,
-            "receptions": 857,
-            "digs": 230,
+            "attacks": 584,
+            "receptions": 846,
+            "digs": 227,
             "quick": 0,
-            "left": 472,
-            "middle": 128,
+            "left": 457,
+            "middle": 127,
             "right": 0
           }
         },
@@ -13117,13 +12556,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 108,
-            "attacks": 736,
-            "receptions": 523,
-            "digs": 215,
+            "sets": 107,
+            "attacks": 728,
+            "receptions": 516,
+            "digs": 207,
             "quick": 0,
-            "left": 583,
-            "middle": 149,
+            "left": 578,
+            "middle": 146,
             "right": 4
           }
         },
@@ -13159,14 +12598,14 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 99,
-            "attacks": 1421,
-            "receptions": 94,
-            "digs": 280,
+            "sets": 96,
+            "attacks": 1403,
+            "receptions": 90,
+            "digs": 278,
             "quick": 0,
             "left": 27,
             "middle": 38,
-            "right": 1356
+            "right": 1338
           }
         },
         {
@@ -13202,12 +12641,12 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 29,
-            "attacks": 155,
+            "attacks": 150,
             "receptions": 9,
             "digs": 49,
-            "quick": 135,
+            "quick": 131,
             "left": 6,
-            "middle": 149,
+            "middle": 144,
             "right": 0
           }
         },
@@ -13245,12 +12684,12 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 12,
-            "attacks": 82,
+            "attacks": 80,
             "receptions": 18,
-            "digs": 28,
-            "quick": 74,
+            "digs": 26,
+            "quick": 72,
             "left": 6,
-            "middle": 76,
+            "middle": 74,
             "right": 0
           }
         },
@@ -13265,12 +12704,12 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 1,
-            "attacks": 13,
-            "receptions": 28,
+            "sets": 0,
+            "attacks": 9,
+            "receptions": 19,
             "digs": 2,
             "quick": 0,
-            "left": 11,
+            "left": 7,
             "middle": 1,
             "right": 1
           }
@@ -13341,8 +12780,8 @@
           "profile": {
             "sets": 5,
             "attacks": 0,
-            "receptions": 33,
-            "digs": 14,
+            "receptions": 32,
+            "digs": 13,
             "quick": 0,
             "left": 0,
             "middle": 0,
@@ -13381,10 +12820,10 @@
           "isLibero": true,
           "positionBasis": "libero",
           "profile": {
-            "sets": 12,
+            "sets": 11,
             "attacks": 0,
             "receptions": 12,
-            "digs": 63,
+            "digs": 61,
             "quick": 0,
             "left": 0,
             "middle": 0,
@@ -13403,12 +12842,12 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 7,
-            "attacks": 49,
-            "receptions": 59,
-            "digs": 13,
+            "attacks": 45,
+            "receptions": 58,
+            "digs": 12,
             "quick": 0,
-            "left": 37,
-            "middle": 12,
+            "left": 35,
+            "middle": 10,
             "right": 0
           }
         }
@@ -16659,12 +16098,12 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 23,
-            "attacks": 208,
-            "receptions": 36,
-            "digs": 71,
-            "quick": 196,
+            "attacks": 192,
+            "receptions": 32,
+            "digs": 68,
+            "quick": 180,
             "left": 10,
-            "middle": 198,
+            "middle": 182,
             "right": 0
           }
         },
@@ -16679,12 +16118,12 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 3153,
-            "attacks": 27,
-            "receptions": 13,
-            "digs": 250,
+            "sets": 2875,
+            "attacks": 26,
+            "receptions": 12,
+            "digs": 227,
             "quick": 0,
-            "left": 19,
+            "left": 18,
             "middle": 8,
             "right": 0
           }
@@ -16700,10 +16139,10 @@
           "isLibero": true,
           "positionBasis": "libero",
           "profile": {
-            "sets": 59,
+            "sets": 55,
             "attacks": 0,
-            "receptions": 637,
-            "digs": 107,
+            "receptions": 566,
+            "digs": 101,
             "quick": 0,
             "left": 0,
             "middle": 0,
@@ -16721,10 +16160,10 @@
           "isLibero": true,
           "positionBasis": "libero",
           "profile": {
-            "sets": 66,
+            "sets": 60,
             "attacks": 0,
-            "receptions": 161,
-            "digs": 239,
+            "receptions": 160,
+            "digs": 223,
             "quick": 0,
             "left": 0,
             "middle": 0,
@@ -16753,13 +16192,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 20,
-            "attacks": 247,
-            "receptions": 21,
-            "digs": 57,
-            "quick": 238,
-            "left": 6,
-            "middle": 241,
+            "sets": 18,
+            "attacks": 222,
+            "receptions": 19,
+            "digs": 50,
+            "quick": 214,
+            "left": 5,
+            "middle": 217,
             "right": 0
           }
         },
@@ -16775,12 +16214,12 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 8,
-            "attacks": 85,
-            "receptions": 8,
+            "attacks": 84,
+            "receptions": 7,
             "digs": 19,
-            "quick": 82,
+            "quick": 81,
             "left": 0,
-            "middle": 85,
+            "middle": 84,
             "right": 0
           }
         },
@@ -16796,11 +16235,11 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 15,
-            "attacks": 96,
-            "receptions": 125,
-            "digs": 47,
+            "attacks": 95,
+            "receptions": 122,
+            "digs": 44,
             "quick": 0,
-            "left": 89,
+            "left": 88,
             "middle": 7,
             "right": 0
           }
@@ -16816,7 +16255,7 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 19,
+            "sets": 18,
             "attacks": 0,
             "receptions": 0,
             "digs": 3,
@@ -16858,13 +16297,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 51,
-            "attacks": 130,
-            "receptions": 226,
-            "digs": 84,
+            "sets": 48,
+            "attacks": 122,
+            "receptions": 208,
+            "digs": 75,
             "quick": 0,
-            "left": 122,
-            "middle": 8,
+            "left": 115,
+            "middle": 7,
             "right": 0
           }
         },
@@ -16880,13 +16319,13 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 2,
-            "attacks": 22,
-            "receptions": 2,
+            "attacks": 18,
+            "receptions": 1,
             "digs": 10,
             "quick": 0,
             "left": 0,
             "middle": 0,
-            "right": 22
+            "right": 18
           }
         },
         {
@@ -16901,12 +16340,12 @@
           "positionBasis": "plays",
           "profile": {
             "sets": 4,
-            "attacks": 58,
-            "receptions": 7,
-            "digs": 20,
-            "quick": 56,
+            "attacks": 51,
+            "receptions": 6,
+            "digs": 17,
+            "quick": 49,
             "left": 2,
-            "middle": 56,
+            "middle": 49,
             "right": 0
           }
         },
@@ -16921,14 +16360,14 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 51,
-            "attacks": 1398,
-            "receptions": 41,
-            "digs": 274,
+            "sets": 47,
+            "attacks": 1298,
+            "receptions": 34,
+            "digs": 249,
             "quick": 0,
-            "left": 36,
-            "middle": 26,
-            "right": 1336
+            "left": 33,
+            "middle": 24,
+            "right": 1241
           }
         },
         {
@@ -16963,14 +16402,14 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 96,
-            "attacks": 963,
-            "receptions": 902,
-            "digs": 235,
+            "sets": 85,
+            "attacks": 859,
+            "receptions": 830,
+            "digs": 212,
             "quick": 0,
-            "left": 754,
-            "middle": 199,
-            "right": 10
+            "left": 674,
+            "middle": 177,
+            "right": 8
           }
         },
         {
@@ -17030,7 +16469,7 @@
             "sets": 6,
             "attacks": 13,
             "receptions": 12,
-            "digs": 20,
+            "digs": 19,
             "quick": 0,
             "left": 10,
             "middle": 3,
@@ -17062,9 +16501,9 @@
           "id": "WOO:SYM-04",
           "code": "SYM-04",
           "shirtNumber": 77,
-          "name": "Son Yoomin",
-          "positionCode": 2,
-          "position": "OP",
+          "name": "Youmin",
+          "positionCode": 3,
+          "position": "MB",
           "isForeign": false,
           "isLibero": false,
           "positionBasis": "code"
@@ -17080,13 +16519,13 @@
           "isLibero": false,
           "positionBasis": "plays",
           "profile": {
-            "sets": 97,
-            "attacks": 655,
-            "receptions": 686,
-            "digs": 156,
+            "sets": 87,
+            "attacks": 600,
+            "receptions": 634,
+            "digs": 140,
             "quick": 0,
-            "left": 573,
-            "middle": 76,
+            "left": 520,
+            "middle": 74,
             "right": 6
           }
         }
