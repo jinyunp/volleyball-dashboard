@@ -182,3 +182,28 @@
   color: var(--muted);
   font-size: 11px;
 }
+
+/* MB 쌍 세부 목록 펼치기·접기 */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 0 24px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--ink);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--team-home);
+  outline-offset: 2px;
+}

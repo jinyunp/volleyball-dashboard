@@ -68,6 +68,8 @@ export function MatchListCard({
   const navigate = useNavigate();
   // 최근 경기가 위로
   const rows = [...view.matches].reverse();
+  // 라운드가 있는 대회(파일 이름 1R_ …)만 라운드 열을 보인다
+  const hasRounds = view.rounds.length > 0;
   const open = (id: string) => void navigate(`/m/${encodeURIComponent(id)}`);
 
   return (
@@ -77,6 +79,7 @@ export function MatchListCard({
           <thead>
             <tr>
               <th>{t('matchList.date')}</th>
+              {hasRounds && <th className={styles.center}>{t('matchList.round')}</th>}
               <th className={styles.right}>{t('matchList.home')}</th>
               <th className={styles.center}>{t('matchList.result')}</th>
               <th>{t('matchList.away')}</th>
@@ -107,6 +110,11 @@ export function MatchListCard({
                   data-testid={`match-row-${m.matchId}`}
                 >
                   <td className={styles.num}>{formatKstDay(m.date, lang)}</td>
+                  {hasRounds && (
+                    <td className={`${styles.center} ${styles.num}`}>
+                      {m.round != null ? t('filter.roundN', { n: m.round }) : '–'}
+                    </td>
+                  )}
                   <td className={`${styles.right} ${result === 'home' ? styles.bold : ''}`}>
                     {view.teamName(m.home)}
                   </td>

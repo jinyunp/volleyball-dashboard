@@ -159,7 +159,7 @@ test('경기 화면: 언어 전환 시 카드 제목이 영어로', async ({ bro
   const page = await context.newPage();
   await page.goto(FIXTURE_MATCH);
   await expect(page.getByRole('heading', { name: '득점 흐름' })).toBeVisible();
-  await page.getByRole('button', { name: 'EN' }).click();
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
   for (const title of [
     'Score flow',
     'Team box score',
@@ -195,18 +195,34 @@ test('경기 화면: 필터가 URL 에 남고 두 팀 카드에 반영, 코트 �
   await context.close();
 });
 
-test('경기 화면: 대회·경기 드롭다운으로 이동', async ({ browser }) => {
-  const context = await browser.newContext({ locale: 'ko-KR' });
+test('경기 화면: 세로 탭 대회 → 라운드 → 경기로 이동', async ({ browser }) => {
+  const context = await browser.newContext({
+    locale: 'ko-KR',
+    viewport: { width: 1280, height: 900 },
+  });
   const page = await context.newPage();
   await page.goto(FIXTURE_MATCH);
-  await expect(page.getByLabel('대회')).toHaveValue(/c_[0-9a-f]{10}/);
-  // 다른 대회 → 그 대회의 최근 경기
-  await page.getByLabel('대회').selectOption({ label: '2026 Friendlymatch' });
-  await expect(page).toHaveURL(/\/m\/20261016-HYUN26-KB26/);
-  // 같은 대회 안 다른 경기
-  await page.getByLabel('경기').selectOption('20261012-HYUN26-UHY');
+  const nav = page.getByRole('navigation', { name: '대회 · 라운드 · 경기' });
+  // 보고 있는 경기는 펼쳐져 있고 표시된다
+  await expect(nav.getByTestId('nav-match-20261009-HYUN26-TJ')).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  // 다른 대회를 펼쳐 경기로 이동
+  await nav.getByRole('button', { name: /2026 Friendlymatch/ }).click();
+  await nav.getByTestId('nav-match-20261012-HYUN26-UHY').click();
   await expect(page).toHaveURL(/\/m\/20261012-HYUN26-UHY/);
   await expect(page.getByTestId('total-home')).toHaveText('100');
+  // 라운드가 있는 대회: 대회 → 라운드 → 경기 (tests/golden/*R_*.vsm 은 gitignore 라 있을 때만)
+  const comp = nav.getByRole('button', { name: /Round League/ });
+  if (await comp.count()) {
+    await comp.click();
+    await expect(nav.getByRole('button', { name: /^▸?\s*1라운드/ })).toBeVisible();
+    await nav.getByRole('button', { name: /3라운드/ }).click();
+    await nav.locator('[data-testid^="nav-match-"]', { hasText: 'KB' }).first().click();
+    await expect(page).toHaveURL(/\/m\/\d{8}-/);
+  }
+  await expect(page.getByLabel('대회')).toHaveCount(0);
   await context.close();
 });
 
@@ -325,6 +341,18 @@ test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 세터 배분 
   await expect(court).toContainText('50.0%');
   await expect(court).toContainText('#20');
   await expect(court).toContainText('#6');
+  // 한국어 화면: 국문 이름. MB 쌍 세부 목록은 토글로 펼친다 (기본 접힘)
+  await expect(court).toContainText('이준협');
+  const lineup = page.getByRole('region', { name: '대표 선발 라인업' });
+  const firstToggle = lineup.getByRole('button', { name: /MB 쌍 \d+개 보기/ }).first();
+  await expect(firstToggle).toHaveAttribute('aria-expanded', 'false');
+  const mbRows = await lineup.locator('tbody tr').count();
+  await firstToggle.click();
+  await expect(lineup.getByRole('button', { name: 'MB 쌍 숨기기' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
+  expect(await lineup.locator('tbody tr').count()).toBeGreaterThan(mbRows);
   await expect(team.getByTestId('setter-table').locator('tr[data-context="all"] td')).toHaveText([
     '55',
     '23',

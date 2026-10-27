@@ -5,8 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { InfoTip } from '../../components/InfoTip';
 import { formatStat } from '../../components/format';
+import { playerNameKo } from '../../config/playerNames';
 import type { LineupCombo, LineupSummary } from '../../engine/lineup';
 import type { PlayerMeta } from '../../engine/types';
+import { toAppLanguage } from '../../i18n';
 import styles from './lineup.module.css';
 
 /** 코트 칸 (코트 아래 팀 기준, 위쪽 = 중앙선): 전위 OP · MB · OH, 후위 OH · MB · S */
@@ -37,8 +39,11 @@ export function LineupCard({
   description?: string;
   filtered?: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const ko = toAppLanguage(i18n.resolvedLanguage) === 'ko';
   const [picked, setPicked] = useState(0);
+  // MB 쌍 세부 목록을 펼친 조합 (기본은 모두 접힘)
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const combos = summary.combos;
   const sel = combos[picked] ?? combos[0];
   const topMb = sel?.mbs[0];
@@ -46,7 +51,8 @@ export function LineupCard({
   const who = (id: string | undefined) => {
     if (!id) return '–';
     const p = player(id);
-    return p ? `#${p.shirtNumber} ${p.name}` : id.split(':').pop()!;
+    // 한국어 화면에서는 국문 이름 (src/config/playerNames.ts, 없으면 원본 이름)
+    return p ? `#${p.shirtNumber} ${ko ? playerNameKo(p) : p.name}` : id.split(':').pop()!;
   };
   const pctText = (v: number | null) => `${formatStat(v, true)}%`;
 
@@ -98,17 +104,28 @@ export function LineupCard({
                 </tr>
               </thead>
               <tbody>
-                {combos.map((c, i) => (
-                  <ComboRows
-                    key={`${c.s}|${c.op}|${c.ohFront}|${c.ohBack}`}
-                    combo={c}
-                    rank={i + 1}
-                    selected={c === sel}
-                    onSelect={() => setPicked(i)}
-                    who={who}
-                    pctText={pctText}
-                  />
-                ))}
+                {combos.map((c, i) => {
+                  const key = `${c.s}|${c.op}|${c.ohFront}|${c.ohBack}`;
+                  return (
+                    <ComboRows
+                      key={key}
+                      combo={c}
+                      rank={i + 1}
+                      selected={c === sel}
+                      onSelect={() => setPicked(i)}
+                      open={expanded.has(key)}
+                      onToggle={() =>
+                        setExpanded((prev) => {
+                          const next = new Set(prev);
+                          if (!next.delete(key)) next.add(key);
+                          return next;
+                        })
+                      }
+                      who={who}
+                      pctText={pctText}
+                    />
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -123,6 +140,8 @@ function ComboRows({
   rank,
   selected,
   onSelect,
+  open,
+  onToggle,
   who,
   pctText,
 }: {
@@ -130,6 +149,8 @@ function ComboRows({
   rank: number;
   selected: boolean;
   onSelect: () => void;
+  open: boolean;
+  onToggle: () => void;
   who: (id: string | undefined) => string;
   pctText: (v: number | null) => string;
 }) {
@@ -164,32 +185,39 @@ function ComboRows({
               )}
             </span>
           </button>
+          {combo.mbs.length > 0 && (
+            <button type="button" className={styles.toggle} aria-expanded={open} onClick={onToggle}>
+              <span aria-hidden="true">{open ? '▾' : '▸'}</span>
+              {t(open ? 'lineup.mbHide' : 'lineup.mbShow', { n: combo.mbs.length })}
+            </button>
+          )}
         </td>
         <td className={styles.num}>
           <strong>{pctText(combo.pct)}</strong>
           <span className={styles.sets}>{t('lineup.setsN', { n: combo.sets })}</span>
         </td>
       </tr>
-      {combo.mbs.map((mb) => (
-        <tr key={`${mb.mbFront}|${mb.mbBack}`} className={styles.mbRow}>
-          <td>
-            <span className={styles.members}>
-              <span className={styles.member}>
-                <span className={styles.codeSm}>MB</span>
-                {who(mb.mbFront)}
+      {open &&
+        combo.mbs.map((mb) => (
+          <tr key={`${mb.mbFront}|${mb.mbBack}`} className={styles.mbRow}>
+            <td>
+              <span className={styles.members}>
+                <span className={styles.member}>
+                  <span className={styles.codeSm}>MB</span>
+                  {who(mb.mbFront)}
+                </span>
+                <span className={styles.member}>
+                  <span className={styles.codeSm}>MB</span>
+                  {who(mb.mbBack)}
+                </span>
               </span>
-              <span className={styles.member}>
-                <span className={styles.codeSm}>MB</span>
-                {who(mb.mbBack)}
-              </span>
-            </span>
-          </td>
-          <td className={styles.num}>
-            {pctText(mb.pct)}
-            <span className={styles.sets}>{t('lineup.setsN', { n: mb.sets })}</span>
-          </td>
-        </tr>
-      ))}
+            </td>
+            <td className={styles.num}>
+              {pctText(mb.pct)}
+              <span className={styles.sets}>{t('lineup.setsN', { n: mb.sets })}</span>
+            </td>
+          </tr>
+        ))}
     </>
   );
 }

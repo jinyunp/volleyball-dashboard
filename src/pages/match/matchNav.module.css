@@ -1,0 +1,169 @@
+/* 경기 화면 세로 탭 (대회 → 라운드 → 경기) */
+.nav {
+  position: sticky;
+  top: calc(var(--header-h, 0px) + 12px);
+  max-height: calc(100vh - var(--header-h, 0px) - 24px);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.mobileToggle {
+  display: none;
+}
+
+.tree,
+.rounds,
+.matches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comp + .comp {
+  border-top: 1px solid var(--grid);
+}
+
+.compHead,
+.roundHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.compHead {
+  font-weight: 700;
+}
+
+.roundHead {
+  padding: 6px 10px 6px 22px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.compHead:hover,
+.roundHead:hover {
+  background: var(--grid);
+}
+
+.compHead[data-current] .label,
+.roundHead[data-current] .label {
+  color: var(--ink);
+}
+
+.caret {
+  flex: none;
+  width: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.match {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 10px 5px 26px;
+  border-left: 3px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* 라운드 아래 경기는 한 단계 더 들여쓴다 */
+.rounds .match {
+  padding-left: 38px;
+}
+
+.match:hover {
+  background: var(--grid);
+}
+
+/* 보고 있는 경기: 배경 + 왼쪽 막대 + 굵은 글씨 (색만으로 전달하지 않게) */
+.match[aria-current='page'] {
+  border-left-color: var(--team-home);
+  background: var(--grid);
+  font-weight: 700;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.teams {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 5px;
+  font-size: 12px;
+}
+
+.score {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.win {
+  font-weight: 700;
+}
+
+.warn {
+  color: var(--muted);
+}
+
+/* 모바일: 버튼으로 목록을 펼친다 */
+@media (max-width: 767px) {
+  .nav {
+    position: static;
+    max-height: none;
+  }
+
+  .mobileToggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .nav:not([data-open]) .tree {
+    display: none;
+  }
+
+  .tree {
+    max-height: 60vh;
+    overflow-y: auto;
+    border-top: 1px solid var(--grid);
+  }
+}

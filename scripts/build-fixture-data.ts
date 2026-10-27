@@ -1,6 +1,7 @@
 // 개발용 데이터 생성 (npm run data:fixture). Drive 없이 화면을 개발하기 위한 것.
 //   폴더 1개 = 대회 1개 (Drive 구조와 같게). 결과는 public/data-dev/ (gitignore, 배포 빌드에서 제외)
 //   - tests/fixtures/*.vsm      → "Fixture Cup"
+//   - tests/golden/*.vsm        → "Round League" (파일 이름에 라운드: 1R_01_…)
 //   - 2026 Friendlymatch/*.vsm  → "2026 Friendlymatch" (폴더가 있을 때만. --fixtures-only 로 끔)
 // 계산은 모두 src/engine 이 한다. 이 스크립트는 파일 읽기·쓰기만.
 import { createHash } from 'node:crypto';
@@ -27,6 +28,7 @@ import type { MatchDoc } from '../src/engine/types';
 const OUT = 'public/data-dev';
 const SOURCES: { dir: string; name: string; optional?: boolean }[] = [
   { dir: 'tests/fixtures', name: 'Fixture Cup' },
+  { dir: 'tests/golden', name: 'Round League', optional: true },
   { dir: '2026 Friendlymatch', name: '2026 Friendlymatch', optional: true },
 ];
 const fixturesOnly = process.argv.includes('--fixtures-only');
@@ -52,6 +54,8 @@ let failed = 0;
 
 for (const src of SOURCES) {
   if (src.optional && (fixturesOnly || !existsSync(src.dir))) continue;
+  // vsm 은 gitignore 라 폴더만 있고 파일이 없을 수 있다 → 빈 대회를 만들지 않는다
+  if (src.optional && !readdirSync(src.dir).some((f) => f.toLowerCase().endsWith('.vsm'))) continue;
   // 폴더 안 meta.json (선택): nameEn, order, season
   const meta = readJson<Partial<CompetitionInput>>(join(src.dir, 'meta.json'), {});
   const comp: CompetitionInput = { ...meta, id: competitionId(src.name), name: src.name };

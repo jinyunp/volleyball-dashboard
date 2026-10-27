@@ -489,7 +489,7 @@
       "lineup": {
         "what": "The starting combinations used most often at the start of a set. Grouped by S · OP · OH · OH, then split by MB pair.",
         "formula": "Rotated so the setter is in position 1, standard layout (front OP · MB · OH, back OH · MB · S). If positions are exactly OP 1 · OH 2 · MB 2 they are placed by position and their order relative to each other (the OH/MB that comes first after the setter is front row), otherwise (e.g. an OH starting in the opposite spot) by the spot they actually stand in. Share = sets with the combination ÷ all sets",
-        "read": "Click a combination to show it on the court. Court MBs are the most used MB pair in that combination. Only the set filter applies."
+        "read": "Click a combination to show it on the court. Expand 'Show MB pairs' under a combination for the share of each MB pair. Court MBs are the most used MB pair in that combination. Only the set filter applies."
       }
     },
     "standings": {
@@ -950,7 +950,8 @@
     "sets": "Set scores",
     "view": "View match →",
     "incomplete": "No final result",
-    "selected": "Selected"
+    "selected": "Selected",
+    "round": "Round"
   },
   "team": {
     "pick": "Team",
@@ -996,6 +997,13 @@
     "share": "Share",
     "pickAria": "Show combination {{n}} on the court",
     "bySlot": "{{n}} set(s) placed by court spot",
-    "setsN": "{{n}} sets"
+    "setsN": "{{n}} sets",
+    "mbShow": "Show {{n}} MB pair(s)",
+    "mbHide": "Hide MB pairs"
+  },
+  "matchNav": {
+    "label": "Competitions · rounds · matches",
+    "round": "Round {{n}}",
+    "noRound": "No round"
   }
 }
