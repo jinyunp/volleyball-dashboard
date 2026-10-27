@@ -1,7 +1,8 @@
 // 공통 필터 바 (docs/06 §1, §5). 상태는 Zustand(useFilterStore), URL 쿼리와 동기화 (useFilterUrlSync)
 import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Filters } from '../engine/types';
+import type { Filters, Round } from '../engine/types';
+import { roundLabel } from '../i18n/format';
 import { useFilterStore } from '../state/filterStore';
 import { type FilterKey } from './filterConfig';
 import { InfoTip } from './InfoTip';
@@ -15,14 +16,14 @@ const SCORES = ['leading', 'tied', 'trailing', 'after20', 'deuce'] as const;
 export interface FilterBarProps {
   show: readonly FilterKey[];
   /** 고를 수 있는 라운드 (파일 이름의 1R_ …). 비어 있으면 라운드 필터를 숨긴다 */
-  rounds?: number[];
+  rounds?: Round[];
   /** 고를 수 있는 세트 번호 (기본 1~5) */
   sets?: number[];
   /** 상대팀 후보 */
   opponents?: { code: string; name: string }[];
 }
 
-function toggle(list: number[] | undefined, v: number): number[] {
+function toggle<T>(list: T[] | undefined, v: T): T[] {
   const s = new Set(list);
   if (s.has(v)) s.delete(v);
   else s.add(v);
@@ -56,7 +57,7 @@ export function FilterBar({
               key={n}
               on={!!filters.rounds?.includes(n)}
               onClick={() => setFilters({ rounds: toggle(filters.rounds, n) })}
-              label={t('filter.roundN', { n })}
+              label={roundLabel(t, n)}
             />
           ))}
         </Group>

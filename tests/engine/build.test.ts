@@ -143,6 +143,13 @@ describe('roundFromFileName', () => {
     expect(roundFromFileName('12r-03 KB vs OK.vsm')).toBe(12);
     expect(roundFromFileName('2R 05_SAMSUNG vs WOORI.vsm')).toBe(2);
     expect(roundFromFileName('46_HYUNDAI_vs_TIANJIN.vsm')).toBeNull();
+    // 포스트시즌: 준플레이오프 · 플레이오프 · 챔프전
+    expect(roundFromFileName('SPO_01_KEPCO vs WOORI.vsm')).toBe('SPO');
+    expect(roundFromFileName('PO_02_KEPCO vs WOORI.vsm')).toBe('PO');
+    expect(roundFromFileName('CH_03_KEPCO vs WOORI.vsm')).toBe('CH');
+    expect(roundFromFileName('ch_01_KB vs OK.vsm')).toBe('CH');
+    expect(roundFromFileName('POINT_01_KB vs OK.vsm')).toBeNull();
+    expect(roundFromFileName('CHAMP_01_KB vs OK.vsm')).toBeNull();
     expect(roundFromFileName('51_HYUNDAI vs HANYANG UNIV..vsm')).toBeNull();
   });
 });

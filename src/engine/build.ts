@@ -15,14 +15,21 @@ import type {
   MatchRecord,
   MatchMeta,
   PlayerMeta,
+  PostseasonRound,
+  Round,
   TeamMeta,
   TeamRef,
 } from './types';
 
-/** 파일 이름 앞의 라운드 (`1R_01_KEPCO vs HYUNDAI.vsm` → 1). 없으면 null */
-export function roundFromFileName(fileName: string): number | null {
-  const m = /^\s*(\d+)\s*R(?=[_\s-])/i.exec(fileName);
-  return m ? Number(m[1]) : null;
+/**
+ * 파일 이름 앞의 라운드. 없으면 null
+ *   `1R_01_KEPCO vs WOORI.vsm` → 1 … `6R_…` → 6
+ *   `SPO_01_…` → 'SPO' (준플레이오프), `PO_01_…` → 'PO' (플레이오프), `CH_01_…` → 'CH' (챔프전)
+ */
+export function roundFromFileName(fileName: string): Round | null {
+  const m = /^\s*(?:(\d+)\s*R|(SPO|PO|CH))(?=[_\s-])/i.exec(fileName);
+  if (!m) return null;
+  return m[1] ? Number(m[1]) : (m[2]!.toUpperCase() as PostseasonRound);
 }
 
 /** `${yyyymmdd(KST)}-${홈코드}-${원정코드}`. 같은 날 중복 번호(-2, -3)는 buildIndex 에서 붙인다 */

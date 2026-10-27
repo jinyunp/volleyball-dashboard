@@ -3,15 +3,16 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
-import type { DataIndex, MatchMeta } from '../../engine/types';
+import { compareRounds } from '../../engine/filters';
+import type { DataIndex, MatchMeta, Round } from '../../engine/types';
 import { toAppLanguage } from '../../i18n';
-import { formatKstDay } from '../../i18n/format';
+import { formatKstDay, roundLabel } from '../../i18n/format';
 import styles from './matchNav.module.css';
 
 interface RoundGroup {
   /** 펼침 상태 키 */
   key: string;
-  round: number | null;
+  round: Round | null;
   matches: MatchMeta[];
 }
 
@@ -23,6 +24,9 @@ interface CompetitionGroup {
   matches: MatchMeta[];
 }
 
+/** 세로 탭은 긴 이름 (1라운드, 준플레이오프 …) */
+const LONG = 'long';
+
 const byDate = (a: MatchMeta, b: MatchMeta) => a.date.localeCompare(b.date);
 
 function groupMatches(index: DataIndex, lang: 'ko' | 'en'): CompetitionGroup[] {
@@ -31,14 +35,14 @@ function groupMatches(index: DataIndex, lang: 'ko' | 'en'): CompetitionGroup[] {
     const hasRounds = matches.some((m) => m.round != null);
     let rounds: RoundGroup[] | null = null;
     if (hasRounds) {
-      const map = new Map<number | null, MatchMeta[]>();
+      const map = new Map<Round | null, MatchMeta[]>();
       for (const m of matches) {
         const r = m.round ?? null;
         map.set(r, [...(map.get(r) ?? []), m]);
       }
-      // 라운드 오름차순, 라운드 없는 경기는 맨 아래
+      // 정규 라운드 → 준플레이오프 → 플레이오프 → 챔프전, 라운드 없는 경기는 맨 아래
       rounds = [...map.entries()]
-        .sort(([a], [b]) => (a ?? Infinity) - (b ?? Infinity))
+        .sort(([a], [b]) => (a == null ? 1 : b == null ? -1 : compareRounds(a, b)))
         .map(([round, ms]) => ({ key: `${c.id}|${round ?? '-'}`, round, matches: ms }));
     }
     return { id: c.id, name: lang === 'en' && c.nameEn ? c.nameEn : c.name, rounds, matches };
@@ -131,6 +135,8 @@ export function MatchNav({ index, current }: { index: DataIndex; current: MatchM
                     {c.rounds.map((r) => {
                       const roundCurrent = r.key === currentRoundKey;
                       const roundOpen = isOpen(r.key, roundCurrent);
+                      const label =
+                        r.round == null ? t('matchNav.noRound') : roundLabel(t, r.round, LONG);
                       return (
                         <li key={r.key}>
                           <button
@@ -143,11 +149,7 @@ export function MatchNav({ index, current }: { index: DataIndex; current: MatchM
                             <span className={styles.caret} aria-hidden="true">
                               {roundOpen ? '▾' : '▸'}
                             </span>
-                            <span className={styles.label}>
-                              {r.round == null
-                                ? t('matchNav.noRound')
-                                : t('matchNav.round', { n: r.round })}
-                            </span>
+                            <span className={styles.label}>{label}</span>
                             <span className={styles.count}>{r.matches.length}</span>
                           </button>
                           {roundOpen && (

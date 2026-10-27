@@ -1005,5 +1005,17 @@
     "label": "Competitions · rounds · matches",
     "round": "Round {{n}}",
     "noRound": "No round"
+  },
+  "round": {
+    "short": {
+      "SPO": "Semi-PO",
+      "PO": "PO",
+      "CH": "Final"
+    },
+    "long": {
+      "SPO": "Semi-playoff",
+      "PO": "Playoff",
+      "CH": "Championship"
+    }
   }
 }

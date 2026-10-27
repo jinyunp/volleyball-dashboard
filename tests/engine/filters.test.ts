@@ -118,10 +118,15 @@ describe('matchPassesFilters', () => {
     expect(matchPassesFilters({ ...m, round: 2 }, { rounds: [1, 2] })).toBe(true);
     expect(matchPassesFilters({ ...m, round: 3 }, { rounds: [1, 2] })).toBe(false);
     expect(matchPassesFilters({ ...m, round: null }, { rounds: [1] })).toBe(false);
+    expect(matchPassesFilters({ ...m, round: 'PO' }, { rounds: ['PO'] })).toBe(true);
+    expect(matchPassesFilters({ ...m, round: 'SPO' }, { rounds: ['PO'] })).toBe(false);
     expect(matchPassesFilters(m, {})).toBe(true);
     expect(
       availableRounds([{ round: 2 }, { round: null }, {}, { round: 1 }, { round: 2 }]),
     ).toEqual([1, 2]);
+    expect(
+      availableRounds([{ round: 'CH' }, { round: 6 }, { round: 'SPO' }, { round: 1 }]),
+    ).toEqual([1, 6, 'SPO', 'CH']);
   });
 
   it('상대팀: 팀 기준이면 맞상대, 아니면 두 팀 중 하나', () => {

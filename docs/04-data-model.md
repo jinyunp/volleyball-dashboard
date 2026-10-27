@@ -33,7 +33,16 @@ public/data/
 | 선수 | `HYUN26:KMG-97` | `팀코드:선수코드`. 선수코드가 없으면 `HYUN26:#6` |
 
 - 파일 이름(`46_HYUNDAI vs TIANJIN.vsm`)은 표시와 **라운드**에만 쓴다. 분석관이 파일 이름을 바꿔도 ID 는 그대로다.
-- 라운드 `MatchMeta.round` (CompetitionDoc 경기 항목에도 `round`): 파일 이름 앞의 `1R_`, `2R-`, `3R ` 형식에서 읽는다 (`1R_01_KEPCO vs HYUNDAI.vsm` → 1). 없으면 `null`. 파일 이름을 바꾸면 다음 동기화 때 그 경기를 다시 만든다.
+- 라운드 `MatchMeta.round` (CompetitionDoc 경기 항목에도 `round`): 파일 이름 `{라운드}_{경기번호}_{팀1} vs {팀2}.vsm` 의 앞부분에서 읽는다. 없으면 `null`.
+
+  | 파일 이름 | `round` | 표시 |
+  |---|---|---|
+  | `1R_01_KEPCO vs WOORI.vsm` … `6R_…` (`2R-`, `3R ` 도 허용) | `1` … `6` | 1R / 1라운드 |
+  | `SPO_01_…` | `"SPO"` | 준PO / 준플레이오프 |
+  | `PO_01_…` | `"PO"` | PO / 플레이오프 |
+  | `CH_01_…` | `"CH"` | 챔프전 |
+
+  정렬은 정규 라운드 번호 → SPO → PO → CH. 파일 이름을 바꾸면 다음 동기화 때 그 경기를 다시 만든다. 바뀌지 않은 경기도 동기화 때마다 파일 이름으로 라운드를 다시 읽는다(경기를 다시 받지 않고 index·CompetitionDoc 만 고친다) — 라운드 기능 이전에 반영된 경기도 다음 업데이트에서 채워진다.
 - 같은 경기 ID 를 만드는 파일이 둘이면 `modifiedTime` 이 최신인 파일을 쓰고 `DUPLICATE_MATCH` 경고를 남긴다 (관리자 화면에 표시).
 
 ## 4. 변환 순서 (src/engine)

@@ -30,6 +30,11 @@ export interface DataWarning {
 }
 
 /* ------------------------------------------------------------------ index.json */
+/** 포스트시즌: 준플레이오프 · 플레이오프 · 챔피언결정전 (파일 이름 SPO_, PO_, CH_) */
+export type PostseasonRound = 'SPO' | 'PO' | 'CH';
+/** 라운드: 정규 라운드 번호(1R_ → 1) 또는 포스트시즌 */
+export type Round = number | PostseasonRound;
+
 export interface DataIndex {
   schemaVersion: 1;
   generatedAt: string; // ISO. 화면의 "마지막 업데이트"
@@ -53,7 +58,7 @@ export interface MatchMeta {
   competitionId: string;
   fileName: string;
   /** 라운드: 파일 이름 앞의 `1R_` 에서 (없으면 null). 이전 형식 데이터에는 없다 */
-  round?: number | null;
+  round?: Round | null;
   date: string; // startDate (ISO, UTC)
   home: TeamRef;
   away: TeamRef;
@@ -315,7 +320,7 @@ export interface CompetitionDoc {
   matches: {
     matchId: string;
     date: string;
-    round?: number | null;
+    round?: Round | null;
     home: string;
     away: string;
     result: MatchMeta['result'];
@@ -326,7 +331,7 @@ export interface CompetitionDoc {
 
 /* ------------------------------------------------------------------ 공통 필터 */
 export interface Filters {
-  rounds?: number[]; // 라운드 (파일 이름의 1R_, 2R_ …)
+  rounds?: Round[]; // 라운드 (파일 이름의 1R_, 2R_ …, SPO_, PO_, CH_)
   sets?: number[]; // 세트
   rotations?: number[]; // 분석 대상 팀의 로테이션 P1~P6
   phase?: AttackPhase; // 상대 서브 랠리(사이드아웃) / 우리 서브 랠리(브레이크 포인트)

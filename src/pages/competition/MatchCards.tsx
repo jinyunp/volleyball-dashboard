@@ -6,7 +6,7 @@ import { MatchSummaryBars } from '../../components/MatchSummaryBars';
 import { matchResult } from '../../engine/build';
 import { competitionMatchSummary, type CompetitionMatch } from '../../engine/competition';
 import { toAppLanguage } from '../../i18n';
-import { formatKstDay } from '../../i18n/format';
+import { formatKstDay, roundLabel } from '../../i18n/format';
 import type { CompetitionView } from './useCompetitionView';
 import styles from './competition.module.css';
 
@@ -112,7 +112,7 @@ export function MatchListCard({
                   <td className={styles.num}>{formatKstDay(m.date, lang)}</td>
                   {hasRounds && (
                     <td className={`${styles.center} ${styles.num}`}>
-                      {m.round != null ? t('filter.roundN', { n: m.round }) : '–'}
+                      {m.round != null ? roundLabel(t, m.round) : '–'}
                     </td>
                   )}
                   <td className={`${styles.right} ${result === 'home' ? styles.bold : ''}`}>

@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router';
 import { useMatches } from '../../data/queries';
 import { availableRounds, matchPassesFilters } from '../../engine/filters';
 import { orientMatch, type OrientedMatch } from '../../engine/team';
-import type { DataIndex, Filters, MatchMeta, Side, TeamMeta } from '../../engine/types';
+import type { DataIndex, Filters, MatchMeta, Round, Side, TeamMeta } from '../../engine/types';
 
 export const ALL_SCOPE = 'all';
 
@@ -25,7 +25,7 @@ export interface TeamScope {
   /** 상대팀 후보 (대표 코드) */
   opponents: { code: string; name: string }[];
   /** 범위 안 경기의 라운드 (파일 이름에 라운드가 없으면 빈 배열) */
-  rounds: number[];
+  rounds: Round[];
   canonical: (code: string) => string;
   teamName: (code: string) => string;
 }

@@ -32,6 +32,8 @@ describe('필터 ↔ URL 쿼리', () => {
 
   it('라운드: ?round=2,1 → [1, 2], 잘못된 값은 버린다', () => {
     expect(parseFilterQuery(q('round=2,1,0,x'))).toEqual({ rounds: [1, 2] });
+    // 포스트시즌은 정규 라운드 뒤, 준PO → PO → 챔프전 순
+    expect(parseFilterQuery(q('round=CH,po,6,SPO'))).toEqual({ rounds: [6, 'SPO', 'PO', 'CH'] });
   });
 
   it('잘못된 값은 버리고, 중복·순서는 정리한다', () => {

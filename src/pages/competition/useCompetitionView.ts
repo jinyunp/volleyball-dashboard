@@ -7,7 +7,7 @@ import {
   type CompetitionMatch,
 } from '../../engine/competition';
 import { availableRounds } from '../../engine/filters';
-import type { CompetitionDoc, DataIndex, Filters, PlayerMeta } from '../../engine/types';
+import type { CompetitionDoc, DataIndex, Filters, PlayerMeta, Round } from '../../engine/types';
 
 export interface CompetitionView {
   doc: CompetitionDoc;
@@ -24,7 +24,7 @@ export interface CompetitionView {
   /** 이 대회에 나온 팀 (대표 코드) */
   teams: { code: string; name: string }[];
   /** 이 대회의 라운드 (파일 이름에 라운드가 없으면 빈 배열) */
-  rounds: number[];
+  rounds: Round[];
 }
 
 export function useCompetitionView(

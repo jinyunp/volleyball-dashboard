@@ -222,7 +222,7 @@ test('경기 화면: 세로 탭 대회 → 라운드 → 경기로 이동', asyn
     await nav.locator('[data-testid^="nav-match-"]', { hasText: 'KB' }).first().click();
     await expect(page).toHaveURL(/\/m\/\d{8}-/);
   }
-  await expect(page.getByLabel('대회')).toHaveCount(0);
+  await expect(page.getByRole('combobox', { name: '대회', exact: true })).toHaveCount(0);
   await context.close();
 });
 

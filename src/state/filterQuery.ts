@@ -1,6 +1,7 @@
 // 필터 ↔ URL 쿼리 (docs/06 §2): ?round=1&set=1,2&rot=3&phase=sideout&score=after20&opp=TJ&from=2026-10-01&to=2026-10-31
 // 필터와 상관없는 쿼리(예: ?c=대회)는 건드리지 않는다.
-import type { Filters } from '../engine/types';
+import { compareRounds, parseRound } from '../engine/filters';
+import type { Filters, Round } from '../engine/types';
 
 export const FILTER_PARAMS = [
   'round',
@@ -25,13 +26,27 @@ const ints = (s: string | null, min: number, max: number): number[] | undefined 
   return v.length ? v : undefined;
 };
 
+/** ?round=1,2,PO → [1, 2, 'PO'] (정규 → 포스트시즌 순, 잘못된 값은 버린다) */
+const roundList = (s: string | null): Round[] | undefined => {
+  if (!s) return undefined;
+  const v = [
+    ...new Set(
+      s
+        .split(',')
+        .map(parseRound)
+        .filter((r): r is Round => r !== undefined),
+    ),
+  ].sort(compareRounds);
+  return v.length ? v : undefined;
+};
+
 const oneOf = <T extends string>(s: string | null, list: readonly T[]): T | undefined =>
   list.includes(s as T) ? (s as T) : undefined;
 
 /** 쿼리 → 필터. 잘못된 값은 버린다 (링크를 손으로 고쳐도 깨지지 않게) */
 export function parseFilterQuery(params: URLSearchParams): Filters {
   const f: Filters = {};
-  const rounds = ints(params.get('round'), 1, 99);
+  const rounds = roundList(params.get('round'));
   const sets = ints(params.get('set'), 1, 5);
   const rots = ints(params.get('rot'), 1, 6);
   const phase = oneOf(params.get('phase'), PHASES);

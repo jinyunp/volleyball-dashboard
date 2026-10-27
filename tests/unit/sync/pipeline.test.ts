@@ -182,6 +182,53 @@ describe('pipeline: 추가 1 · 변경 1 · 삭제 1', () => {
     expect(s.read<CompetitionDoc>(paths.competition(C2)).matches).toHaveLength(1);
   });
 
+  it('라운드가 없던 예전 데이터: 다시 받지 않고 파일 이름으로 라운드를 채운다', async () => {
+    s.drive.file(
+      'r1',
+      '1R_01_AAA vs CCC.vsm',
+      F1,
+      vsmText({ home: 'AAA', away: 'CCC', date: '2026-10-06T06:00:00.000Z' }),
+    );
+    s.drive.file(
+      'po',
+      'PO_01_BBB vs AAA.vsm',
+      F1,
+      vsmText({ home: 'BBB', away: 'AAA', date: '2026-10-07T06:00:00.000Z' }),
+    );
+    await run(s.deps, await preview(s.deps));
+    // 라운드 기능 이전에 반영된 상태로 되돌린다 (index·CompetitionDoc 에 round 없음)
+    const strip = <T extends { matches: { round?: unknown }[] }>(path: string) => {
+      const doc = s.read<T>(path);
+      for (const m of doc.matches) delete m.round;
+      s.repo.files.set(path, JSON.stringify(doc));
+    };
+    strip<DataIndex>(paths.index);
+    strip<CompetitionDoc>(paths.competition(C1));
+    s.drive.downloads = [];
+
+    const pv = await preview(s.deps);
+    expect(pv.counts).toEqual({ added: 0, changed: 0, removed: 0, unchanged: 6 });
+    expect(pv.hasChanges).toBe(true);
+    expect(pv.competitionsChanged).toEqual([C1]);
+    await run(s.deps, pv);
+
+    expect(s.drive.downloads.filter((n) => n.endsWith('.vsm'))).toEqual([]);
+    const rounds = (ms: { matchId?: string; id?: string; round?: unknown }[]) =>
+      Object.fromEntries(ms.map((m) => [m.matchId ?? m.id, m.round ?? null]));
+    const index = s.read<DataIndex>(paths.index);
+    expect(rounds(index.matches)).toMatchObject({
+      '20261001-AAA-BBB': null,
+      '20261006-AAA-CCC': 1,
+      '20261007-BBB-AAA': 'PO',
+    });
+    expect(rounds(s.read<CompetitionDoc>(paths.competition(C1)).matches)).toMatchObject({
+      '20261006-AAA-CCC': 1,
+      '20261007-BBB-AAA': 'PO',
+    });
+    // 한 번 채우면 다음에는 바뀐 것이 없다
+    expect((await preview(s.deps)).hasChanges).toBe(false);
+  });
+
   it('전체 다시 만들기: 모든 파일을 다시 받는다', async () => {
     s.drive.downloads = [];
     const pv = await preview(s.deps, { rebuild: true });

@@ -3,12 +3,14 @@
 //
 // 기존 데이터는 GitHub 브랜치에서 읽는다 (배포 지연 없이 항상 최신 커밋 기준).
 // 바뀌지 않은 경기는 다시 받지 않는다: 메타 = index.json, 통계 = 그 대회 CompetitionDoc, 명단 = manifest.
+// 라운드는 파일 이름에서 다시 읽는다 (라운드 기능 이전에 반영된 경기도 다시 받지 않고 채운다).
 import {
   assignMatchIds,
   buildCompetitionDoc,
   buildIndex,
   buildMatchDoc,
   makeMatchId,
+  roundFromFileName,
   type CompetitionInput,
   type IdCandidate,
 } from '../engine/build';
@@ -63,7 +65,7 @@ export interface Preview {
   rebuild: boolean;
   items: PreviewItem[];
   counts: Record<FileStatus, number>;
-  /** 대회 이름·순서가 바뀌었거나 대회 폴더가 생기고 없어진 대회 ID */
+  /** 대회 이름·순서가 바뀌었거나, 대회 폴더가 생기고 없어졌거나, 경기 라운드를 다시 읽어야 하는 대회 ID */
   competitionsChanged: string[];
   /** 반영할 것이 있는지 */
   hasChanges: boolean;
@@ -140,6 +142,9 @@ export async function preview(deps: SyncDeps, opts: { rebuild?: boolean } = {}):
     !!opts.rebuild || (!!manifestRaw && manifestRaw.rootFolderId !== deps.rootFolderId);
   const manifest = manifestRaw ?? emptyManifest(deps.rootFolderId);
   const indexed = new Set(index?.matches.map((m) => m.id));
+  const roundById = new Map(index?.matches.map((m) => [m.id, m.round ?? null]));
+  // 다시 받지는 않지만 라운드가 파일 이름과 다른 경기의 대회 (라운드 기능 이전 데이터, 해석 규칙 변경)
+  const roundsStale = new Set<string>();
 
   const items: PreviewItem[] = [];
   const seen = new Set<string>();
@@ -161,7 +166,11 @@ export async function preview(deps: SyncDeps, opts: { rebuild?: boolean } = {}):
         (!prev.matchId && prev.warnings?.some((w) => w.code === 'DUPLICATE_MATCH'))
       )
         status = 'changed';
-      else status = 'unchanged';
+      else {
+        status = 'unchanged';
+        if (prev.matchId && roundById.get(prev.matchId) !== roundFromFileName(f.name))
+          roundsStale.add(cid);
+      }
       items.push({
         fileId: f.id,
         name: f.name,
@@ -190,7 +199,9 @@ export async function preview(deps: SyncDeps, opts: { rebuild?: boolean } = {}):
   const before = new Map(index?.competitions.map((c) => [c.id, c]));
   const now = drive.map(competitionInput);
   const competitionsChanged = [
+    ...roundsStale,
     ...now
+      .filter((c) => !roundsStale.has(c.id))
       .filter((c) => {
         const b = before.get(c.id);
         return (
@@ -350,7 +361,7 @@ export async function run(
       const meta = unchangedMeta.get(it.fileId)!;
       const prev = manifest.files[it.fileId]!;
       records.set(it.fileId, {
-        meta: { ...meta, id },
+        meta: { ...meta, id, round: roundFromFileName(it.name) },
         rosters: prev.rosters!,
         stats: statsById.get(meta.id),
       });

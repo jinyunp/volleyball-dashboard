@@ -5,7 +5,7 @@
 import { kstDate } from './dates';
 import { rallyPhase } from './possessions';
 import { scoreState } from './stats/clutch';
-import type { Filters, Rally, Side } from './types';
+import type { Filters, PostseasonRound, Rally, Round, Side } from './types';
 
 /** 랠리 단위 필터가 하나라도 켜져 있는지 ("필터 적용됨" 칩) */
 export function hasRallyFilter(f: Filters): boolean {
@@ -33,7 +33,7 @@ const dayKey = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? d.replace(/-/g, '
  * teamCode 를 주면 상대 = 그 팀의 맞상대, 없으면 두 팀 중 하나라도 해당하면 통과 (대회 화면).
  */
 export function matchPassesFilters(
-  m: { date: string; home: string; away: string; round?: number | null },
+  m: { date: string; home: string; away: string; round?: Round | null },
   f: Filters,
   teamCode?: string,
 ): boolean {
@@ -55,9 +55,29 @@ export function matchPassesFilters(
   return true;
 }
 
-/** 경기 목록에 있는 라운드 (오름차순). 라운드 없는 파일만 있으면 빈 배열 */
-export function availableRounds(matches: { round?: number | null }[]): number[] {
-  const s = new Set<number>();
+/** 포스트시즌 순서: 준플레이오프 → 플레이오프 → 챔프전 */
+export const POSTSEASON_ROUNDS: readonly PostseasonRound[] = ['SPO', 'PO', 'CH'];
+
+/** 라운드 정렬: 정규 라운드 번호 오름차순, 그 뒤에 포스트시즌 */
+export function compareRounds(a: Round, b: Round): number {
+  const rank = (r: Round) =>
+    typeof r === 'number' ? r : 1000 + POSTSEASON_ROUNDS.indexOf(r as PostseasonRound);
+  return rank(a) - rank(b);
+}
+
+/** 문자열(URL 쿼리·선택 상자 값) → 라운드. 잘못된 값은 undefined */
+export function parseRound(s: string): Round | undefined {
+  const t = s.trim().toUpperCase();
+  if (/^\d+$/.test(t)) {
+    const n = Number(t);
+    return n >= 1 && n <= 99 ? n : undefined;
+  }
+  return (POSTSEASON_ROUNDS as readonly string[]).includes(t) ? (t as PostseasonRound) : undefined;
+}
+
+/** 경기 목록에 있는 라운드 (정규 → 포스트시즌 순). 라운드 없는 파일만 있으면 빈 배열 */
+export function availableRounds(matches: { round?: Round | null }[]): Round[] {
+  const s = new Set<Round>();
   for (const m of matches) if (m.round != null) s.add(m.round);
-  return [...s].sort((a, b) => a - b);
+  return [...s].sort(compareRounds);
 }

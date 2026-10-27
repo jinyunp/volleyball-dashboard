@@ -17,6 +17,8 @@ import { MatchListCard, MatchSummaryCard } from './MatchCards';
 import { StandingsCard } from './StandingsCard';
 import { SoBpScatterCard, TeamRankingCard } from './TeamRankingCards';
 import { useCompetitionView } from './useCompetitionView';
+import { parseRound } from '../../engine/filters';
+import { roundLabel } from '../../i18n/format';
 import styles from './competition.module.css';
 
 export default function CompetitionPage() {
@@ -79,10 +81,13 @@ function CompetitionBody({ doc, index }: { doc: CompetitionDoc; index: DataIndex
           <LabeledSelect
             label={t('filter.round')}
             value={filters.rounds?.length === 1 ? String(filters.rounds[0]) : ''}
-            onChange={(v) => setFilters({ rounds: v ? [Number(v)] : undefined })}
+            onChange={(v) => {
+              const r = parseRound(v);
+              setFilters({ rounds: r === undefined ? undefined : [r] });
+            }}
             options={[
               { value: '', label: t('filter.all') },
-              ...view.rounds.map((n) => ({ value: String(n), label: t('filter.roundN', { n }) })),
+              ...view.rounds.map((r) => ({ value: String(r), label: roundLabel(t, r) })),
             ]}
           />
         )}
