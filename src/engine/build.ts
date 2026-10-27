@@ -218,11 +218,43 @@ export function buildCompetitionDoc(c: CompetitionInput, matches: MatchRecord[])
 }
 
 /**
- * 같은 팀으로 묶는 키 (docs/09 Q9): 팀 코드는 시즌마다 규칙 없이 바뀌므로 약칭(shortCode)으로 묶는다.
- * 약칭이 비어 있으면 코드를 쓴다
+ * 같은 팀으로 묶는 키들 (docs/09 Q9): 팀 코드는 시즌마다 규칙 없이 바뀌므로
+ * 약칭(shortCode, 비어 있으면 코드) 또는 팀 이름이 같으면 같은 팀이다.
+ * (예: KOREAN AIR 가 대회에 따라 약칭 KAL / KOR 로 입력된 경우 이름으로 묶인다)
  */
-export function teamGroupKey(ref: Pick<TeamRef, 'code' | 'shortCode'>): string {
-  return (ref.shortCode.trim() || ref.code).toUpperCase();
+export function teamGroupKeys(ref: Pick<TeamRef, 'code' | 'shortCode' | 'name'>): string[] {
+  const keys = [`s:${(ref.shortCode.trim() || ref.code).toUpperCase()}`];
+  const name = ref.name.trim().replace(/\s+/g, ' ').toUpperCase();
+  if (name) keys.push(`n:${name}`);
+  return keys;
+}
+
+/**
+ * 팀 코드 → 묶음 ID. 약칭·이름 중 하나라도 겹치면 이어서 한 묶음 (A–B 약칭 같음, B–C 이름 같음 → A·B·C 한 팀)
+ */
+export function groupTeams(
+  refs: Pick<TeamRef, 'code' | 'shortCode' | 'name'>[],
+): Map<string, string> {
+  const parent = new Map<string, string>();
+  const find = (k: string): string => {
+    let r = k;
+    while (parent.has(r) && parent.get(r) !== r) r = parent.get(r)!;
+    parent.set(k, r);
+    return r;
+  };
+  const union = (a: string, b: string) => {
+    const ra = find(a);
+    const rb = find(b);
+    if (ra !== rb) parent.set(rb, ra);
+  };
+  for (const ref of refs) {
+    const keys = [`c:${ref.code}`, ...teamGroupKeys(ref)];
+    for (const k of keys) if (!parent.has(k)) parent.set(k, k);
+    for (const k of keys.slice(1)) union(keys[0]!, k);
+  }
+  const out = new Map<string, string>();
+  for (const ref of refs) out.set(ref.code, find(`c:${ref.code}`));
+  return out;
 }
 
 export function buildIndex(input: {
@@ -235,13 +267,14 @@ export function buildIndex(input: {
 }): DataIndex {
   const all = input.competitions.flatMap((c) => c.matches).sort(byDate);
 
-  // 팀: 약칭으로 묶고 대표 코드·이름은 가장 최근 경기 것. 선수는 ID 로 합친다 (최근 경기 명단이 이긴다)
+  // 팀: 약칭 또는 이름으로 묶고 대표 코드·이름은 가장 최근 경기 것. 선수는 ID 로 합친다 (최근 경기 명단이 이긴다)
+  const groupOf = groupTeams(all.flatMap((m) => [m.meta.home, m.meta.away]));
   const teams = new Map<string, { meta: TeamMeta; players: Map<string, PlayerMeta> }>();
   const profiles = new Map<string, PlayerMeta['profile']>();
   for (const m of all) {
     for (const s of ['home', 'away'] as const) {
       const ref = m.meta[s];
-      const key = teamGroupKey(ref);
+      const key = groupOf.get(ref.code)!;
       let t = teams.get(key);
       if (!t) {
         t = { meta: { ...ref, aliases: [], players: [] }, players: new Map() };

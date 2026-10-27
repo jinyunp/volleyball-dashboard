@@ -9,6 +9,7 @@ import {
   buildCompetitionDoc,
   buildIndex,
   buildMatchDoc,
+  groupTeams,
   makeMatchId,
   roundFromFileName,
   type CompetitionInput,
@@ -67,6 +68,8 @@ export interface Preview {
   counts: Record<FileStatus, number>;
   /** 대회 이름·순서가 바뀌었거나, 대회 폴더가 생기고 없어졌거나, 경기 라운드를 다시 읽어야 하는 대회 ID */
   competitionsChanged: string[];
+  /** 팀 묶는 규칙(약칭·이름)으로 다시 묶으면 index.json 의 팀이 달라지는지 */
+  teamsRegrouped: boolean;
   /** 반영할 것이 있는지 */
   hasChanges: boolean;
   /** 내부: 실행에 쓰는 원본 */
@@ -126,6 +129,16 @@ function competitionInput(c: DriveCompetition): CompetitionInput {
 /** 대회 표시 순서: meta.order → 이름 */
 const byOrder = (a: CompetitionInput, b: CompetitionInput) =>
   (a.order ?? Infinity) - (b.order ?? Infinity) || a.name.localeCompare(b.name);
+
+/** 지금 규칙으로 팀을 다시 묶으면 index 의 팀 구성이 달라지는지 (규칙 변경 뒤 경기를 다시 받지 않고 반영) */
+export function teamsRegrouped(index: DataIndex | null): boolean {
+  if (!index) return false;
+  const groupOf = groupTeams(index.matches.flatMap((m) => [m.home, m.away]));
+  if (new Set(groupOf.values()).size !== index.teams.length) return true;
+  return index.teams.some(
+    (t) => new Set([t.code, ...t.aliases].map((c) => groupOf.get(c))).size !== 1,
+  );
+}
 
 const versionOf = (f: DriveFile) => f.md5Checksum ?? f.modifiedTime;
 
@@ -216,6 +229,7 @@ export async function preview(deps: SyncDeps, opts: { rebuild?: boolean } = {}):
     ...[...before.keys()].filter((id) => !now.some((c) => c.id === id)),
   ];
 
+  const regrouped = teamsRegrouped(index);
   const counts: Record<FileStatus, number> = { added: 0, changed: 0, removed: 0, unchanged: 0 };
   for (const it of items) counts[it.status]++;
   return {
@@ -224,8 +238,10 @@ export async function preview(deps: SyncDeps, opts: { rebuild?: boolean } = {}):
     items,
     counts,
     competitionsChanged,
+    teamsRegrouped: regrouped,
     hasChanges:
       rebuild ||
+      regrouped ||
       counts.added + counts.changed + counts.removed > 0 ||
       competitionsChanged.length > 0,
     drive,

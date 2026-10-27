@@ -4,7 +4,15 @@ import { useSearchParams } from 'react-router';
 import { useMatches } from '../../data/queries';
 import { availableRounds, matchPassesFilters } from '../../engine/filters';
 import { orientMatch, type OrientedMatch } from '../../engine/team';
-import type { DataIndex, Filters, MatchMeta, Round, Side, TeamMeta } from '../../engine/types';
+import type {
+  DataIndex,
+  Filters,
+  MatchMeta,
+  PlayerMeta,
+  Round,
+  Side,
+  TeamMeta,
+} from '../../engine/types';
 
 export const ALL_SCOPE = 'all';
 
@@ -32,16 +40,61 @@ export interface TeamScope {
 
 /** 대회 범위에 나온 팀 (대표 코드). all 이면 모든 팀 */
 export function teamsInScope(index: DataIndex, scope: string): TeamMeta[] {
-  if (scope === ALL_SCOPE) return index.teams;
-  const codes = new Set(
+  const codes = codesInScope(index, scope);
+  if (!codes) return index.teams;
+  return index.teams.filter((t) => codes.has(t.code) || t.aliases.some((a) => codes.has(a)));
+}
+
+/** 대회 범위에 나온 팀 코드 (별칭 포함, 원래 코드). all 이면 null = 전부 */
+function codesInScope(index: DataIndex, scope: string): Set<string> | null {
+  if (scope === ALL_SCOPE) return null;
+  return new Set(
     index.matches
       .filter((m) => m.competitionId === scope)
       .flatMap((m) => [m.home.code, m.away.code]),
   );
-  return index.teams.filter((t) => codes.has(t.code) || t.aliases.some((a) => codes.has(a)));
 }
 
-export function useTeamScope(index: DataIndex, team: TeamMeta, filters: Filters): TeamScope {
+/** 선수 ID 의 원래 팀 코드 (`KB26:HTE-96` → KB26) */
+export const playerTeamCode = (id: string) => id.slice(0, id.indexOf(':'));
+
+/**
+ * 대회 범위에 나온 그 팀 선수 (등번호순). all 이면 팀 전체.
+ * 선수 ID 는 그 경기의 원래 팀 코드로 시작하므로, 범위에 나온 팀 코드로 고른다 (docs/09 Q11).
+ */
+export function playersInScope(index: DataIndex, team: TeamMeta, scope: string): PlayerMeta[] {
+  const codes = codesInScope(index, scope);
+  return team.players
+    .filter((p) => !codes || codes.has(playerTeamCode(p.id)))
+    .sort((a, b) => a.shirtNumber - b.shirtNumber);
+}
+
+/** 그 팀 코드가 나온 가장 최근 대회 (선수 화면 기본 범위) */
+export function latestCompetitionOf(index: DataIndex, teamCode: string): string | undefined {
+  let best: MatchMeta | undefined;
+  for (const m of index.matches)
+    if ((m.home.code === teamCode || m.away.code === teamCode) && (!best || m.date > best.date))
+      best = m;
+  return best?.competitionId;
+}
+
+/** 가장 최근 경기가 있는 대회 (선수를 고르기 전 기본 범위) */
+export function latestCompetition(index: DataIndex): string {
+  let best: MatchMeta | undefined;
+  for (const m of index.matches) if (!best || m.date > best.date) best = m;
+  return best?.competitionId ?? ALL_SCOPE;
+}
+
+/**
+ * @param preferred ?c= 가 없을 때 기본 범위 (선수 화면: 그 선수의 원래 팀 코드가 나온 최근 대회).
+ *   없으면 팀이 나온 가장 최근 대회
+ */
+export function useTeamScope(
+  index: DataIndex,
+  team: TeamMeta,
+  filters: Filters,
+  preferred?: string,
+): TeamScope {
   const [params, setParams] = useSearchParams();
   const param = params.get('c');
 
@@ -72,9 +125,12 @@ export function useTeamScope(index: DataIndex, team: TeamMeta, filters: Filters)
     };
   }, [index, team]);
 
-  const scope =
-    param === ALL_SCOPE || base.competitions.some((c) => c.id === param)
-      ? param!
+  const valid = (v: string | null | undefined): v is string =>
+    v === ALL_SCOPE || base.competitions.some((c) => c.id === v);
+  const scope = valid(param)
+    ? param
+    : valid(preferred)
+      ? preferred
       : (base.competitions[0]?.id ?? ALL_SCOPE);
   const competitionIds = scope === ALL_SCOPE ? base.competitions.map((c) => c.id) : [scope];
 

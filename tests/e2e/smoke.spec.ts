@@ -392,6 +392,43 @@ test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 세터 배분 
   await context.close();
 });
 
+test('선수 화면: 대회 범위 → 팀 → 선수 순, 목록은 그 범위에 나온 팀·선수만', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ locale: 'ko-KR' });
+  const page = await context.newPage();
+  await page.goto('/p/HYUN26%3ALLM-90');
+  // 선택 상자 순서: 대회 범위 → 팀 → 선수
+  await expect(page.getByRole('combobox', { name: /^선수/ })).toBeVisible();
+  const labels = await page
+    .getByRole('combobox')
+    .evaluateAll((els) =>
+      els.map((e) => e.closest('label')?.querySelector('span')?.textContent ?? ''),
+    );
+  expect(labels.slice(0, 3)).toEqual(['대회 범위', '팀', '선수']);
+
+  await page.getByLabel('대회 범위').selectOption({ label: 'Fixture Cup' });
+  // 지금 선수가 그 대회에 있으면 그대로
+  await expect(page).toHaveURL(/\/p\/HYUN26%3ALLM-90\?.*c=c_[0-9a-f]{10}/);
+  const teamSelect = page.getByRole('combobox', { name: /^팀/ });
+  await expect(teamSelect.locator('option')).toHaveText(['HYUNDAI', 'TIANJIN']);
+  // 선수 목록 = 이 대회에 나온 HYUNDAI 선수만 (다른 대회의 HYUNDAI 선수 제외)
+  const playerSelect = page.getByRole('combobox', { name: /^선수/ });
+  const prefixes = () =>
+    playerSelect
+      .locator('option')
+      .evaluateAll((os) => [
+        ...new Set(os.map((o) => (o as HTMLOptionElement).value.split(':')[0])),
+      ]);
+  await expect.poll(prefixes).toEqual(['HYUN26']);
+
+  // 팀을 바꾸면 그 팀의 첫 선수로 (범위 유지)
+  await teamSelect.selectOption({ label: 'TIANJIN' });
+  await expect(page).toHaveURL(/\/p\/TJ%3A[^?]+\?.*c=c_[0-9a-f]{10}/);
+  await expect.poll(prefixes).toEqual(['TJ']);
+  await context.close();
+});
+
 test('선수 화면: #16 블로커 수별 = 기준값, 포지션 코드 매핑, 카드 추가·빼기', async ({
   browser,
 }) => {

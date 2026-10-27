@@ -4,7 +4,14 @@ import type { CompetitionDoc, DataIndex, SyncManifest } from '../../../src/engin
 import { createDrive } from '../../../src/sync/drive';
 import { createGitHub } from '../../../src/sync/github';
 import { createHttp, HttpError, redact } from '../../../src/sync/http';
-import { commitMessage, competitionIdOf, paths, preview, run } from '../../../src/sync/pipeline';
+import {
+  commitMessage,
+  competitionIdOf,
+  paths,
+  preview,
+  run,
+  teamsRegrouped,
+} from '../../../src/sync/pipeline';
 import { FakeDrive, FakeRepo, fakeTransport, vsmText } from './fakeServer';
 
 const GH_TOKEN = 'github_pat_SECRET1234567890abcdef';
@@ -227,6 +234,43 @@ describe('pipeline: 추가 1 · 변경 1 · 삭제 1', () => {
     });
     // 한 번 채우면 다음에는 바뀐 것이 없다
     expect((await preview(s.deps)).hasChanges).toBe(false);
+  });
+
+  it('팀 묶는 규칙이 바뀌면 (약칭 → 약칭·이름) 다시 받지 않고 index 의 팀만 다시 묶는다', async () => {
+    // 예전 규칙으로 묶인 상태 흉내: index 의 팀을 코드마다 따로 (별칭 없음)
+    const index = s.read<DataIndex>(paths.index);
+    const codes = [...new Set(index.matches.flatMap((m) => [m.home, m.away]))];
+    const byCode = new Map(codes.map((r) => [r.code, r]));
+    index.teams = [...byCode.values()].map((r) => ({ ...r, aliases: [], players: [] }));
+    expect(teamsRegrouped(index)).toBe(true);
+    s.repo.files.set(paths.index, JSON.stringify(index));
+    s.drive.downloads = [];
+
+    const pv = await preview(s.deps);
+    expect(pv.counts.unchanged).toBe(4);
+    expect(pv.teamsRegrouped).toBe(true);
+    expect(pv.hasChanges).toBe(true);
+    await run(s.deps, pv);
+    expect(s.drive.downloads.filter((n) => n.endsWith('.vsm'))).toEqual([]);
+    const after = s.read<DataIndex>(paths.index);
+    expect(teamsRegrouped(after)).toBe(false);
+    expect((await preview(s.deps)).hasChanges).toBe(false);
+  });
+
+  it('teamsRegrouped: 같은 이름인데 두 팀이면 true, 한 팀(별칭)이면 false', () => {
+    const ref = (code: string, shortCode: string) => ({ code, shortCode, name: 'KOREAN AIR' });
+    const m = (home: ReturnType<typeof ref>) =>
+      ({ home, away: { code: 'X', shortCode: 'X', name: 'X' } }) as DataIndex['matches'][number];
+    const team = (code: string, aliases: string[] = []) =>
+      ({ code, shortCode: code, name: code, aliases, players: [] }) as DataIndex['teams'][number];
+    const base = { schemaVersion: 1 as const, generatedAt: '', competitions: [] };
+    const matches = [m(ref('KAL', 'KAL')), m(ref('KAL26', 'KOR'))];
+    expect(
+      teamsRegrouped({ ...base, matches, teams: [team('KAL'), team('KAL26'), team('X')] }),
+    ).toBe(true);
+    expect(teamsRegrouped({ ...base, matches, teams: [team('KAL26', ['KAL']), team('X')] })).toBe(
+      false,
+    );
   });
 
   it('전체 다시 만들기: 모든 파일을 다시 받는다', async () => {

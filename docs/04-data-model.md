@@ -62,13 +62,14 @@ raw vsm JSON
 
 ## 5. 같은 팀 묶기 (자동, docs/09 Q9)
 
-팀 코드는 시즌마다 규칙 없이 바뀐다 (`HYUN26` 은 있지만 `HYUN25` 는 없다). 그래서 코드가 아니라 **약칭**(`shortCode`, vsm 의 팀 약칭, 예: `HYU`)으로 같은 팀을 묶는다. 별칭 파일은 쓰지 않는다.
+팀 코드는 시즌마다 규칙 없이 바뀐다 (`HYUN26` 은 있지만 `HYUN25` 는 없다). 그래서 코드가 아니라 **약칭**(`shortCode`, vsm 의 팀 약칭, 예: `HYU`) **또는 팀 이름**이 같으면 같은 팀으로 묶는다. 별칭 파일은 쓰지 않는다.
 
-- 묶는 키 = `shortCode` 를 대문자로 (비어 있으면 `code`). `engine/build.ts` 의 `teamGroupKey`.
+- 묶는 키 = `shortCode` 대문자(비어 있으면 `code`)와 팀 이름(대문자, 공백 정리). 둘 중 하나라도 같으면 같은 팀이고, 이어지면 모두 한 팀 (`engine/build.ts` 의 `teamGroupKeys`, `groupTeams`). 예: KOREAN AIR 가 25-26 V-League 에서는 `KAL`/`KAL`, 2026 Friendlymatch 에서는 `KAL26`/`KOR` → 이름으로 한 팀.
+- 규칙이 바뀌면 관리자 업데이트 미리보기가 `teamsRegrouped` 로 알리고, 경기를 다시 받지 않고 index.json 의 팀만 다시 묶는다.
 - `TeamMeta.code` = 가장 최근 경기의 코드 (팀 화면 주소 `/t/<code>`), `name`·`shortCode` 도 최근 경기 것.
-- `TeamMeta.aliases` = 같은 약칭으로 묶인 이전 코드. 예전 코드로 된 주소도 같은 팀 화면을 연다.
+- `TeamMeta.aliases` = 같은 팀으로 묶인 이전 코드. 예전 코드로 된 주소도 같은 팀 화면을 연다.
 - 선수 ID 는 원래 경기의 팀 코드를 그대로 쓴다 (`HYUN26:7`). 시즌을 넘는 선수 추적은 Q11 (보류).
-- 주의: 다른 팀이 같은 약칭을 쓰면 한 팀으로 묶인다. 그런 경우 vsm 의 약칭을 고친다.
+- 주의: 다른 팀이 같은 약칭이나 같은 이름을 쓰면 한 팀으로 묶인다. 그런 경우 vsm 의 약칭·이름을 고친다.
 
 ## 6. 포지션
 

@@ -16,7 +16,16 @@ import { FOCUS, playerSummary } from '../../engine/team';
 import type { DataIndex, PlayerMeta, Position, TeamMeta } from '../../engine/types';
 import { useFilters } from '../../state/filterStore';
 import { PageShell } from '../PageShell';
-import { ALL_SCOPE, useOrientedMatches, useTeamScope } from '../team/scope';
+import {
+  ALL_SCOPE,
+  latestCompetition,
+  latestCompetitionOf,
+  playersInScope,
+  playerTeamCode,
+  teamsInScope,
+  useOrientedMatches,
+  useTeamScope,
+} from '../team/scope';
 import { SetterContextCard, SetterRotationCard } from '../team/SetterCards';
 import styles from '../team/team.module.css';
 import {
@@ -84,29 +93,63 @@ export default function PlayerPage() {
   return <PlayerBody index={index.data} team={team} info={info} missing={!!playerId && !info} />;
 }
 
+/**
+ * 대회 범위 → 팀 → 선수 순으로 고른다 (팀 화면과 같은 방식).
+ * 팀 목록은 그 범위에 나온 팀만, 선수 목록은 그 범위에 나온 그 팀 선수만.
+ */
 function PlayerPicker({
   index,
+  scope,
   team,
   info,
 }: {
   index: DataIndex;
+  /** 현재 대회 범위 (대회 ID 또는 all) */
+  scope: string;
   team?: TeamMeta;
   info?: PlayerMeta;
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { search } = useLocation();
-  const teams = [...index.teams].sort((a, b) => a.name.localeCompare(b.name));
-  const go = (id: string) => void navigate(`/p/${encodeURIComponent(id)}${search}`);
+  const byName = (a: TeamMeta, b: TeamMeta) => a.name.localeCompare(b.name);
+  const teams = [...teamsInScope(index, scope)].sort(byName);
+  const players = team ? playersInScope(index, team, scope) : [];
+
+  const go = (c: string, id?: string) => {
+    const q = new URLSearchParams(search);
+    q.set('c', c);
+    void navigate(`/p${id ? `/${encodeURIComponent(id)}` : ''}?${q.toString()}`);
+  };
+  // 범위를 바꾸면: 지금 선수가 그 범위에 있으면 그대로, 아니면 같은 팀(없으면 첫 팀)의 첫 선수
+  const changeScope = (c: string) => {
+    if (team && info && playersInScope(index, team, c).some((p) => p.id === info.id))
+      return go(c, info.id);
+    const inScope = [...teamsInScope(index, c)].sort(byName);
+    const tm = (team && inScope.find((x) => x.code === team.code)) ?? inScope[0];
+    go(c, tm && playersInScope(index, tm, c)[0]?.id);
+  };
+  const changeTeam = (code: string) => {
+    const tm = index.teams.find((x) => x.code === code);
+    const first = tm && playersInScope(index, tm, scope)[0];
+    if (first) go(scope, first.id);
+  };
+
   return (
     <>
       <LabeledSelect
+        label={t('team.scope')}
+        value={scope}
+        onChange={changeScope}
+        options={[
+          ...index.competitions.map((c) => ({ value: c.id, label: c.name })),
+          { value: ALL_SCOPE, label: t('team.allCompetitions') },
+        ]}
+      />
+      <LabeledSelect
         label={t('team.pick')}
         value={team?.code ?? ''}
-        onChange={(code) => {
-          const tm = index.teams.find((x) => x.code === code);
-          if (tm?.players[0]) go(tm.players[0].id);
-        }}
+        onChange={changeTeam}
         options={[
           ...(team ? [] : [{ value: '', label: '–' }]),
           ...teams.map((x) => ({ value: x.code, label: x.name })),
@@ -116,8 +159,11 @@ function PlayerPicker({
         <LabeledSelect
           label={t('player.pick')}
           value={info?.id ?? ''}
-          onChange={go}
-          options={team.players.map((p) => ({ value: p.id, label: `#${p.shirtNumber} ${p.name}` }))}
+          onChange={(id) => go(scope, id)}
+          options={[
+            ...(info && players.some((p) => p.id === info.id) ? [] : [{ value: '', label: '–' }]),
+            ...players.map((p) => ({ value: p.id, label: `#${p.shirtNumber} ${p.name}` })),
+          ]}
         />
       )}
     </>
@@ -136,12 +182,17 @@ function PlayerBody({
   missing: boolean;
 }) {
   const { t } = useTranslation();
+  const [params] = useSearchParams();
   if (!team || !info) {
+    // 선수를 고르기 전: ?c= 가 있으면 그 범위, 없으면 가장 최근 경기의 대회
+    const c = params.get('c');
+    const pickScope =
+      c === ALL_SCOPE || index.competitions.some((x) => x.id === c) ? c! : latestCompetition(index);
     return (
       <div className={styles.page}>
         <h1 className="sr-only">{t('nav.player')}</h1>
         <div className={styles.toolbar}>
-          <PlayerPicker index={index} team={team} />
+          <PlayerPicker index={index} scope={pickScope} team={team} />
         </div>
         <p className={styles.empty}>{missing ? t('player.notFound') : t('player.choose')}</p>
       </div>
@@ -154,7 +205,13 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
   const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const filters = useFilters();
-  const scope = useTeamScope(index, team, filters);
+  // ?c= 가 없으면 이 선수의 원래 팀 코드가 나온 최근 대회 (팀이 시즌마다 코드를 바꿔도 선수 기록이 있는 범위)
+  const scope = useTeamScope(
+    index,
+    team,
+    filters,
+    latestCompetitionOf(index, playerTeamCode(info.id)),
+  );
   const loaded = useOrientedMatches(scope);
   const filtered = hasRallyFilter(filters);
 
@@ -251,7 +308,7 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
     <div className={styles.page}>
       <h1 className="sr-only">{`#${info.shirtNumber} ${info.name}`}</h1>
       <div className={styles.toolbar}>
-        <PlayerPicker index={index} team={team} info={info} />
+        <PlayerPicker index={index} scope={scope.scope} team={team} info={info} />
         <span className={styles.badge} data-testid="position-badge">
           {t(`position.${info.position}`)}
           {info.positionBasis === 'plays' && ` (${t('player.basis.plays')})`}
@@ -273,15 +330,6 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
             {t('player.resetWidgets')}
           </button>
         )}
-        <LabeledSelect
-          label={t('team.scope')}
-          value={scope.scope}
-          onChange={scope.setScope}
-          options={[
-            ...scope.competitions.map((c) => ({ value: c.id, label: c.name })),
-            { value: ALL_SCOPE, label: t('team.allCompetitions') },
-          ]}
-        />
         <FilterBar show={PAGE_FILTERS.player} rounds={scope.rounds} opponents={scope.opponents} />
       </div>
 

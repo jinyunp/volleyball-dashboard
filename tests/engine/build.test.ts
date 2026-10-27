@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildCompetitionDoc,
   buildIndex,
+  groupTeams,
   buildMatchDoc,
   resolveMatchIds,
   type MatchIdCandidate,
@@ -85,6 +86,29 @@ describe('buildCompetitionDoc / buildIndex', () => {
     // 선수 ID 는 원래 팀 코드를 쓴다 (TJ:..., TJ25:...)
     expect(new Set(tj.players.map((p) => p.id.split(':')[0]))).toEqual(new Set(['TJ', 'TJ25']));
     expect(index.competitions[0]).toMatchObject({ id: 'c_a', order: 1, matchIds: ['m-b', 'm-a'] });
+  });
+});
+
+describe('groupTeams (약칭 또는 이름이 같으면 같은 팀)', () => {
+  const ref = (code: string, shortCode: string, name: string) => ({ code, shortCode, name });
+  it('약칭이 달라도 이름이 같으면 묶는다 (KOREAN AIR: KAL / KOR)', () => {
+    const g = groupTeams([
+      ref('KAL', 'KAL', 'KOREAN AIR'),
+      ref('KAL26', 'KOR', 'Korean  Air '),
+      ref('KB', 'KB', 'KB'),
+      ref('KB26', 'KB', 'KB'),
+    ]);
+    expect(g.get('KAL')).toBe(g.get('KAL26'));
+    expect(g.get('KB')).toBe(g.get('KB26'));
+    expect(g.get('KAL')).not.toBe(g.get('KB'));
+  });
+  it('약칭·이름이 이어지면 한 팀 (A–B 약칭, B–C 이름)', () => {
+    const g = groupTeams([ref('A', 'X', 'Alpha'), ref('B', 'X', 'Beta'), ref('C', 'Y', 'Beta')]);
+    expect(new Set([g.get('A'), g.get('B'), g.get('C')]).size).toBe(1);
+  });
+  it('약칭이 비어 있으면 코드로', () => {
+    const g = groupTeams([ref('P', '', 'P1'), ref('Q', '', 'Q1')]);
+    expect(g.get('P')).not.toBe(g.get('Q'));
   });
 });
 
