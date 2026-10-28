@@ -13,6 +13,7 @@ import type {
   Side,
   TeamMeta,
 } from '../../engine/types';
+import { useTeamDisplayName } from '../../i18n/teamName';
 
 export const ALL_SCOPE = 'all';
 
@@ -97,12 +98,13 @@ export function useTeamScope(
 ): TeamScope {
   const [params, setParams] = useSearchParams();
   const param = params.get('c');
+  const display = useTeamDisplayName();
 
   const base = useMemo(() => {
     const alias = new Map<string, string>();
     const names = new Map<string, string>();
     for (const t of index.teams) {
-      names.set(t.code, t.name);
+      names.set(t.code, display(t.name));
       for (const a of t.aliases) alias.set(a, t.code);
     }
     const canonical = (c: string) => alias.get(c) ?? c;
@@ -123,7 +125,7 @@ export function useTeamScope(
       competitions,
       teamName: (c: string) => names.get(canonical(c)) ?? c,
     };
-  }, [index, team]);
+  }, [index, team, display]);
 
   const valid = (v: string | null | undefined): v is string =>
     v === ALL_SCOPE || base.competitions.some((c) => c.id === v);

@@ -1,8 +1,14 @@
 // T-3 팀 랭킹: 지표를 고르면 팀 순위 막대 + 사이드아웃% × 브레이크% 산점도. 모두 대회 전체 시도 합산
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
-import { EChart, ratioTip, type EChartOption } from '../../components/charts';
+import {
+  EChart,
+  placeLabels,
+  ratioTip,
+  type EChartInstance,
+  type EChartOption,
+} from '../../components/charts';
 import { formatStat } from '../../components/format';
 import { InfoTip } from '../../components/InfoTip';
 import { LabeledSelect } from '../../components/Segmented';
@@ -102,6 +108,13 @@ export function TeamRankingCard({ view }: { view: CompetitionView }) {
   );
 }
 
+/** 산점도 점 지름, 라벨 글자 크기 (라벨 폭은 약칭 글자 수로 어림) */
+const DOT = 10;
+const LABEL_FONT = 11;
+const LABEL_CHAR_W = 7;
+const LABEL_H = 14;
+const SERIES_ID = 'teams';
+
 export function SoBpScatterCard({ view }: { view: CompetitionView }) {
   const { t } = useTranslation();
   const theme = useEchartsTheme();
@@ -110,11 +123,53 @@ export function SoBpScatterCard({ view }: { view: CompetitionView }) {
     [view.matches, view.canonical],
   );
   const avg = competitionAverages(teams);
+  const pts = useMemo(
+    () => teams.filter((x) => x.sideout.pct !== null && x.break.pct !== null),
+    [teams],
+  );
+
+  // 라벨 자리: 그린 뒤 점의 화면 좌표로 정한다 (라벨끼리, 라벨과 점이 겹치지 않게)
+  const afterRender = useCallback(
+    (c: EChartInstance) => {
+      if (!pts.length) return;
+      const px = (v: [number, number]) => c.convertToPixel({ gridIndex: 0 }, v) as number[];
+      const xAxis = (c.getOption().xAxis as { min: number; max: number }[])[0]!;
+      const yAxis = (c.getOption().yAxis as { min: number; max: number }[])[0]!;
+      const [l, tp] = px([xAxis.min, yAxis.max]) as [number, number];
+      const [r, b] = px([xAxis.max, yAxis.min]) as [number, number];
+      const items = pts.map((x) => {
+        const [cx, cy] = px([x.sideout.pct!, x.break.pct!]) as [number, number];
+        const text = view.teamShort(x.code);
+        return { x: cx, y: cy, w: text.length * LABEL_CHAR_W + 2, h: LABEL_H };
+      });
+      const pos = placeLabels(items, { radius: DOT / 2, bounds: { l, t: tp, r, b } });
+      // 점마다 라벨 위치: 점 상자(왼쪽 위 = 중심 − 반지름) 기준 오프셋
+      c.setOption({
+        series: [
+          {
+            id: SERIES_ID,
+            data: pts.map((x, i) => {
+              const q = pos[i]!;
+              const it = items[i]!;
+              return {
+                value: [x.sideout.pct, x.break.pct],
+                label: {
+                  position: [q.left - (it.x - DOT / 2), q.top - (it.y - DOT / 2)],
+                  align: 'left',
+                  verticalAlign: 'top',
+                },
+              };
+            }),
+          },
+        ],
+      });
+    },
+    [pts, view],
+  );
 
   const option = useMemo<EChartOption>(() => {
     const so = t('metric.sideout');
     const bp = t('metric.break');
-    const pts = teams.filter((x) => x.sideout.pct !== null && x.break.pct !== null);
     const xs = pts.map((x) => x.sideout.pct!);
     const ys = pts.map((x) => x.break.pct!);
     const pad = 5;
@@ -149,17 +204,18 @@ export function SoBpScatterCard({ view }: { view: CompetitionView }) {
       },
       series: [
         {
+          id: SERIES_ID,
           type: 'scatter',
-          symbolSize: 10,
+          symbolSize: DOT,
           itemStyle: { color: theme.color[2] },
+          // 라벨 자리는 afterRender 에서 정한다 (처음 한 번은 점 오른쪽)
           label: {
             show: true,
-            position: 'top',
-            fontSize: 11,
+            position: 'right',
+            fontSize: LABEL_FONT,
             color: theme.textStyle.color,
             formatter: (p: { dataIndex: number }) => view.teamShort(pts[p.dataIndex]!.code),
           },
-          labelLayout: { hideOverlap: true },
           data: pts.map((x) => [x.sideout.pct, x.break.pct]),
           markLine: {
             silent: true,
@@ -174,11 +230,16 @@ export function SoBpScatterCard({ view }: { view: CompetitionView }) {
         },
       ],
     };
-  }, [teams, avg.sideout.pct, avg.break.pct, theme, t, view]);
+  }, [pts, avg.sideout.pct, avg.break.pct, theme, t, view]);
 
   return (
     <Card title={t('card.soBpScatter.title')} k="card.soBpScatter" span={6}>
-      <EChart option={option} label={t('card.soBpScatter.title')} height={300} />
+      <EChart
+        option={option}
+        label={t('card.soBpScatter.title')}
+        height={300}
+        afterRender={afterRender}
+      />
     </Card>
   );
 }

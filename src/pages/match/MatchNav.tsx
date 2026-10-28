@@ -7,6 +7,7 @@ import { compareRounds } from '../../engine/filters';
 import type { DataIndex, MatchMeta, Round } from '../../engine/types';
 import { toAppLanguage } from '../../i18n';
 import { formatKstDay, roundLabel } from '../../i18n/format';
+import { useTeamDisplayName } from '../../i18n/teamName';
 import styles from './matchNav.module.css';
 
 interface RoundGroup {
@@ -53,6 +54,7 @@ export function MatchNav({ index, current }: { index: DataIndex; current: MatchM
   const { t, i18n } = useTranslation();
   const lang = toAppLanguage(i18n.resolvedLanguage);
   const { search } = useLocation();
+  const display = useTeamDisplayName();
   const groups = groupMatches(index, lang);
   // 직접 펼치거나 접은 항목만 기억. 나머지는 보고 있는 경기의 대회·라운드만 펼친다
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
@@ -78,11 +80,15 @@ export function MatchNav({ index, current }: { index: DataIndex; current: MatchM
         >
           <span className={styles.date}>{formatKstDay(m.date, lang)}</span>
           <span className={styles.teams}>
-            <span className={m.result === 'home' ? styles.win : undefined}>{m.home.name}</span>
+            <span className={m.result === 'home' ? styles.win : undefined}>
+              {display(m.home.name)}
+            </span>
             <span className={styles.score}>
               {m.setsWon[0]}:{m.setsWon[1]}
             </span>
-            <span className={m.result === 'away' ? styles.win : undefined}>{m.away.name}</span>
+            <span className={m.result === 'away' ? styles.win : undefined}>
+              {display(m.away.name)}
+            </span>
             {incomplete && (
               <span className={styles.warn} title={t('matchList.incomplete')}>
                 <span aria-hidden="true">⚠</span>

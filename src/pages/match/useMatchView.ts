@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { filterRallies, hasRallyFilter } from '../../engine/filters';
 import { SIDES } from '../../engine/normalize';
 import type { Filters, MatchDoc, Rally, Side } from '../../engine/types';
+import { useTeamDisplayName } from '../../i18n/teamName';
 
 export interface MatchView {
   doc: MatchDoc;
@@ -17,6 +18,7 @@ export interface MatchView {
 }
 
 export function useMatchView(doc: MatchDoc, filters: Filters): MatchView {
+  const display = useTeamDisplayName();
   return useMemo(() => {
     const rallies = {} as Record<Side, Rally[]>;
     for (const s of SIDES) {
@@ -27,7 +29,7 @@ export function useMatchView(doc: MatchDoc, filters: Filters): MatchView {
       filters,
       rallies,
       filtered: hasRallyFilter(filters),
-      teamName: (s: Side) => doc.meta[s].name,
+      teamName: (s: Side) => display(doc.meta[s].name),
     };
-  }, [doc, filters]);
+  }, [doc, filters, display]);
 }

@@ -8,6 +8,7 @@ import {
 } from '../../engine/competition';
 import { availableRounds } from '../../engine/filters';
 import type { CompetitionDoc, DataIndex, Filters, PlayerMeta, Round } from '../../engine/types';
+import { useTeamDisplayName } from '../../i18n/teamName';
 
 export interface CompetitionView {
   doc: CompetitionDoc;
@@ -32,12 +33,13 @@ export function useCompetitionView(
   index: DataIndex,
   filters: Filters,
 ): CompetitionView {
+  const display = useTeamDisplayName();
   return useMemo(() => {
     const alias = new Map<string, string>();
     const names = new Map<string, string>();
     const shorts = new Map<string, string>();
     for (const t of index.teams) {
-      names.set(t.code, t.name);
+      names.set(t.code, display(t.name));
       shorts.set(t.code, t.shortCode);
       for (const a of t.aliases) alias.set(a, t.code);
     }
@@ -61,5 +63,5 @@ export function useCompetitionView(
         .sort((a, b) => a.name.localeCompare(b.name)),
       rounds: availableRounds(doc.matches),
     };
-  }, [doc, index, filters]);
+  }, [doc, index, filters, display]);
 }

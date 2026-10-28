@@ -141,7 +141,7 @@ test('경기 화면: 전체득점 87·89, 경기요약 그래프, 미확정 경�
   const box = page.locator('section', {
     has: page.getByRole('heading', { name: '팀 비교 박스스코어' }),
   });
-  const home = box.getByRole('row', { name: /HYUNDAI/ });
+  const home = box.getByRole('row', { name: /현대캐피탈/ });
   await expect(home).toContainText('-6.9');
   await expect(home).toContainText('45.4');
   await expect(home).toContainText('20.6');
@@ -159,7 +159,15 @@ test('경기 화면: 언어 전환 시 카드 제목이 영어로', async ({ bro
   const page = await context.newPage();
   await page.goto(FIXTURE_MATCH);
   await expect(page.getByRole('heading', { name: '득점 흐름' })).toBeVisible();
+  // 한국어 화면: 팀 이름은 국문 (src/config/teamNames.ts)
+  await expect(page.getByTestId('total-home').locator('xpath=ancestor::div[1]')).toContainText(
+    '현대캐피탈',
+  );
   await page.getByRole('button', { name: 'EN', exact: true }).click();
+  // 영어 화면: 원래 팀 이름
+  await expect(page.getByTestId('total-home').locator('xpath=ancestor::div[1]')).toContainText(
+    'HYUNDAI',
+  );
   for (const title of [
     'Score flow',
     'Team box score',
@@ -277,7 +285,7 @@ test('대회 화면: 순위표 다음 목록·요약 나란히, 행 클릭 → �
   const row = page.getByTestId('match-row-20261012-HYUN26-UHY');
   await row.click();
   await expect(row).toHaveAttribute('aria-current', 'true');
-  await expect(summary).toContainText('HYUNDAI vs HANYANG UNIV.');
+  await expect(summary).toContainText('현대캐피탈 vs 한양대');
   // 51번 경기 세트 점수 합: 100 : 84
   await expect(page.getByTestId('summary-total-home')).toHaveText('100');
   await expect(page.getByTestId('summary-total-away')).toHaveText('84');
@@ -331,10 +339,10 @@ test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 세터 배분 
   await page.getByLabel('대회 범위').selectOption({ label: 'Fixture Cup' });
   await expect(page).toHaveURL(/[?&]c=c_[0-9a-f]{10}/);
   const team = page.getByTestId('team-section');
-  // 대회 범위를 먼저 고르면 팀 목록은 그 대회 팀만
+  // 대회 범위를 먼저 고르면 팀 목록은 그 대회 팀만 (한국어 화면은 국문 팀 이름, 가나다순)
   await expect(page.getByRole('combobox', { name: /^팀/ }).locator('option')).toHaveText([
-    'HYUNDAI',
-    'TIANJIN',
+    '톈진',
+    '현대캐피탈',
   ]);
   // 대표 선발 라인업: 4세트 중 2세트 (세터 #20, 아포짓 #6)
   const court = team.getByTestId('lineup-court');
@@ -377,10 +385,10 @@ test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 세터 배분 
   }
   await expect(page.getByTestId('opponent-section')).toHaveCount(0);
 
-  // 상대팀 TIANJIN → 상대 기록 섹션 (기준값 원정 세터 배분 F55 B22 C18 P7 S2, 지수 76.2)
+  // 상대팀 TIANJIN(톈진) → 상대 기록 섹션 (기준값 원정 세터 배분 F55 B22 C18 P7 S2, 지수 76.2)
   await page.getByLabel('상대팀').selectOption('TJ');
   const opp = page.getByTestId('opponent-section');
-  await expect(opp.getByRole('heading', { name: '상대팀: TIANJIN' })).toBeVisible();
+  await expect(opp.getByRole('heading', { name: '상대팀: 톈진' })).toBeVisible();
   await expect(opp.getByTestId('setter-table').locator('tr[data-context="all"] td')).toHaveText([
     '55',
     '22',
@@ -411,7 +419,7 @@ test('선수 화면: 대회 범위 → 팀 → 선수 순, 목록은 그 범위�
   // 지금 선수가 그 대회에 있으면 그대로
   await expect(page).toHaveURL(/\/p\/HYUN26%3ALLM-90\?.*c=c_[0-9a-f]{10}/);
   const teamSelect = page.getByRole('combobox', { name: /^팀/ });
-  await expect(teamSelect.locator('option')).toHaveText(['HYUNDAI', 'TIANJIN']);
+  await expect(teamSelect.locator('option')).toHaveText(['톈진', '현대캐피탈']);
   // 선수 목록 = 이 대회에 나온 HYUNDAI 선수만 (다른 대회의 HYUNDAI 선수 제외)
   const playerSelect = page.getByRole('combobox', { name: /^선수/ });
   const prefixes = () =>
@@ -421,9 +429,12 @@ test('선수 화면: 대회 범위 → 팀 → 선수 순, 목록은 그 범위�
         ...new Set(os.map((o) => (o as HTMLOptionElement).value.split(':')[0])),
       ]);
   await expect.poll(prefixes).toEqual(['HYUN26']);
+  // 한국어 화면: 선수 목록은 국문 이름 (없으면 원본 이름)
+  await expect(playerSelect.locator('option:checked')).toHaveText('#16 레오');
+  await expect(playerSelect.locator('option', { hasText: '#20 이준협' })).toHaveCount(1);
 
   // 팀을 바꾸면 그 팀의 첫 선수로 (범위 유지)
-  await teamSelect.selectOption({ label: 'TIANJIN' });
+  await teamSelect.selectOption({ label: '톈진' });
   await expect(page).toHaveURL(/\/p\/TJ%3A[^?]+\?.*c=c_[0-9a-f]{10}/);
   await expect.poll(prefixes).toEqual(['TJ']);
   await context.close();

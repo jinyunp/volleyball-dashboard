@@ -94,6 +94,8 @@ CSS 변수로 정의하고 `<html data-theme="light|dark">` 로 전환. 기본�
 
 ## 6. 화면별 구성
 
+- 한국어 화면의 이름 표시: 팀 이름은 대회·경기·팀·선수 화면 모두 국문(`src/config/teamNames.ts`, 원본 팀 이름으로 찾음), 선수 이름은 대표 선발 라인업 카드와 선수 선택 목록에서 국문(`src/config/playerNames.ts`). 둘 다 추정값이고 표에 없으면 원본 이름. 영어 화면은 원본 이름. 산점도 점 라벨 등 약칭(shortCode) 표시는 그대로.
+
 ### 6.1 경기요약 visual (T-1, 재사용 컴포넌트 `<MatchSummaryBars>`)
 
 참고 이미지 형식을 따른다.

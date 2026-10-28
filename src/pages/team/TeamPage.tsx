@@ -212,10 +212,11 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
   };
   const scopeQuery = `?c=${encodeURIComponent(scope.scope)}`;
   const oppName = opponentCode ? scope.teamName(opponentCode) : '';
+  const teamLabel = scope.teamName(team.code);
 
   return (
     <div className={styles.page}>
-      <h1 className="sr-only">{team.name}</h1>
+      <h1 className="sr-only">{teamLabel}</h1>
       <div className={styles.toolbar}>
         <LabeledSelect
           label={t('team.scope')}
@@ -230,9 +231,9 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
           label={t('team.pick')}
           value={team.code}
           onChange={(code) => void navigate(`/t/${encodeURIComponent(code)}${search}`)}
-          options={[...scopeTeams]
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map((x) => ({ value: x.code, label: x.name }))}
+          options={scopeTeams
+            .map((x) => ({ value: x.code, label: scope.teamName(x.code) }))
+            .sort((a, b) => a.label.localeCompare(b.label))}
         />
         <FilterBar show={PAGE_FILTERS.team} rounds={scope.rounds} opponents={scope.opponents} />
       </div>
@@ -246,7 +247,7 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
       ) : (
         <>
           <TeamSection
-            name={team.name}
+            name={teamLabel}
             summary={summary}
             zones={zones}
             lineup={lineup}
@@ -255,7 +256,7 @@ function TeamBody({ index, team }: { index: DataIndex; team: TeamMeta }) {
             filtered={filtered}
             player={player}
             scopeQuery={scopeQuery}
-            heading={oppSummary ? t('team.ourSection', { name: team.name }) : undefined}
+            heading={oppSummary ? t('team.ourSection', { name: teamLabel }) : undefined}
             testId="team-section"
           />
           {oppSummary && oppZones && oppLineup && (

@@ -4,6 +4,7 @@ import { Card } from '../../components/Card';
 import { MatchSummaryBars } from '../../components/MatchSummaryBars';
 import { toAppLanguage } from '../../i18n';
 import { formatKstDateTime } from '../../i18n/format';
+import { useTeamDisplayName } from '../../i18n/teamName';
 import { SIDES } from '../../engine/normalize';
 import type { MatchDoc, Side } from '../../engine/types';
 import styles from './match.module.css';
@@ -12,11 +13,12 @@ export function ScoreboardCard({ doc }: { doc: MatchDoc }) {
   const { t, i18n } = useTranslation();
   const lang = toAppLanguage(i18n.resolvedLanguage);
   const { meta } = doc;
+  const display = useTeamDisplayName();
   const team = (s: Side) => (
     <div className={`${styles.sbTeam} ${s === 'away' ? styles.sbAway : ''}`}>
       <span className={styles.sbHead}>
         <span className={styles.teamDot} data-side={s} aria-hidden="true" />
-        <span className={styles.sbName}>{meta[s].name}</span>
+        <span className={styles.sbName}>{display(meta[s].name)}</span>
       </span>
       <span className={styles.sbTotal}>
         <span className={styles.sbTotalLabel}>{t('summary.totalPoints')}</span>
@@ -57,8 +59,8 @@ export function ScoreboardCard({ doc }: { doc: MatchDoc }) {
       {/* 경기요약 visual (docs/06 §6.1): 대회 탭에서 옮겨 옴 */}
       <div className={styles.summary}>
         <MatchSummaryBars
-          home={{ name: meta.home.name, values: meta.summary.home }}
-          away={{ name: meta.away.name, values: meta.summary.away }}
+          home={{ name: display(meta.home.name), values: meta.summary.home }}
+          away={{ name: display(meta.away.name), values: meta.summary.away }}
         />
       </div>
     </Card>

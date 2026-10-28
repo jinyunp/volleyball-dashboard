@@ -13,7 +13,10 @@ import { useIndex } from '../../data/queries';
 import { setterDistribution } from '../../engine/analysis/setterDistribution';
 import { hasRallyFilter } from '../../engine/filters';
 import { FOCUS, playerSummary } from '../../engine/team';
+import { playerNameKo } from '../../config/playerNames';
 import type { DataIndex, PlayerMeta, Position, TeamMeta } from '../../engine/types';
+import { toAppLanguage } from '../../i18n';
+import { useTeamDisplayName } from '../../i18n/teamName';
 import { useFilters } from '../../state/filterStore';
 import { PageShell } from '../PageShell';
 import {
@@ -109,10 +112,12 @@ function PlayerPicker({
   team?: TeamMeta;
   info?: PlayerMeta;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const ko = toAppLanguage(i18n.resolvedLanguage) === 'ko';
   const navigate = useNavigate();
   const { search } = useLocation();
-  const byName = (a: TeamMeta, b: TeamMeta) => a.name.localeCompare(b.name);
+  const display = useTeamDisplayName();
+  const byName = (a: TeamMeta, b: TeamMeta) => display(a.name).localeCompare(display(b.name));
   const teams = [...teamsInScope(index, scope)].sort(byName);
   const players = team ? playersInScope(index, team, scope) : [];
 
@@ -152,7 +157,7 @@ function PlayerPicker({
         onChange={changeTeam}
         options={[
           ...(team ? [] : [{ value: '', label: '–' }]),
-          ...teams.map((x) => ({ value: x.code, label: x.name })),
+          ...teams.map((x) => ({ value: x.code, label: display(x.name) })),
         ]}
       />
       {team && (
@@ -162,7 +167,11 @@ function PlayerPicker({
           onChange={(id) => go(scope, id)}
           options={[
             ...(info && players.some((p) => p.id === info.id) ? [] : [{ value: '', label: '–' }]),
-            ...players.map((p) => ({ value: p.id, label: `#${p.shirtNumber} ${p.name}` })),
+            ...players.map((p) => ({
+              value: p.id,
+              // 한국어 화면에서는 국문 이름 (src/config/playerNames.ts, 없으면 원본 이름)
+              label: `#${p.shirtNumber} ${ko ? playerNameKo(p) : p.name}`,
+            })),
           ]}
         />
       )}
@@ -342,7 +351,7 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
       ) : (
         <>
           <p className={styles.meta}>
-            {team.name} · {t('team.matches', { n: summary.matches })} ·{' '}
+            {scope.teamName(team.code)} · {t('team.matches', { n: summary.matches })} ·{' '}
             {t('comp.setsN', { n: summary.sets })}
           </p>
           <KpiRow>

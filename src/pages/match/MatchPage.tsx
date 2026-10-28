@@ -18,6 +18,7 @@ import { RotationCard } from './RotationCard';
 import { ScoreboardCard } from './ScoreboardCard';
 import { ScoreFlowCard } from './ScoreFlowCard';
 import { useMatchView } from './useMatchView';
+import { SIDES } from '../../engine/normalize';
 import styles from './match.module.css';
 
 export default function MatchPage() {
@@ -51,6 +52,7 @@ export default function MatchPage() {
 function MatchBody({ doc, index }: { doc: MatchDoc; index: DataIndex }) {
   const filters = useFilters();
   const view = useMatchView(doc, filters);
+  const title = SIDES.map(view.teamName).join(' – ');
   const incomplete = doc.meta.warnings.filter((w) => w.code === 'MATCH_INCOMPLETE');
   // 세로 탭에서 보고 있는 경기 (index 에 없으면 경기 파일의 meta)
   const current = index.matches.find((m) => m.id === doc.meta.id) ?? doc.meta;
@@ -60,7 +62,7 @@ function MatchBody({ doc, index }: { doc: MatchDoc; index: DataIndex }) {
       {/* 대회·라운드·경기 선택은 왼쪽 세로 탭 */}
       <MatchNav index={index} current={current} />
       <div className={styles.page}>
-        <h1 className="sr-only">{`${doc.meta.home.name} – ${doc.meta.away.name}`}</h1>
+        <h1 className="sr-only">{title}</h1>
         {incomplete.map((w, i) => (
           <WarningBanner key={i} warning={w} />
         ))}
