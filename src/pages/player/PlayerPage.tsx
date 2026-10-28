@@ -13,9 +13,8 @@ import { useIndex } from '../../data/queries';
 import { setterDistribution } from '../../engine/analysis/setterDistribution';
 import { hasRallyFilter } from '../../engine/filters';
 import { FOCUS, playerSummary } from '../../engine/team';
-import { playerNameKo } from '../../config/playerNames';
 import type { DataIndex, PlayerMeta, Position, TeamMeta } from '../../engine/types';
-import { toAppLanguage } from '../../i18n';
+import { usePlayerDisplayName } from '../../i18n/playerName';
 import { useTeamDisplayName } from '../../i18n/teamName';
 import { useFilters } from '../../state/filterStore';
 import { PageShell } from '../PageShell';
@@ -112,8 +111,8 @@ function PlayerPicker({
   team?: TeamMeta;
   info?: PlayerMeta;
 }) {
-  const { t, i18n } = useTranslation();
-  const ko = toAppLanguage(i18n.resolvedLanguage) === 'ko';
+  const { t } = useTranslation();
+  const playerName = usePlayerDisplayName();
   const navigate = useNavigate();
   const { search } = useLocation();
   const display = useTeamDisplayName();
@@ -170,7 +169,7 @@ function PlayerPicker({
             ...players.map((p) => ({
               value: p.id,
               // 한국어 화면에서는 국문 이름 (src/config/playerNames.ts, 없으면 원본 이름)
-              label: `#${p.shirtNumber} ${ko ? playerNameKo(p) : p.name}`,
+              label: `#${p.shirtNumber} ${playerName(p)}`,
             })),
           ]}
         />
@@ -212,6 +211,7 @@ function PlayerBody({
 
 function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; info: PlayerMeta }) {
   const { t } = useTranslation();
+  const playerName = usePlayerDisplayName();
   const [params, setParams] = useSearchParams();
   const filters = useFilters();
   // ?c= 가 없으면 이 선수의 원래 팀 코드가 나온 최근 대회 (팀이 시즌마다 코드를 바꿔도 선수 기록이 있는 범위)
@@ -315,7 +315,7 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
 
   return (
     <div className={styles.page}>
-      <h1 className="sr-only">{`#${info.shirtNumber} ${info.name}`}</h1>
+      <h1 className="sr-only">{`#${info.shirtNumber} ${playerName(info)}`}</h1>
       <div className={styles.toolbar}>
         <PlayerPicker index={index} scope={scope.scope} team={team} info={info} />
         <span className={styles.badge} data-testid="position-badge">

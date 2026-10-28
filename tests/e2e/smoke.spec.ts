@@ -148,8 +148,9 @@ test('경기 화면: 전체득점 87·89, 경기요약 그래프, 미확정 경�
   // 로테이션: 두 팀 모두 (홈 최약 P3 60.0% (9/15))
   await expect(page.getByTestId('weakest-rotation-home')).toContainText('P3 (60.0%, 9/15)');
   await expect(page.getByTestId('weakest-rotation-away')).toBeVisible();
-  // 선수 박스스코어도 두 팀
-  await expect(page.getByTestId('player-box-home')).toContainText('Leyva Leonardo');
+  // 선수 박스스코어도 두 팀. 한국어 화면: 국내 팀 선수는 국문, 해외 팀 선수는 영문 그대로
+  await expect(page.getByTestId('player-box-home')).toContainText('레오');
+  await expect(page.getByTestId('player-box-home')).not.toContainText('Leyva Leonardo');
   await expect(page.getByTestId('player-box-away')).toContainText('Lin Junnan');
   await context.close();
 });
@@ -164,7 +165,8 @@ test('경기 화면: 언어 전환 시 카드 제목이 영어로', async ({ bro
     '현대캐피탈',
   );
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  // 영어 화면: 원래 팀 이름
+  // 영어 화면: 원래 팀·선수 이름
+  await expect(page.getByTestId('player-box-home')).toContainText('Leyva Leonardo');
   await expect(page.getByTestId('total-home').locator('xpath=ancestor::div[1]')).toContainText(
     'HYUNDAI',
   );

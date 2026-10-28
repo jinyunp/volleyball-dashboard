@@ -17,6 +17,7 @@ import { toAppLanguage } from '../../i18n';
 import { formatKstDay } from '../../i18n/format';
 import { useEchartsTheme } from '../../theme/echartsTheme';
 import styles from './team.module.css';
+import { usePlayerDisplayName } from '../../i18n/playerName';
 
 interface CommonProps {
   filtered: boolean;
@@ -135,6 +136,11 @@ export function ReceiversCard({
   scopeQuery: string;
 } & CommonProps) {
   const { t } = useTranslation();
+  const playerName = usePlayerDisplayName();
+  const nameOf = (id: string) => {
+    const info = player(id);
+    return info ? playerName(info) : id;
+  };
   const cols = [
     {
       label: 'box.n',
@@ -187,7 +193,7 @@ export function ReceiversCard({
                     className={styles.link}
                   >
                     <span className={styles.shirt}>{r.shirtNumber}</span>
-                    {player(r.playerId)?.name ?? r.playerId}
+                    {nameOf(r.playerId)}
                   </Link>
                 </td>
                 {cols.map((c) => (

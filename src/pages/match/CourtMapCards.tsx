@@ -7,7 +7,8 @@ import { Court } from '../../components/Court';
 import { attackArrows, playMark, serveArrows } from '../../components/courtMarks';
 import { LabeledSelect } from '../../components/Segmented';
 import { SIDES } from '../../engine/normalize';
-import type { Play, Side } from '../../engine/types';
+import type { Play, PlayerMeta, Side } from '../../engine/types';
+import { usePlayerDisplayName } from '../../i18n/playerName';
 import type { MatchView } from './useMatchView';
 import styles from './match.module.css';
 
@@ -20,11 +21,16 @@ const MARK_LABEL = {
 } as const;
 
 /** 이 팀의 기술 플레이를 한 선수(등번호) 목록으로 */
-function playersOf(view: MatchView, side: Side, plays: Play[]) {
+function playersOf(
+  view: MatchView,
+  side: Side,
+  plays: Play[],
+  playerName: (p: PlayerMeta) => string,
+) {
   const nos = [...new Set(plays.map((p) => p.player))].sort((a, b) => a - b);
   return nos.map((no) => {
     const info = view.doc.rosters[side].find((r) => r.shirtNumber === no);
-    return { value: String(no), label: `#${no} ${info?.name ?? ''}`.trim() };
+    return { value: String(no), label: `#${no} ${info ? playerName(info) : ''}`.trim() };
   });
 }
 
@@ -41,13 +47,14 @@ function TeamHead({ view, side }: { view: MatchView; side: Side }) {
 
 function ServeCourt({ view, side }: { view: MatchView; side: Side }) {
   const { t } = useTranslation();
+  const playerName = usePlayerDisplayName();
   const [server, setServer] = useState(ALL);
   const rallies = view.rallies[side];
   const serves = useMemo(
     () => rallies.flatMap((r) => r.plays.filter((p) => p.skill === 'S' && p.team === side)),
     [rallies, side],
   );
-  const options = playersOf(view, side, serves);
+  const options = playersOf(view, side, serves, playerName);
   const value = options.some((o) => o.value === server) ? server : ALL;
   const describe = (p: Play) =>
     [
@@ -79,6 +86,7 @@ function ServeCourt({ view, side }: { view: MatchView; side: Side }) {
 
 function AttackCourt({ view, side }: { view: MatchView; side: Side }) {
   const { t } = useTranslation();
+  const playerName = usePlayerDisplayName();
   const [player, setPlayer] = useState(ALL);
   const [combo, setCombo] = useState(ALL);
   const rallies = view.rallies[side];
@@ -86,7 +94,7 @@ function AttackCourt({ view, side }: { view: MatchView; side: Side }) {
     () => rallies.flatMap((r) => r.plays.filter((p) => p.skill === 'A' && p.team === side)),
     [rallies, side],
   );
-  const players = playersOf(view, side, attacks);
+  const players = playersOf(view, side, attacks, playerName);
   const combos = [...new Set(attacks.map((p) => p.combination).filter((c): c is string => !!c))]
     .sort()
     .map((c) => {

@@ -11,6 +11,7 @@ import { playerBoxes, teamBoxes } from '../../engine/stats/computeStats';
 import type { Side, SkillBox } from '../../engine/types';
 import type { MatchView } from './useMatchView';
 import styles from './match.module.css';
+import { usePlayerDisplayName } from '../../i18n/playerName';
 
 const ALL = 0;
 
@@ -67,6 +68,7 @@ export function TeamBoxCard({ view }: { view: MatchView }) {
 
 function PlayerTable({ view, side }: { view: MatchView; side: Side }) {
   const { t } = useTranslation();
+  const playerName = usePlayerDisplayName();
   const { doc } = view;
   const rallies = view.rallies[side];
   const players = useMemo(
@@ -86,7 +88,7 @@ function PlayerTable({ view, side }: { view: MatchView; side: Side }) {
       label: (
         <Link to={`/p/${encodeURIComponent(p.playerId)}`} className={styles.playerLink}>
           <span className={styles.shirt}>{p.shirtNumber}</span>
-          {info?.name ?? `#${p.shirtNumber}`}
+          {info ? playerName(info) : `#${p.shirtNumber}`}
         </Link>
       ),
       box: p,

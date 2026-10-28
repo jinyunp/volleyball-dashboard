@@ -15,6 +15,7 @@ import {
 import type { Position } from '../../engine/types';
 import type { CompetitionView } from './useCompetitionView';
 import styles from './competition.module.css';
+import { usePlayerDisplayName } from '../../i18n/playerName';
 
 const TOP = 20;
 /** 지표 → [라벨 키, 툴팁 키] */
@@ -30,6 +31,7 @@ const POSITIONS: Position[] = ['OH', 'OP', 'MB', 'S', 'L', 'UNKNOWN'];
 
 export function LeaderboardCard({ view }: { view: CompetitionView }) {
   const { t } = useTranslation();
+  const playerName = usePlayerDisplayName();
   const minId = useId();
   const [metric, setMetric] = useState<PlayerMetric>('points');
   const [position, setPosition] = useState<Position | ''>('');
@@ -136,7 +138,7 @@ export function LeaderboardCard({ view }: { view: CompetitionView }) {
                         className={styles.teamLink}
                       >
                         <span className={styles.shirt}>{r.player.shirtNumber}</span>
-                        {info?.name ?? r.player.playerId}
+                        {info ? playerName(info) : r.player.playerId}
                       </Link>
                     </td>
                     <td>{view.teamName(r.player.team)}</td>

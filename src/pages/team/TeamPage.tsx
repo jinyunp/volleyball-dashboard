@@ -25,6 +25,7 @@ import { ALL_SCOPE, findTeam, teamsInScope, useOrientedMatches, useTeamScope } f
 import { SetterContextCard, SetterRotationCard } from './SetterCards';
 import { PhaseCard, ReceiversCard, ReceptionZoneCard, TrendCard } from './TeamCards';
 import styles from './team.module.css';
+import { usePlayerDisplayName } from '../../i18n/playerName';
 
 export default function TeamPage() {
   const { t } = useTranslation();
@@ -82,6 +83,11 @@ function TeamSection({
   testId,
 }: SectionProps) {
   const { t } = useTranslation();
+  const playerName = usePlayerDisplayName();
+  const nameOf = (id: string) => {
+    const info = player(id);
+    return info ? playerName(info) : '';
+  };
   const recv = receivers(summary);
   const b = summary.box;
   return (
@@ -142,7 +148,7 @@ function TeamSection({
           filtered={filtered}
           receiverOptions={recv.map((r) => ({
             value: r.playerId,
-            label: `#${r.shirtNumber} ${player(r.playerId)?.name ?? ''}`.trim(),
+            label: `#${r.shirtNumber} ${nameOf(r.playerId)}`.trim(),
           }))}
         />
       </Grid>

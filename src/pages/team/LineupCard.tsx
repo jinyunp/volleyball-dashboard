@@ -5,10 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { InfoTip } from '../../components/InfoTip';
 import { formatStat } from '../../components/format';
-import { playerNameKo } from '../../config/playerNames';
 import type { LineupCombo, LineupSummary } from '../../engine/lineup';
 import type { PlayerMeta } from '../../engine/types';
-import { toAppLanguage } from '../../i18n';
+import { usePlayerDisplayName } from '../../i18n/playerName';
 import styles from './lineup.module.css';
 
 /** 코트 칸 (코트 아래 팀 기준, 위쪽 = 중앙선): 전위 OP · MB · OH, 후위 OH · MB · S */
@@ -39,8 +38,8 @@ export function LineupCard({
   description?: string;
   filtered?: boolean;
 }) {
-  const { t, i18n } = useTranslation();
-  const ko = toAppLanguage(i18n.resolvedLanguage) === 'ko';
+  const { t } = useTranslation();
+  const playerName = usePlayerDisplayName();
   const [picked, setPicked] = useState(0);
   // MB 쌍 세부 목록을 펼친 조합 (기본은 모두 접힘)
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
@@ -52,7 +51,7 @@ export function LineupCard({
     if (!id) return '–';
     const p = player(id);
     // 한국어 화면에서는 국문 이름 (src/config/playerNames.ts, 없으면 원본 이름)
-    return p ? `#${p.shirtNumber} ${ko ? playerNameKo(p) : p.name}` : id.split(':').pop()!;
+    return p ? `#${p.shirtNumber} ${playerName(p)}` : id.split(':').pop()!;
   };
   const pctText = (v: number | null) => `${formatStat(v, true)}%`;
 
