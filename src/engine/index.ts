@@ -9,3 +9,4 @@ export * from './filters';
 export * from './build';
 export * from './stats';
 export * from './analysis';
+export * from './simulation';

@@ -84,6 +84,26 @@ function place(half: Half, u: number, v: number): Point {
   return OWN_COURT === 'top' ? { x: COURT_W - p.x, y: COURT_H - p.y } : p;
 }
 
+/** 자기 코트 기준 좌표(0~1) → SVG (시뮬레이션의 공격각 등 구역 안 임의 위치) */
+export function courtPoint(half: Half, u: number, v: number): Point {
+  return place(half, u, v);
+}
+
+/** 시뮬레이션: 우리 팀은 화면 아래, 상대는 위 (OWN_COURT 와 상관없이) */
+export const SIM_OURS: Half = OWN_COURT === 'top' ? 'far' : 'near';
+export const SIM_OPP: Half = OWN_COURT === 'top' ? 'near' : 'far';
+
+/** 시뮬레이션 위치: 세부구역 A~D 또는 구역 중앙(M) */
+export type SimSub = SubZone | 'M';
+
+/** 시뮬레이션 위치 → 자기 코트 기준 (u, v) */
+export function spotUV(zone: number, sub: SimSub): [u: number, v: number] | null {
+  const g = ZONE_GRID[zone];
+  if (!g) return null;
+  const [sx, sy] = sub === 'M' ? [0.5, 0.5] : SUBZONE_POS[sub];
+  return [(g[0] + sx) / 3, (g[1] + sy) / 3];
+}
+
 /** 구역(·세부구역) 중심. 세부구역이 없으면 구역 중심 */
 export function zonePoint(half: Half, zone: number, subZone?: SubZone | null): Point | null {
   const g = ZONE_GRID[zone];

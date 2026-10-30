@@ -12,6 +12,7 @@ const NAV: { section: Section; key: string }[] = [
   { section: 'm', key: 'nav.match' },
   { section: 't', key: 'nav.team' },
   { section: 'p', key: 'nav.player' },
+  { section: 's', key: 'nav.simulation' },
 ];
 
 interface HeaderProps {

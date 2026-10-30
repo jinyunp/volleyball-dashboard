@@ -1,0 +1,602 @@
+/* 전술 시뮬레이션 (docs/06 §6.7). 색은 토큰만 (src/theme/tokens.css) */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 왼쪽 330 · 코트 · 오른쪽 340. 태블릿: 코트 위, 카드 2열. 모바일: 1열 */
+.layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .courtCol {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+@media (max-width: 767px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* 공용 */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.hint {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+.field {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 13px;
+}
+.field > span:first-child {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.field select,
+.slot select,
+.spot select,
+.row input {
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+}
+.btn,
+.primary,
+.pin,
+.linkBtn {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn[aria-pressed='true'],
+.pin[aria-pressed='true'] {
+  border-color: var(--sim-focus);
+  outline: 2px solid var(--sim-focus);
+  outline-offset: 1px;
+  font-weight: 700;
+}
+.primary {
+  border-color: var(--team-home);
+  background: var(--team-home);
+  color: var(--page);
+  font-weight: 700;
+}
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.linkBtn {
+  padding: 0;
+  border: none;
+  background: none;
+  font-weight: 700;
+}
+.sep {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px dashed var(--grid);
+}
+.pos {
+  display: inline-block;
+  min-width: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 위치 고르기: 구역 · 세부구역 · 📍 */
+.spot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.spot select {
+  flex: 1;
+  padding: 3px 4px;
+  font-size: 12px;
+}
+.pin {
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+/* 즐겨찾기 */
+.favList {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.favList li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--grid);
+}
+.favName {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+/* 선택 선수 */
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--team-home);
+  color: var(--page);
+  font-weight: 800;
+}
+.chip[data-libero] {
+  border: 2px solid var(--team-home);
+  background: var(--surface);
+  color: var(--team-home);
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 10px 0 4px;
+  font-size: 12px;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+
+/* 라인업: 코트 모양 2×3 */
+.netLabel {
+  margin-bottom: 6px;
+  padding-bottom: 2px;
+  border-bottom: 3px solid var(--ink-2);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.slot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--page);
+}
+.slotHead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.slot select {
+  padding: 3px 2px;
+  font-size: 11px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.log {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+/* 우리 선수 위치 */
+.moveList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mv {
+  padding: 6px 8px;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+}
+.mv[data-active] {
+  border-color: var(--sim-focus);
+  background: color-mix(in srgb, var(--sim-focus) 12%, transparent);
+}
+.mvHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+.mvSlot {
+  margin-left: auto;
+  color: var(--muted);
+}
+.mvLine {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+}
+.mvLine > span {
+  color: var(--ink-2);
+  font-size: 11px;
+}
+
+/* 상황 탭 */
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.tabs .empty {
+  padding: 8px;
+}
+.tabs button {
+  flex: none;
+  min-width: 92px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.tabs button strong {
+  font-size: 12px;
+}
+.tabs button small {
+  display: block;
+  max-width: 140px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tabs button[aria-selected='true'] {
+  background: var(--team-home);
+  color: var(--page);
+}
+.tabs button[aria-selected='true'] small {
+  color: var(--page);
+}
+
+/* 코트 카드 */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--grid);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.teamTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.teamTag::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--team-home);
+  content: '';
+}
+.teamTag[data-side='away']::before {
+  background: var(--team-away);
+}
+.pickBanner {
+  margin: 6px auto 0;
+  max-width: 520px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sim-focus) 22%, transparent);
+  font-size: 12px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--grid);
+}
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.timeline input {
+  flex: 1;
+  accent-color: var(--team-home);
+}
+.phases {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 40px;
+  list-style: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+.phases li[data-on] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 코트 SVG */
+.court {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  touch-action: manipulation;
+}
+.out {
+  fill: var(--sim-court-out);
+}
+.floor {
+  fill: var(--sim-court);
+  stroke: var(--sim-on-court);
+  stroke-width: 0.9;
+}
+.zone {
+  fill: none;
+  stroke: var(--sim-on-court);
+  stroke-opacity: 0.35;
+  stroke-width: 0.25;
+  stroke-dasharray: 1 1;
+}
+.zoneNo {
+  fill: var(--sim-on-court);
+  fill-opacity: 0.35;
+  font-size: 5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.attackLine {
+  stroke: var(--sim-on-court);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 1;
+}
+.net {
+  stroke: var(--sim-on-court);
+  stroke-width: 1.6;
+}
+.netText {
+  fill: var(--sim-on-court);
+  font-size: 3.4px;
+}
+.cell {
+  fill: transparent;
+  cursor: pointer;
+}
+/* 위치를 고르는 동안: 칸만 클릭 (선수·경로가 칸을 가리지 않게) */
+.picking > :not(.pickLayer) {
+  pointer-events: none;
+}
+.picking .cell {
+  fill: color-mix(in srgb, var(--sim-focus) 10%, transparent);
+}
+.picking .cell:hover {
+  fill: color-mix(in srgb, var(--sim-focus) 45%, transparent);
+}
+.cellCenter {
+  stroke: var(--sim-on-court);
+  stroke-width: 0.4;
+  stroke-dasharray: 1 0.6;
+}
+.cellText {
+  fill: var(--sim-on-court);
+  font-size: 2.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.segBadge {
+  fill: var(--surface);
+}
+.segNo {
+  fill: var(--ink);
+  font-size: 3px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.wedgeOurs {
+  fill: var(--team-home);
+  fill-opacity: 0.28;
+  stroke: var(--team-home);
+  stroke-width: 0.4;
+}
+.wedgeOpp {
+  fill: var(--team-away);
+  fill-opacity: 0.28;
+  stroke: var(--team-away);
+  stroke-width: 0.4;
+}
+.landing {
+  fill: none;
+  stroke: var(--team-away);
+  stroke-width: 0.6;
+  stroke-dasharray: 1 0.8;
+}
+.opp {
+  fill: var(--team-away);
+  stroke: var(--surface);
+  stroke-width: 0.6;
+}
+.onCourt,
+.onCourtSm {
+  fill: var(--sim-on-court);
+  stroke: var(--sim-halo);
+  stroke-width: 0.6;
+  paint-order: stroke;
+  font-size: 3.2px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.onCourtSm {
+  font-size: 2.9px;
+}
+.start,
+.startFocus {
+  fill: none;
+  stroke: var(--team-home);
+  stroke-width: 0.5;
+  stroke-dasharray: 1 0.8;
+}
+.startFocus {
+  stroke: var(--sim-focus);
+  stroke-width: 0.9;
+}
+.path {
+  stroke: var(--team-home);
+  stroke-width: 0.5;
+  stroke-dasharray: 1.2 1;
+}
+.pathFocus {
+  stroke: var(--sim-focus);
+  stroke-width: 1.5;
+}
+.playerHit {
+  cursor: pointer;
+}
+.halo {
+  fill: var(--sim-focus);
+  fill-opacity: 0.35;
+}
+.dot,
+.dotLibero {
+  fill: var(--team-home);
+  stroke: var(--surface);
+  stroke-width: 0.8;
+}
+.dotLibero {
+  fill: var(--surface);
+  stroke: var(--team-home);
+}
+.dot[data-focus],
+.dotLibero[data-focus] {
+  stroke: var(--sim-focus);
+  stroke-width: 1.4;
+}
+.no,
+.noLibero {
+  fill: var(--sim-on-court);
+  font-size: 4px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.noLibero {
+  fill: var(--team-home);
+}
+.ball {
+  fill: var(--cat-4);
+  stroke: var(--ink);
+  stroke-width: 0.4;
+}

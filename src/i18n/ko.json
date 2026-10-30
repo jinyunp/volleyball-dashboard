@@ -17,7 +17,8 @@
     "team": "팀",
     "player": "선수",
     "viewMatch": "경기 보기",
-    "label": "주요 메뉴"
+    "label": "주요 메뉴",
+    "simulation": "시뮬레이션"
   },
   "theme": {
     "light": "라이트",
@@ -490,6 +491,51 @@
         "what": "세트를 시작할 때 가장 자주 선 선발 조합. S · OP · OH · OH 네 명으로 조합을 나누고, 그 안에서 MB 쌍별로 나눕니다.",
         "formula": "세터를 1번 자리로 돌린 표준 배치(전위 OP · MB · OH, 후위 OH · MB · S) 기준. 포지션이 OP 1 · OH 2 · MB 2 로 맞으면 서 있는 자리와 상관없이 포지션과 서로간의 순서(세터 다음 먼저 나오는 OH·MB 가 전위)로, 아니면(예: OH 가 아포짓 자리로 선발) 실제 서 있는 자리로 배정. 조합 % = 그 조합 세트 ÷ 전체 세트",
         "read": "조합을 누르면 코트에 표시합니다. MB 쌍별 비율은 조합 아래 'MB 쌍 보기'로 펼칩니다. 코트의 MB 는 그 조합에서 가장 많은 MB 쌍입니다. 세트 필터만 적용됩니다."
+      },
+      "simFavorites": {
+        "what": "지금 설정(라인업·로테이션·상대 플레이·선수 위치·플레이 담당)을 이름을 붙여 저장합니다.",
+        "formula": "",
+        "read": "저장한 설정은 코트 위 상황 탭으로도 보입니다. 이 브라우저에만 저장됩니다."
+      },
+      "simPlayer": {
+        "what": "코트에서 고른 선수의 로테이션 자리, 시작·이동 위치, 맡은 플레이.",
+        "formula": "",
+        "read": "고른 선수의 경로와 맡은 공 경로를 코트에서 강조합니다."
+      },
+      "simLineup": {
+        "what": "P1 로테이션의 6자리에 선수를 배치합니다.",
+        "formula": "1 = 서브(후위 오른쪽), 2·3·4 = 전위, 5·6 = 후위",
+        "read": "같은 선수를 다른 자리에 넣으면 두 자리를 맞바꿉니다."
+      },
+      "simRotation": {
+        "what": "로테이션을 바꾸면 선수가 시계 방향으로 돕니다.",
+        "formula": "P1 → P6 → P5 → P4 → P3 → P2 (세터 위치 순서)",
+        "read": "선수 위치 계획은 로테이션마다 따로 저장됩니다."
+      },
+      "simSub": {
+        "what": "로테이션과 상관없이 선수를 바꿉니다.",
+        "formula": "",
+        "read": "들어온 선수가 그 자리, 모든 로테이션의 위치, 플레이 담당을 이어받습니다."
+      },
+      "simCourt": {
+        "what": "위 = 상대, 아래 = 우리 팀. 상대 플레이와 우리 선수의 시작·이동 위치, 공 경로.",
+        "formula": "구역 4 3 2 / 7 8 9 / 5 6 1 (각 팀 기준, 위 = 네트), 세부구역 A = 엔드라인 쪽 오른쪽, B = 네트 쪽 오른쪽, C = 네트 쪽 왼쪽, D = 엔드라인 쪽 왼쪽",
+        "read": "재생하면 ① ~ ④ 를 1초씩 보여 주고, 선수는 처음 1.5초 동안 이동합니다."
+      },
+      "simOpp": {
+        "what": "상대의 서브 또는 공격: 종류, 시작 위치, 우리 코트에 떨어지는 지점.",
+        "formula": "",
+        "read": ""
+      },
+      "simMoves": {
+        "what": "선수마다 플레이 전 시작 위치와 플레이 중 이동 위치.",
+        "formula": "구역 1~9 + 세부구역 A~D 또는 중앙",
+        "read": "시작을 정하지 않으면 로테이션 구역 중앙에서 시작합니다."
+      },
+      "simChain": {
+        "what": "우리 팀의 리시브(디그) → 세트 → 공격 담당과 위치.",
+        "formula": "",
+        "read": "공격 위치는 공격 담당 선수의 이동 위치입니다."
       }
     },
     "standings": {
@@ -798,6 +844,33 @@
     },
     "lineup": {
       "title": "대표 선발 라인업"
+    },
+    "simFavorites": {
+      "title": "즐겨찾기"
+    },
+    "simPlayer": {
+      "title": "선택 선수"
+    },
+    "simLineup": {
+      "title": "초기 라인업 (P1 로테이션)"
+    },
+    "simRotation": {
+      "title": "로테이션"
+    },
+    "simSub": {
+      "title": "선수 교체"
+    },
+    "simCourt": {
+      "title": "코트"
+    },
+    "simOpp": {
+      "title": "상대 플레이 (위 코트)"
+    },
+    "simMoves": {
+      "title": "우리 선수 위치 (아래 코트)"
+    },
+    "simChain": {
+      "title": "우리 플레이"
     }
   },
   "warn": {
@@ -1016,6 +1089,156 @@
       "SPO": "준플레이오프",
       "PO": "플레이오프",
       "CH": "챔프전"
+    }
+  },
+  "sim": {
+    "title": "전술 시뮬레이션",
+    "noTeam": "{{team}} 선수 명단이 없습니다. 데이터를 업데이트한 뒤 다시 열어 주세요.",
+    "net": "네트",
+    "opp": "위: 상대",
+    "ours": "아래: {{team}}",
+    "courtAria": "시뮬레이션 코트",
+    "slot": "{{n}}번",
+    "slotServe": "{{n}}번 (서브)",
+    "lineupHint": "{{team}} 선수만. 세터를 1번 자리에 두면 P1 로테이션입니다.",
+    "libero": "리베로",
+    "liberoAuto": "후위 MB 를 리베로로 자동 교대",
+    "none": "없음",
+    "rotationHint": "바꾸면 선수 위치가 자동으로 돕니다.",
+    "setterAt": "세터 {{n}}번",
+    "subHint": "로테이션과 상관없이 교체합니다. 들어온 선수가 자리·위치·담당을 이어받습니다.",
+    "subOut": "OUT",
+    "subIn": "IN",
+    "subDo": "교체",
+    "subEmpty": "교체 기록 없음",
+    "subLog": "P{{rot}} · {{out}} ⇢ {{in}}",
+    "scenario": "상황",
+    "scenarioServe": "서브",
+    "scenarioAttack": "공격",
+    "badgeServe": "상대 서브 → 우리 리시브",
+    "badgeAttack": "상대 공격 → 우리 수비",
+    "kind": "종류",
+    "serveFrom": "서브 위치",
+    "attackFrom": "공격 위치",
+    "landing": "낙하 지점",
+    "zone": "구역",
+    "subZone": "세부구역",
+    "center": "중앙",
+    "pickOnCourt": "코트에서 지정",
+    "start": "시작",
+    "move": "이동",
+    "stay": "그대로",
+    "slotRow": "로테이션 {{n}}번 ({{row}})",
+    "front": "전위",
+    "back": "후위",
+    "movesHint": "선수마다 시작(플레이 전 자리)과 이동(플레이 중 가는 자리)을 정합니다. 📍 를 누르고 아래 코트의 칸(A~D)이나 가운데 원(중앙)을 누르세요. 시작을 정하지 않으면 로테이션 구역 중앙. 로테이션마다 따로 저장됩니다.",
+    "receive": "리시브",
+    "dig": "디그",
+    "set": "세트",
+    "setType": "세트 종류",
+    "setTo": "세트 위치",
+    "attack": "공격",
+    "attackShot": "공격 종류",
+    "attackTo": "공격 방향",
+    "choose": "선택",
+    "chain": "{{first}} → 세트 → 공격",
+    "favName": "즐겨찾기 이름",
+    "favPlaceholder": "예: P1 리시브 - 상대 1번 점프 서브",
+    "favSave": "저장",
+    "favHint": "이 브라우저에만 저장됩니다.",
+    "favEmpty": "저장한 설정이 없습니다.",
+    "favLoad": "불러오기",
+    "favDelete": "삭제",
+    "favDeleteAria": "{{name}} 삭제",
+    "favDefault": "P{{rot}} {{what}}",
+    "situation": "상황 {{n}}",
+    "tabs": "저장한 상황",
+    "tabsEmpty": "★ 즐겨찾기에 저장하면 여기 상황 탭으로 보입니다.",
+    "whoEmpty": "코트에서 선수를 누르면 그 선수의 경로를 강조하고 위치·역할을 보여 줍니다.",
+    "whoRotation": "로테이션",
+    "whoStart": "시작",
+    "whoMove": "이동",
+    "whoRole": "역할",
+    "pickStart": "📍 시작 위치 지정",
+    "pickMove": "📍 이동 위치 지정",
+    "pickAria": "{{name}} 위치를 코트에서 지정",
+    "deselect": "선택 해제",
+    "selectAria": "{{name}} 선택 (코트에서 경로 강조)",
+    "roleReceive": "② {{what}} 담당 (낙하 {{spot}})",
+    "roleSet": "③ 세트: {{type}} → {{spot}}",
+    "roleAttack": "④ 공격: {{type}} → 상대 {{spot}}",
+    "resetPositions": "위치 초기화",
+    "play": "▶ 재생",
+    "pause": "❚❚ 일시정지",
+    "restart": "↺ 처음으로",
+    "repeat": "⟲ 반복",
+    "angle": "◢ 공격각 시각화",
+    "speed": "속도",
+    "timeline": "재생 위치",
+    "seconds": "{{s}}초",
+    "phaseServe": "① 서브",
+    "phaseOppAttack": "① 상대 공격",
+    "phaseReceive": "② 리시브",
+    "phaseDig": "② 디그",
+    "phaseSet": "③ 세트",
+    "phaseAttack": "④ 공격",
+    "legendStart": "○ 시작 위치",
+    "legendMove": "● 이동 위치 (점선 = 이동 경로)",
+    "legendBall": "공 경로 ①서브·공격 ②리시브·디그 ③세트 ④공격",
+    "legendFocus": "선수를 누르면 그 선수 경로 강조",
+    "oppLabel": "상대 {{type}}",
+    "startLabel": "시작 {{spot}}",
+    "moveLabel": "이동 {{spot}}",
+    "pickBanner": "{{what}}: 코트의 칸(A~D)이나 가운데 원(중앙)을 누르세요. Esc 로 취소",
+    "pickWhat": {
+      "start": "{{who}} 시작 위치",
+      "move": "{{who}} 이동 위치",
+      "oppTo": "상대 서브·공격 낙하 지점",
+      "setTo": "세트 위치",
+      "attackTo": "우리 공격 방향 (위 코트)"
+    },
+    "serveType": {
+      "jump": "점프 서브",
+      "jumpFloat": "점프 플로터",
+      "float": "플로터"
+    },
+    "attackType": {
+      "open": "오픈",
+      "quick": "퀵 (속공)",
+      "slide": "시간차",
+      "back": "백어택",
+      "pipe": "파이프"
+    },
+    "setTypes": {
+      "high": "오픈 (하이볼)",
+      "quickA": "A 퀵",
+      "quickB": "B 퀵",
+      "quickC": "C 퀵",
+      "back": "백토스",
+      "pipe": "파이프",
+      "slide": "시간차"
+    },
+    "shot": {
+      "cross": "크로스",
+      "line": "스트레이트",
+      "tip": "페인트",
+      "tool": "쳐내기",
+      "roll": "연타"
+    },
+    "fromZone": {
+      "1": "1 (오른쪽)",
+      "2": "2 (라이트)",
+      "3": "3 (센터)",
+      "4": "4 (레프트)",
+      "5": "5 (왼쪽)",
+      "6": "6 (가운데)",
+      "7": "7",
+      "9": "9"
+    },
+    "fromZoneAttack": {
+      "1": "1 (후위 오른쪽)",
+      "5": "5 (후위 왼쪽)",
+      "6": "6 (파이프)"
     }
   }
 }

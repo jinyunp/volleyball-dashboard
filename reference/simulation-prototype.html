@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>전술 시뮬레이션 (샘플)</title>
+<!--
+  전술 시뮬레이션 탭 샘플 UI (실제 사이트 미반영).
+  - 코트 좌표 규칙은 src/config/court.ts 와 같다: 구역 4 3 2 / 7 8 9 / 5 6 1 (자기 코트, 위 = 네트),
+    세부구역 A = 엔드라인 쪽 오른쪽, B = 네트 쪽 오른쪽, C = 네트 쪽 왼쪽, D = 엔드라인 쪽 왼쪽.
+  - 화면: 위 = 상대 코트, 아래 = 우리 코트(현대캐피탈).
+  - 로테이션 순서 P1 → P6 → P5 → P4 → P3 → P2 (src/config/rotation.ts).
+  - 즐겨찾기는 이 샘플에서만 브라우저 localStorage 에 저장한다.
+-->
+<style>
+  :root,
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --page: #f9f9f7;
+    --surface: #fcfcfb;
+    --ink: #0b0b0b;
+    --ink-2: #52514e;
+    --muted: #898781;
+    --grid: #e1e0d9;
+    --axis: #c3c2b7;
+    --border: rgba(11, 11, 11, 0.1);
+    --team-home: #2a78d6;
+    --team-away: #eb6834;
+    --cat-3: #1baf7a;
+    --cat-4: #eda100;
+    --cat-5: #e87ba4;
+    --warn: #fab219;
+    --court: #f08a3c;
+    --court-out: #2b4a8b;
+    --court-line: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --page: #0d0d0d;
+      --surface: #1a1a19;
+      --ink: #f0efec;
+      --ink-2: #c3c2b7;
+      --muted: #898781;
+      --grid: #2c2c2a;
+      --axis: #383835;
+      --border: rgba(255, 255, 255, 0.1);
+      --team-home: #3987e5;
+      --team-away: #d95926;
+      --cat-3: #199e70;
+      --cat-4: #c98500;
+      --cat-5: #d55181;
+      --warn: #fab219;
+      --court: #b65a1c;
+      --court-out: #1d2f57;
+      --court-line: #e9e4dc;
+    }
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --muted: #898781;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --border: rgba(255, 255, 255, 0.1);
+    --team-home: #3987e5;
+    --team-away: #d95926;
+    --cat-3: #199e70;
+    --cat-4: #c98500;
+    --cat-5: #d55181;
+    --warn: #fab219;
+    --court: #b65a1c;
+    --court-out: #1d2f57;
+    --court-line: #e9e4dc;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  }
+  button, select, input { font: inherit; color: inherit; }
+
+  /* 헤더 (실제 사이트 모양 흉내 + 새 탭) */
+  .header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .brand { font-weight: 700; font-size: 16px; }
+  .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav span { padding: 6px 12px; border-radius: 8px; color: var(--ink-2); }
+  .nav span[aria-current] { background: var(--grid); color: var(--ink); font-weight: 700; }
+  .nav .new { margin-left: 4px; font-size: 10px; color: var(--team-home); font-weight: 700; vertical-align: top; }
+  .header .spacer { flex: 1; }
+  .sample { font-size: 12px; color: var(--muted); }
+  .iconBtn {
+    border: 1px solid var(--border); background: var(--surface); border-radius: 8px;
+    padding: 4px 10px; cursor: pointer;
+  }
+
+  .page { max-width: 1320px; margin: 0 auto; padding: 16px; }
+  .layout {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr) 340px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .courtCol { grid-column: 1 / -1; order: -1; }
+  }
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; margin-bottom: 16px;
+  }
+  .card h2 {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 10px; font-size: 14px;
+  }
+  .step {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--ink); color: var(--page); font-size: 11px; font-weight: 700;
+  }
+  .hint { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+
+  .row { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+  .row > label { min-width: 64px; color: var(--ink-2); font-size: 12px; }
+  select, input[type='text'] {
+    border: 1px solid var(--border); background: var(--page); border-radius: 6px; padding: 4px 6px;
+    min-width: 0;
+  }
+  .grow { flex: 1; }
+
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+  .seg button {
+    border: 1px solid var(--border); background: var(--page); border-radius: 6px;
+    padding: 4px 10px; cursor: pointer; font-size: 13px;
+  }
+  .seg button[aria-pressed='true'] {
+    border-color: var(--team-home); background: color-mix(in srgb, var(--team-home) 14%, transparent);
+    font-weight: 700;
+  }
+  .btn {
+    border: 1px solid var(--border); background: var(--page); border-radius: 6px;
+    padding: 5px 10px; cursor: pointer;
+  }
+  .btn.primary { background: var(--team-home); border-color: var(--team-home); color: #fff; font-weight: 700; }
+  .btn.pick[aria-pressed='true'] { outline: 2px solid var(--warn); outline-offset: 1px; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+
+  /* 선발 6자리: 코트 모양 2×3 */
+  .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .slot { border: 1px solid var(--border); border-radius: 8px; padding: 6px; background: var(--page); }
+  .slot .z { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .slot select { width: 100%; margin-top: 2px; font-size: 11px; padding: 3px 2px; }
+  .slot { padding: 5px; }
+  .netLabel {
+    text-align: center; font-size: 11px; color: var(--muted);
+    border-bottom: 3px solid var(--ink-2); margin-bottom: 6px; padding-bottom: 2px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 4px; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: middle; }
+  th { color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  .moveList { display: flex; flex-direction: column; gap: 6px; }
+  .mv { border: 1px solid var(--grid); border-radius: 8px; padding: 6px 8px; }
+  .mv[data-active] { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+  .mv .who2 { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 4px; }
+  .mv .who2 button { border: none; background: none; padding: 0; cursor: pointer; font: inherit; color: var(--ink); font-weight: 700; }
+  .mv .who2 .base { margin-left: auto; color: var(--muted); }
+  .mv .line { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px; align-items: center; margin-top: 3px; }
+  .mv .line > span { font-size: 11px; color: var(--ink-2); }
+  .mv .line .sel { display: flex; gap: 4px; min-width: 0; }
+  .mv select { font-size: 12px; padding: 2px; min-width: 0; }
+  .mv .btn { padding: 3px 6px; font-size: 12px; white-space: nowrap; }
+  .whoBtns { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  tr[data-active] { background: color-mix(in srgb, var(--warn) 18%, transparent); }
+  .pos {
+    display: inline-block; min-width: 24px; padding: 0 4px; border-radius: 4px; text-align: center;
+    font-size: 10px; font-weight: 700; border: 1px solid var(--border); color: var(--ink-2);
+  }
+
+  /* 코트 */
+  .courtCard { padding: 10px; }
+  .courtHead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .courtHead h2 { margin: 0; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--grid); color: var(--ink-2); }
+  .teamTag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  svg.court { display: block; width: 100%; max-width: 520px; margin: 0 auto; touch-action: manipulation; }
+  .cell { fill: transparent; cursor: pointer; }
+  .cell:hover { fill: color-mix(in srgb, var(--warn) 35%, transparent); }
+  .cell.center { stroke: #fff; stroke-width: 0.4; stroke-dasharray: 1 0.6; }
+  /* 위치를 고르는 동안: 칸만 클릭 (선수·경로가 칸을 가리지 않게) */
+  svg.court.picking > :not(.cell) { pointer-events: none; }
+  .picking .cell { fill: color-mix(in srgb, var(--warn) 8%, transparent); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .pickBanner {
+    margin: 6px auto 0; max-width: 520px; padding: 6px 10px; border-radius: 8px; font-size: 12px;
+    background: color-mix(in srgb, var(--warn) 22%, transparent); display: none;
+  }
+  .pickBanner[data-on] { display: block; }
+
+  .favList { list-style: none; margin: 8px 0 0; padding: 0; }
+  .favList li { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--grid); }
+  .favList .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .favList time { color: var(--muted); font-size: 11px; }
+  .log { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12px; color: var(--ink-2); }
+  .log li { padding: 2px 0; }
+  .empty { color: var(--muted); font-size: 12px; }
+  .chainGrid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; align-items: center; }
+  .chainGrid label { color: var(--ink-2); font-size: 12px; }
+  .chainGrid .full { grid-column: 1 / -1; border-top: 1px dashed var(--grid); margin: 2px 0; }
+  .zonePick { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  /* 상황 탭 (즐겨찾기) */
+  .tabs { display: flex; gap: 4px; overflow-x: auto; padding: 4px; margin-bottom: 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .tabs button { flex: none; min-width: 92px; border: none; background: none; border-radius: 8px;
+    padding: 6px 10px; cursor: pointer; text-align: center; color: var(--ink-2); }
+  .tabs button small { display: block; font-size: 11px; color: var(--muted); max-width: 140px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabs button strong { font-size: 12px; }
+  .tabs button[aria-selected='true'] { background: var(--team-home); color: #fff; }
+  .tabs button[aria-selected='true'] small { color: #fff; }
+  .tabs .empty { padding: 8px; }
+
+  /* 재생 막대 */
+  .player { margin-top: 10px; display: flex; flex-direction: column; gap: 8px;
+    border-top: 1px solid var(--grid); padding-top: 10px; }
+  .player .bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .player .bar .spacer { flex: 1; }
+  .player .btn[aria-pressed='true'] { border-color: var(--team-home); color: var(--team-home); font-weight: 700; }
+  .timeline { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
+    font-variant-numeric: tabular-nums; }
+  .timeline input { flex: 1; accent-color: var(--team-home); }
+  .phaseMarks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); padding: 0 40px; }
+  .phaseMarks span[data-on] { color: var(--ink); font-weight: 700; }
+
+  /* 선택 선수 */
+  .who { display: flex; align-items: center; gap: 10px; }
+  .who .chip { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--team-home); color: #fff; font-weight: 800; flex: none; }
+  .who .chip[data-libero] { background: var(--surface); color: var(--team-home); border: 2px solid var(--team-home); }
+  .who strong { font-size: 15px; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 10px 0 0; font-size: 12px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header class="header">
+  <span class="brand">🏐 배구 분석 대시보드</span>
+  <nav class="nav" aria-label="주요 메뉴">
+    <span>대회</span><span>경기</span><span>팀</span><span>선수</span>
+    <span aria-current="page">시뮬레이션<span class="new">NEW</span></span>
+  </nav>
+  <span class="spacer"></span>
+  <span class="sample">샘플 UI · 실제 사이트 미반영</span>
+  <button class="iconBtn" id="themeBtn" type="button" aria-label="라이트/다크 전환">🌓</button>
+</header>
+
+<main class="page">
+  <div class="layout">
+    <!-- 왼쪽: 즐겨찾기·선택 선수·라인업·로테이션·교체 -->
+    <div>
+      <section class="card" aria-labelledby="h-fav">
+        <h2 id="h-fav"><span class="step">★</span>즐겨찾기</h2>
+        <div class="row">
+          <input type="text" id="favName" class="grow" placeholder="예: P1 리시브 - 상대 1번 점프 서브" aria-label="즐겨찾기 이름" />
+          <button class="btn primary" id="favSave" type="button">저장</button>
+        </div>
+        <p class="hint">샘플에서는 이 브라우저에만 저장됩니다.</p>
+        <ul class="favList" id="favList"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="h-who" aria-live="polite">
+        <h2 id="h-who"><span class="step">👤</span>선택 선수</h2>
+        <div id="whoBox"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-lineup">
+        <h2 id="h-lineup"><span class="step">1</span>초기 라인업 (P1 로테이션)</h2>
+        <p class="hint">현대캐피탈 선수만. 세터를 1번 자리에 두면 P1 로테이션입니다.</p>
+        <div class="netLabel">네트</div>
+        <div class="slots" id="slots"></div>
+        <div class="row" style="margin-top:10px">
+          <label for="libero">리베로</label>
+          <select id="libero" class="grow"></select>
+        </div>
+        <div class="row">
+          <label for="liberoOn">자동 교대</label>
+          <input type="checkbox" id="liberoOn" checked />
+          <span class="hint" style="margin:0">후위 MB 를 리베로로</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-rot">
+        <h2 id="h-rot"><span class="step">2</span>로테이션</h2>
+        <p class="hint">세터 위치 기준. 바꾸면 선수 위치가 자동으로 돕니다.</p>
+        <div class="seg" id="rotSeg" role="group" aria-label="로테이션"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-sub">
+        <h2 id="h-sub"><span class="step">⇄</span>선수 교체</h2>
+        <p class="hint">로테이션과 상관없이 언제든 교체합니다. 교체한 선수가 그 자리를 이어받습니다.</p>
+        <div class="row"><label for="subOut">OUT</label><select id="subOut" class="grow"></select></div>
+        <div class="row"><label for="subIn">IN</label><select id="subIn" class="grow"></select></div>
+        <div class="row"><button class="btn primary" id="subBtn" type="button">교체</button></div>
+        <ul class="log" id="subLog"></ul>
+      </section>
+    </div>
+
+    <!-- 가운데: 코트 -->
+    <div class="courtCol">
+      <div class="tabs" id="favTabs" role="tablist" aria-label="저장한 상황"></div>
+      <section class="card courtCard" aria-labelledby="h-court">
+        <div class="courtHead">
+          <h2 id="h-court">코트</h2>
+          <span class="badge" id="rotBadge">P1</span>
+          <span class="badge" id="scenarioBadge">상대 서브</span>
+          <span class="spacer" style="flex:1"></span>
+          <button class="btn" id="resetMoves" type="button">위치 초기화</button>
+        </div>
+        <div class="legend" style="margin:0 0 4px">
+          <span class="teamTag"><span class="dot" style="background:var(--team-away)"></span>위: 상대</span>
+          <span class="teamTag"><span class="dot" style="background:var(--team-home)"></span>아래: 현대캐피탈</span>
+        </div>
+        <svg class="court" id="court" role="img" aria-label="시뮬레이션 코트"></svg>
+        <div class="pickBanner" id="pickBanner" role="status"></div>
+        <div class="legend">
+          <span>○ 시작 위치</span>
+          <span>● 이동 위치 (- - 이동 경로)</span>
+          <span>선수를 누르면 그 선수 경로 강조</span>
+          <span>━ 공 경로 ①서브/공격 ②리시브·디그 ③세트 ④공격</span>
+        </div>
+        <div class="player" aria-label="재생">
+          <div class="bar">
+            <button class="btn primary" id="playBtn" type="button">▶ 재생</button>
+            <button class="btn" id="restartBtn" type="button">↺ 처음으로</button>
+            <span class="spacer"></span>
+            <button class="btn" id="repeatBtn" type="button" aria-pressed="false">⟲ 반복</button>
+            <button class="btn" id="angleBtn" type="button" aria-pressed="false">◢ 공격각 시각화</button>
+            <span class="seg" id="speedSeg" role="group" aria-label="속도">
+              <button type="button" data-v="0.5" aria-pressed="false">0.5x</button>
+              <button type="button" data-v="1" aria-pressed="true">1.0x</button>
+              <button type="button" data-v="1.5" aria-pressed="false">1.5x</button>
+            </span>
+          </div>
+          <div class="timeline">
+            <span id="tNow">0.0s</span>
+            <input type="range" id="tSlider" min="0" max="400" value="400" aria-label="재생 위치" />
+            <span>4.0s</span>
+          </div>
+          <div class="phaseMarks" id="phaseMarks">
+            <span>① 서브</span><span>② 리시브</span><span>③ 세트</span><span>④ 공격</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 오른쪽: 상대 플레이·우리 이동·플레이 체인 -->
+    <div>
+      <section class="card" aria-labelledby="h-opp">
+        <h2 id="h-opp"><span class="step">3</span>상대 플레이 (위 코트)</h2>
+        <div class="seg" id="scenarioSeg" role="group" aria-label="상황">
+          <button type="button" data-v="serve" aria-pressed="true">서브</button>
+          <button type="button" data-v="attack" aria-pressed="false">공격</button>
+        </div>
+        <div id="oppServe">
+          <div class="row"><label for="serveType">종류</label>
+            <select id="serveType" class="grow">
+              <option>점프 서브</option><option>점프 플로터</option><option>플로터</option>
+            </select></div>
+          <div class="row"><label for="serveFrom">서브 위치</label>
+            <select id="serveFrom" class="grow">
+              <option value="5">5 (왼쪽)</option><option value="7">7</option><option value="6">6 (가운데)</option>
+              <option value="9">9</option><option value="1" selected>1 (오른쪽)</option>
+            </select></div>
+        </div>
+        <div id="oppAttack" hidden>
+          <div class="row"><label for="attackType">종류</label>
+            <select id="attackType" class="grow">
+              <option>오픈</option><option>퀵 (속공)</option><option>시간차</option><option>백어택</option><option>파이프</option>
+            </select></div>
+          <div class="row"><label for="attackFrom">공격 위치</label>
+            <select id="attackFrom" class="grow">
+              <option value="4" selected>4 (레프트)</option><option value="3">3 (센터)</option><option value="2">2 (라이트)</option>
+              <option value="5">5 (후위 왼쪽)</option><option value="6">6 (파이프)</option><option value="1">1 (후위 오른쪽)</option>
+            </select></div>
+        </div>
+        <div class="row"><label>낙하 지점</label>
+          <span class="zonePick" id="oppToPick"></span></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-move">
+        <h2 id="h-move"><span class="step">4</span>우리 선수 이동 (아래 코트)</h2>
+        <p class="hint">선수마다 <b>시작</b>(플레이 전 서 있는 자리)과 <b>이동</b>(플레이 중 가는 자리)을 정합니다. 📍 를 누르고 아래 코트의 칸(A~D) 이나 가운데 원(중앙)을 누르면 됩니다. 시작을 정하지 않으면 로테이션 구역 중앙. 로테이션마다 따로 저장됩니다.</p>
+        <div class="moveList" id="moveBody"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-chain">
+        <h2 id="h-chain"><span class="step">5</span>우리 플레이: <span id="chainTitle">리시브 → 세트 → 공격</span></h2>
+        <div class="chainGrid">
+          <label for="receiver" id="receiverLabel">리시브</label>
+          <select id="receiver"></select>
+          <div class="full"></div>
+          <label for="setter">세트</label>
+          <select id="setter"></select>
+          <label for="setType">세트 종류</label>
+          <select id="setType">
+            <option>오픈 (하이볼)</option><option>A 퀵</option><option>B 퀵</option><option>C 퀵</option>
+            <option>백토스</option><option>파이프</option><option>시간차</option>
+          </select>
+          <label>세트 위치</label>
+          <span class="zonePick" id="setToPick"></span>
+          <div class="full"></div>
+          <label for="attacker">공격</label>
+          <select id="attacker"></select>
+          <label for="atkType">공격 종류</label>
+          <select id="atkType">
+            <option>크로스</option><option>스트레이트</option><option>페인트</option><option>쳐내기</option><option>연타</option>
+          </select>
+          <label>공격 방향</label>
+          <span class="zonePick" id="atkToPick"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  /* ---------------------------------------------------------------- 데이터 */
+  // 현대캐피탈 명단 (public/data index.json, 국문 이름은 src/config/playerNames.ts)
+  const ROSTER = [
+    { id: 'PJH-87', no: 2, name: '박주형', pos: 'OH' },
+    { id: 'JC-94', no: 2, name: '장촨', pos: 'OP' },
+    { id: 'HSB-92', no: 3, name: '황승빈', pos: 'S' },
+    { id: 'PKM-99', no: 5, name: '박경민', pos: 'L' },
+    { id: 'KMG-97', no: 6, name: '김명관', pos: 'OP' },
+    { id: 'HSB-98', no: 7, name: '허수봉', pos: 'OH' },
+    { id: 'KJY-02', no: 10, name: '김진영', pos: 'MB' },
+    { id: 'CMH-88', no: 11, name: '최민호', pos: 'MB' },
+    { id: 'BYR-98', no: 12, name: '바야르사이한', pos: 'OP' },
+    { id: 'HDS-01', no: 12, name: '홍동선', pos: 'OH' },
+    { id: 'OER-97', no: 14, name: '오은렬', pos: 'L' },
+    { id: 'LLM-90', no: 16, name: '레오', pos: 'OH' },
+    { id: 'LJH-021', no: 17, name: '이재현', pos: 'OH' },
+    { id: 'LJH-01', no: 20, name: '이준협', pos: 'S' },
+    { id: 'SCH-02', no: 21, name: '손찬홍', pos: 'MB' },
+    { id: 'LSJ-00', no: 23, name: '이승준', pos: 'OH' },
+    { id: 'LSH-00', no: 24, name: '임성하', pos: 'L' },
+    { id: 'SHJ-01', no: 30, name: '신호진', pos: 'OP' },
+    { id: 'JTJ-00', no: 31, name: '정태준', pos: 'MB' },
+    { id: 'BJS-06', no: 33, name: '배준솔', pos: 'S' },
+    { id: 'LSW-94', no: 56, name: '이시우', pos: 'OH' },
+    { id: 'JAS-02', no: 67, name: '장아성', pos: 'L' },
+    { id: 'SWG-97', no: 71, name: '송원근', pos: 'MB' },
+  ];
+  const byId = new Map(ROSTER.map((p) => [p.id, p]));
+  const label = (p) => (p ? `#${p.no} ${p.name}` : '–');
+
+  /* ---------------------------------------------------------------- 코트 좌표 (src/config/court.ts 와 같은 규칙) */
+  const W = 90, HALF = 90, M = 14, H = M * 2 + HALF * 2, NET = M + HALF;
+  const ZONE_GRID = { 4: [0, 0], 3: [1, 0], 2: [2, 0], 7: [0, 1], 8: [1, 1], 9: [2, 1], 5: [0, 2], 6: [1, 2], 1: [2, 2] };
+  // 세부구역 A~D + 중앙(M)
+  const SUB = { A: [0.75, 0.75], B: [0.75, 0.25], C: [0.25, 0.25], D: [0.25, 0.75], M: [0.5, 0.5] };
+  const SUBS = ['A', 'B', 'C', 'D', 'M'];
+  const subName = (s) => (s === 'M' ? '중앙' : s);
+  /** {zone, sub} → "5A" / "5 중앙" */
+  const fmtZ = (v) => (v ? `${v.zone}${v.sub === 'M' ? ' 중앙' : v.sub}` : '–');
+  const SERVE_X = { 5: 1 / 6, 7: 1 / 3, 6: 1 / 2, 9: 2 / 3, 1: 5 / 6 };
+  const ROTATION_ORDER = [1, 6, 5, 4, 3, 2];
+  /** 기본 6자리 = 구역 중심 */
+  const SLOT_ZONES = [4, 3, 2, 5, 6, 1]; // 화면 2×3 (전위 4 3 2 / 후위 5 6 1)
+  const FRONT = new Set([2, 3, 4]);
+
+  // 자기 코트 기준 (u, v: 0~1, v 0 = 네트) → SVG. 우리 = 아래(near), 상대 = 위(far, 180° 회전)
+  const place = (half, u, v) =>
+    half === 'near' ? { x: u * W, y: NET + v * HALF } : { x: (1 - u) * W, y: NET - v * HALF };
+  const zonePt = (half, zone, sub) => {
+    const g = ZONE_GRID[zone];
+    const [sx, sy] = sub ? SUB[sub] : [0.5, 0.5];
+    return place(half, (g[0] + sx) / 3, (g[1] + sy) / 3);
+  };
+
+  /* ---------------------------------------------------------------- 상태 */
+  const DEFAULT = () => ({
+    // 초기(P1) 라인업: 구역 → 선수
+    lineup: { 1: 'HSB-92', 2: 'LLM-90', 3: 'CMH-88', 4: 'SHJ-01', 5: 'HSB-98', 6: 'KJY-02' },
+    libero: 'PKM-99',
+    liberoOn: true,
+    rotation: 1,
+    scenario: 'serve',
+    opp: { serveType: '점프 서브', serveFrom: 1, attackType: '오픈', attackFrom: 4, to: { zone: 5, sub: 'A' } },
+    // 로테이션 → { starts: 선수 ID → 시작 {zone, sub}, moves: 선수 ID → 이동 {zone, sub} }
+    plan: {},
+    chain: { receiver: '', setter: '', setType: '오픈 (하이볼)', setTo: { zone: 2, sub: 'C' }, attacker: '', atkType: '크로스', atkTo: { zone: 5, sub: 'A' } },
+    subs: [],
+  });
+  let S = DEFAULT();
+  /** 지금 로테이션의 시작·이동 위치 */
+  const plan = () => (S.plan[S.rotation] ??= { starts: {}, moves: {} });
+  /** 예전 형식(moves 하나) 즐겨찾기 → 로테이션별 */
+  function migrate(st) {
+    if (!st.plan) {
+      st.plan = { [st.rotation]: { starts: {}, moves: st.moves || {} } };
+      delete st.moves;
+    }
+    return st;
+  }
+  let pick = null; // { kind: 'start' | 'move', id } | { kind: 'oppTo' } | { kind: 'setTo' } | { kind: 'atkTo' }
+  let anim = null; // 재생 위치 (0~4, ①~④ 각 1). null = 끝난 상태(최종 위치)
+  let playing = false, repeat = false, speed = 1, showAngle = false;
+  let selected = null; // 선택 선수
+  let activeFav = -1; // 지금 불러온 상황 탭
+
+  /** 현재 로테이션의 구역 → 선수 (P1 에서 시계 방향으로 돈 횟수만큼) */
+  function onCourt() {
+    let z = { ...S.lineup };
+    const steps = ROTATION_ORDER.indexOf(S.rotation);
+    for (let i = 0; i < steps; i++) z = { 1: z[2], 6: z[1], 5: z[6], 4: z[5], 3: z[4], 2: z[3] };
+    // 리베로: 후위 MB 를 대신
+    const out = {};
+    for (const zone of [1, 2, 3, 4, 5, 6]) {
+      const p = byId.get(z[zone]);
+      out[zone] = S.liberoOn && S.libero && p?.pos === 'MB' && !FRONT.has(zone) ? S.libero : z[zone];
+    }
+    return out;
+  }
+  const courtIds = () => Object.values(onCourt());
+  const setterZone = () => {
+    const c = onCourt();
+    const z = Object.keys(c).find((k) => byId.get(c[k])?.pos === 'S');
+    return z ? Number(z) : null;
+  };
+
+  /* ---------------------------------------------------------------- 그리기: 코트 */
+  const svg = document.getElementById('court');
+  svg.setAttribute('viewBox', `-12 -2 ${W + 24} ${H + 4}`);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  };
+
+  function drawCourt() {
+    svg.textContent = '';
+    svg.classList.toggle('picking', !!pick);
+    // 바닥·선
+    svg.append(el('rect', { x: -12, y: -2, width: W + 24, height: H + 4, rx: 3, fill: 'var(--court-out)' }));
+    svg.append(el('rect', { x: 0, y: M, width: W, height: HALF * 2, fill: 'var(--court)', stroke: 'var(--court-line)', 'stroke-width': 0.9 }));
+    for (const half of ['far', 'near']) {
+      // 구역 격자
+      for (const zone of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+        const a = zonePt(half, zone, null);
+        svg.append(el('rect', { x: a.x - 15, y: a.y - 15, width: 30, height: 30, fill: 'none', stroke: 'var(--court-line)', 'stroke-opacity': 0.35, 'stroke-width': 0.25, 'stroke-dasharray': '1 1' }));
+        svg.append(el('text', { x: a.x, y: a.y + 1.6, 'text-anchor': 'middle', 'font-size': 5, fill: 'var(--court-line)', 'fill-opacity': 0.35, 'font-weight': 700 }, zone));
+      }
+      // 3m 선
+      const y3 = half === 'near' ? NET + 30 : NET - 30;
+      svg.append(el('line', { x1: 0, x2: W, y1: y3, y2: y3, stroke: 'var(--court-line)', 'stroke-width': 0.6, 'stroke-dasharray': '2 1' }));
+    }
+    // 네트
+    svg.append(el('line', { x1: -6, x2: W + 6, y1: NET, y2: NET, stroke: 'var(--court-line)', 'stroke-width': 1.6 }));
+    svg.append(el('text', { x: W + 2, y: NET - 2, 'font-size': 3.4, fill: 'var(--court-line)' }, '네트'));
+
+    // 클릭 칸 (세부구역 36칸): 고르는 대상에 맞는 코트만
+    if (pick) {
+      const half = pick.kind === 'atkTo' ? 'far' : 'near';
+      for (const zone of [1, 2, 3, 4, 5, 6, 7, 8, 9])
+        for (const sub of ['A', 'B', 'C', 'D']) {
+          const p = zonePt(half, zone, sub);
+          const r = el('rect', { class: 'cell', x: p.x - 7.5, y: p.y - 7.5, width: 15, height: 15 });
+          r.append(el('title', {}, `${zone}${sub}`));
+          r.addEventListener('click', () => onPickCell(zone, sub));
+          svg.append(r);
+          svg.append(el('text', { x: p.x, y: p.y + 1, 'text-anchor': 'middle', 'font-size': 2.6, fill: '#fff', 'pointer-events': 'none' }, `${zone}${sub}`));
+        }
+      // 중앙: 구역 가운데 원 (사분면 위에)
+      for (const zone of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+        const p = zonePt(half, zone, 'M');
+        const c = el('circle', { class: 'cell center', cx: p.x, cy: p.y, r: 4.2 });
+        c.append(el('title', {}, `${zone} 중앙`));
+        c.addEventListener('click', () => onPickCell(zone, 'M'));
+        svg.append(c);
+        svg.append(el('text', { x: p.x, y: p.y + 1, 'text-anchor': 'middle', 'font-size': 2.4, 'font-weight': 700, fill: '#fff', 'pointer-events': 'none' }, '중앙'));
+      }
+    }
+
+    drawBallPath();
+    drawOpponent();
+    drawPlayers();
+  }
+
+  /** 공 경로: ① 상대 서브/공격 → ② 리시브·디그 → ③ 세트 → ④ 공격 */
+  function ballPoints() {
+    const start = S.scenario === 'serve'
+      ? place('far', SERVE_X[S.opp.serveFrom] ?? 0.5, 1 + (M * 0.55) / HALF)
+      : zonePt('far', S.opp.attackFrom, null);
+    if (S.scenario === 'attack' && FRONT.has(S.opp.attackFrom)) start.y = NET - 6;
+    const land = zonePt('near', S.opp.to.zone, S.opp.to.sub);
+    const set = zonePt('near', S.chain.setTo.zone, S.chain.setTo.sub);
+    const atkId = S.chain.attacker;
+    const hit = atkId ? playerPos(atkId, 1).to : set;
+    const target = zonePt('far', S.chain.atkTo.zone, S.chain.atkTo.sub);
+    return [start, land, set, hit, target];
+  }
+
+  function arrow(a, b, color, dash, n) {
+    svg.append(el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: color, 'stroke-width': 0.9, 'stroke-dasharray': dash || '', 'marker-end': `url(#arr-${n})` }));
+  }
+
+  function drawBallPath() {
+    const defs = el('defs', {});
+    const cols = { 1: 'var(--team-away)', 2: 'var(--ink-2)', 3: 'var(--cat-4)', 4: 'var(--team-home)' };
+    for (const n of [1, 2, 3, 4]) {
+      const m = el('marker', { id: `arr-${n}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 4, markerHeight: 4, orient: 'auto-start-reverse' });
+      m.append(el('path', { d: 'M0,0 L10,5 L0,10 z', fill: cols[n] }));
+      defs.append(m);
+    }
+    svg.append(defs);
+    const pts = ballPoints();
+    // 선수를 고르면 그 선수가 맡은 구간만 강조 (② 리시브·디그, ③ 세트, ④ 공격), 나머지는 흐리게
+    const mine = selectedSegments();
+    for (let i = 0; i < 4; i++) {
+      const on = !mine || mine.has(i + 1);
+      const g = el('g', { opacity: on ? 1 : 0.25 });
+      g.append(el('line', { x1: pts[i].x, y1: pts[i].y, x2: pts[i + 1].x, y2: pts[i + 1].y, stroke: cols[i + 1], 'stroke-width': mine && on ? 1.6 : 0.9, 'stroke-dasharray': i === 0 ? '' : '2 1.2', 'marker-end': `url(#arr-${i + 1})` }));
+      const mid = { x: (pts[i].x + pts[i + 1].x) / 2, y: (pts[i].y + pts[i + 1].y) / 2 };
+      g.append(el('circle', { cx: mid.x, cy: mid.y, r: mine && on ? 3.2 : 2.6, fill: 'var(--surface)', stroke: cols[i + 1], 'stroke-width': mine && on ? 0.9 : 0.5 }));
+      g.append(el('text', { x: mid.x, y: mid.y + 1.1, 'text-anchor': 'middle', 'font-size': 3, 'font-weight': 700, fill: 'var(--ink)' }, i + 1));
+      svg.append(g);
+    }
+    // 공격각: 타점에서 공격 방향 세부구역 양 끝까지 부채꼴
+    if (showAngle) {
+      const wedge = (from, half, to, color) => {
+        const g = ZONE_GRID[to.zone];
+        const [sx, sy] = SUB[to.sub];
+        const l = place(half, (g[0] + sx - 0.25) / 3, (g[1] + sy) / 3);
+        const r = place(half, (g[0] + sx + 0.25) / 3, (g[1] + sy) / 3);
+        svg.append(el('polygon', { points: `${from.x},${from.y} ${l.x},${l.y} ${r.x},${r.y}`, fill: color, 'fill-opacity': 0.28, stroke: color, 'stroke-width': 0.4 }));
+      };
+      wedge(pts[3], 'far', S.chain.atkTo, 'var(--team-home)');
+      if (S.scenario === 'attack') wedge(pts[0], 'near', S.opp.to, 'var(--team-away)');
+    }
+    // 낙하 지점 표시
+    const land = pts[1];
+    svg.append(el('circle', { cx: land.x, cy: land.y, r: 3.2, fill: 'none', stroke: 'var(--team-away)', 'stroke-width': 0.6, 'stroke-dasharray': '1 0.8' }));
+    // 재생 중인 공
+    if (anim != null) {
+      const at = Math.min(4, Math.max(0, anim));
+      const i = Math.min(3, Math.floor(at));
+      const t = at - i;
+      const a = pts[i], b = pts[i + 1];
+      const lift = Math.sin(Math.PI * t) * (i === 2 ? 10 : 5);
+      svg.append(el('circle', { cx: a.x + (b.x - a.x) * t, cy: a.y + (b.y - a.y) * t - lift, r: 2.2, fill: 'var(--cat-4)', stroke: 'var(--ink)', 'stroke-width': 0.4 }));
+    }
+  }
+
+  /** 선택 선수가 맡은 공 경로 구간 (없으면 null = 전부 보통) */
+  function selectedSegments() {
+    if (!selected || !courtIds().includes(selected)) return null;
+    const set = new Set();
+    if (S.chain.receiver === selected) { set.add(1); set.add(2); }
+    if (S.chain.setter === selected) { set.add(2); set.add(3); }
+    if (S.chain.attacker === selected) { set.add(3); set.add(4); }
+    return set;
+  }
+
+  function drawOpponent() {
+    // 상대는 위치만 (서브: 서버, 공격: 공격수)
+    const pts = ballPoints();
+    const s = pts[0];
+    svg.append(el('circle', { cx: s.x, cy: s.y, r: 3.6, fill: 'var(--team-away)', stroke: 'var(--surface)', 'stroke-width': 0.6 }));
+    svg.append(el('text', { x: s.x, y: s.y - 5, 'text-anchor': 'middle', 'font-size': 3.2, 'font-weight': 700, fill: '#fff', stroke: 'rgba(0,0,0,0.45)', 'stroke-width': 0.6, 'paint-order': 'stroke' },
+      S.scenario === 'serve' ? `상대 ${S.opp.serveType}` : `상대 ${S.opp.attackType}`));
+  }
+
+  /** 선수의 로테이션 구역, 시작 위치(없으면 구역 중앙), 이동 위치. t = 재생 진행 (0~1) */
+  function playerPos(id, t) {
+    const c = onCourt();
+    const zone = Number(Object.keys(c).find((k) => c[k] === id));
+    const st = plan().starts[id];
+    const from = st ? zonePt('near', st.zone, st.sub) : zonePt('near', zone, 'M');
+    const mv = plan().moves[id];
+    const to = mv ? zonePt('near', mv.zone, mv.sub) : from;
+    return { zone, start: st ?? { zone, sub: 'M' }, from, to, cur: { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t } };
+  }
+
+  function drawPlayers() {
+    const t = anim == null ? 1 : Math.min(1, anim / 1.5);
+    const ids = courtIds();
+    const focus = selected && ids.includes(selected) ? selected : null;
+    // 강조 선수 화살표 머리
+    const defs = el('defs', {});
+    const mk = el('marker', { id: 'arr-sel', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 4, markerHeight: 4, orient: 'auto-start-reverse' });
+    mk.append(el('path', { d: 'M0,0 L10,5 L0,10 z', fill: 'var(--warn)' }));
+    defs.append(mk);
+    svg.append(defs);
+    // 선택 선수를 맨 위에 그린다
+    const order = focus ? [...ids.filter((x) => x !== focus), focus] : ids;
+    for (const id of order) {
+      const p = byId.get(id);
+      const pos = playerPos(id, t);
+      const moved = !!plan().moves[id];
+      const isFocus = focus === id;
+      const dim = focus && !isFocus;
+      const isL = p.pos === 'L';
+      const layer = el('g', { opacity: dim ? 0.35 : 1 });
+      if (moved || isFocus) {
+        // 시작 위치(빈 원)와 이동 경로. 선택 선수는 굵게 + 화살표
+        layer.append(el('circle', { cx: pos.from.x, cy: pos.from.y, r: 4.2, fill: 'none', stroke: isFocus ? 'var(--warn)' : 'var(--team-home)', 'stroke-width': isFocus ? 0.9 : 0.5, 'stroke-dasharray': '1 0.8' }));
+        if (moved)
+          layer.append(el('line', {
+            x1: pos.from.x, y1: pos.from.y, x2: pos.to.x, y2: pos.to.y,
+            stroke: isFocus ? 'var(--warn)' : 'var(--team-home)',
+            'stroke-width': isFocus ? 1.5 : 0.5,
+            'stroke-dasharray': isFocus ? '' : '1.2 1',
+            'marker-end': isFocus ? 'url(#arr-sel)' : '',
+          }));
+        if (isFocus) {
+          layer.append(el('text', { x: pos.from.x, y: pos.from.y - 5.6, 'text-anchor': 'middle', 'font-size': 2.8, 'font-weight': 700, fill: '#fff', stroke: 'rgba(0,0,0,0.5)', 'stroke-width': 0.6, 'paint-order': 'stroke' }, `시작 ${fmtZ(pos.start)}`));
+          if (moved)
+            layer.append(el('text', { x: pos.to.x, y: pos.to.y - 5.6, 'text-anchor': 'middle', 'font-size': 2.8, 'font-weight': 700, fill: '#fff', stroke: 'rgba(0,0,0,0.5)', 'stroke-width': 0.6, 'paint-order': 'stroke' }, `이동 ${fmtZ(plan().moves[id])}`));
+        }
+      }
+      const g = el('g', { style: 'cursor:pointer' });
+      if (isFocus) g.append(el('circle', { cx: pos.cur.x, cy: pos.cur.y, r: 6.6, fill: 'var(--warn)', 'fill-opacity': 0.35 }));
+      g.append(el('circle', {
+        cx: pos.cur.x, cy: pos.cur.y, r: 4.6,
+        fill: isL ? 'var(--surface)' : 'var(--team-home)',
+        stroke: isFocus || (pick?.id === id) ? 'var(--warn)' : isL ? 'var(--team-home)' : 'var(--surface)',
+        'stroke-width': isFocus ? 1.4 : 0.8,
+      }));
+      g.append(el('text', { x: pos.cur.x, y: pos.cur.y + 1.5, 'text-anchor': 'middle', 'font-size': 4, 'font-weight': 700, fill: isL ? 'var(--team-home)' : '#fff' }, p.no));
+      g.append(el('text', { x: pos.cur.x, y: pos.cur.y + 8.4, 'text-anchor': 'middle', 'font-size': 3, 'font-weight': 700, fill: '#fff', stroke: 'rgba(0,0,0,0.45)', 'stroke-width': 0.6, 'paint-order': 'stroke' }, `${p.name} ${p.pos}`));
+      g.append(el('title', {}, `${label(p)} (${p.pos}) · 시작 ${fmtZ(pos.start)}${moved ? ` → 이동 ${fmtZ(plan().moves[id])}` : ''}`));
+      // 누르면 선택(경로 강조), 다시 누르면 해제
+      g.addEventListener('click', () => { selected = selected === id ? null : id; render(); });
+      layer.append(g);
+      svg.append(layer);
+    }
+  }
+
+  function onPickCell(zone, sub) {
+    if (!pick) return;
+    const v = { zone, sub };
+    if (pick.kind === 'move') plan().moves[pick.id] = v;
+    if (pick.kind === 'start') plan().starts[pick.id] = v;
+    if (pick.kind === 'oppTo') S.opp.to = v;
+    if (pick.kind === 'setTo') S.chain.setTo = v;
+    if (pick.kind === 'atkTo') S.chain.atkTo = v;
+    pick = null;
+    render();
+  }
+
+  /* ---------------------------------------------------------------- 그리기: 패널 */
+  const $ = (id) => document.getElementById(id);
+  const opt = (value, text, selected) => {
+    const o = document.createElement('option');
+    o.value = value; o.textContent = text; if (selected) o.selected = true;
+    return o;
+  };
+
+  function renderLineup() {
+    const box = $('slots');
+    box.textContent = '';
+    for (const zone of SLOT_ZONES) {
+      const d = document.createElement('div');
+      d.className = 'slot';
+      const id = `slot-${zone}`;
+      const cur = byId.get(S.lineup[zone]);
+      d.innerHTML = `<label class="z" for="${id}">${zone}번${zone === 1 ? ' (서브)' : ''} <span class="pos">${cur?.pos ?? ''}</span></label>`;
+      const s = document.createElement('select');
+      s.id = id;
+      for (const p of ROSTER.filter((p) => p.pos !== 'L'))
+        s.append(opt(p.id, `${p.no} ${p.name}`, S.lineup[zone] === p.id));
+      s.addEventListener('change', () => {
+        // 다른 자리에 같은 선수가 있으면 맞바꾼다
+        const other = Object.keys(S.lineup).find((z) => Number(z) !== zone && S.lineup[z] === s.value);
+        if (other) S.lineup[other] = S.lineup[zone];
+        S.lineup[zone] = s.value;
+        render();
+      });
+      d.append(s);
+      box.append(d);
+    }
+    const lib = $('libero');
+    lib.textContent = '';
+    lib.append(opt('', '없음', !S.libero));
+    for (const p of ROSTER.filter((p) => p.pos === 'L')) lib.append(opt(p.id, label(p), S.libero === p.id));
+    $('liberoOn').checked = S.liberoOn;
+  }
+
+  function renderRotation() {
+    const seg = $('rotSeg');
+    seg.textContent = '';
+    for (const r of ROTATION_ORDER) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = `P${r}`;
+      b.setAttribute('aria-pressed', String(S.rotation === r));
+      b.addEventListener('click', () => { S.rotation = r; render(); });
+      seg.append(b);
+    }
+    const sz = setterZone();
+    $('rotBadge').textContent = `P${S.rotation}${sz && sz !== S.rotation ? ` · 세터 ${sz}번` : ''}`;
+  }
+
+  function renderSubs() {
+    const ids = new Set([...Object.values(S.lineup), S.libero]);
+    const out = $('subOut'), inn = $('subIn');
+    out.textContent = ''; inn.textContent = '';
+    for (const id of [...Object.values(S.lineup), S.libero].filter(Boolean)) out.append(opt(id, `${label(byId.get(id))} ${byId.get(id).pos}`));
+    for (const p of ROSTER.filter((p) => !ids.has(p.id))) inn.append(opt(p.id, `${label(p)} ${p.pos}`));
+    const log = $('subLog');
+    log.textContent = '';
+    if (!S.subs.length) log.innerHTML = '<li class="empty">교체 기록 없음</li>';
+    for (const s of S.subs) {
+      const li = document.createElement('li');
+      li.textContent = `P${s.rotation} · ${label(byId.get(s.out))} ⇢ ${label(byId.get(s.in))}`;
+      log.append(li);
+    }
+  }
+
+  function zonePicker(boxId, kind, value) {
+    const box = $(boxId);
+    box.textContent = '';
+    const z = document.createElement('select');
+    z.setAttribute('aria-label', '구역');
+    for (const n of [4, 3, 2, 7, 8, 9, 5, 6, 1]) z.append(opt(n, `${n}`, value.zone === n));
+    const s = document.createElement('select');
+    s.setAttribute('aria-label', '세부구역');
+    for (const n of SUBS) s.append(opt(n, subName(n), value.sub === n));
+    const update = () => { value.zone = Number(z.value); value.sub = s.value; render(); };
+    z.addEventListener('change', update);
+    s.addEventListener('change', update);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn pick'; b.textContent = '코트에서';
+    b.setAttribute('aria-pressed', String(pick?.kind === kind));
+    b.addEventListener('click', () => { pick = pick?.kind === kind ? null : { kind }; render(); });
+    box.append(z, s, b);
+  }
+
+  function renderOpp() {
+    for (const b of $('scenarioSeg').children) b.setAttribute('aria-pressed', String(b.dataset.v === S.scenario));
+    $('oppServe').hidden = S.scenario !== 'serve';
+    $('oppAttack').hidden = S.scenario !== 'attack';
+    $('serveType').value = S.opp.serveType;
+    $('serveFrom').value = String(S.opp.serveFrom);
+    $('attackType').value = S.opp.attackType;
+    $('attackFrom').value = String(S.opp.attackFrom);
+    zonePicker('oppToPick', 'oppTo', S.opp.to);
+    $('scenarioBadge').textContent = S.scenario === 'serve' ? `상대 서브 → 우리 리시브` : `상대 공격 → 우리 수비`;
+  }
+
+  /** 시작·이동 한 줄: [구역][세부구역/중앙][📍] */
+  function posLine(id, p, kind, value, allowNone) {
+    const line = document.createElement('div');
+    line.className = 'line';
+    const name = kind === 'start' ? '시작' : '이동';
+    line.innerHTML = `<span>${name}</span>`;
+    const sel = document.createElement('div');
+    sel.className = 'sel';
+    const z = document.createElement('select');
+    z.setAttribute('aria-label', `${p.name} ${name} 구역`);
+    if (allowNone) z.append(opt('', '그대로', !value));
+    for (const n of [4, 3, 2, 7, 8, 9, 5, 6, 1]) z.append(opt(n, n, value?.zone === n));
+    const s = document.createElement('select');
+    s.setAttribute('aria-label', `${p.name} ${name} 세부구역`);
+    for (const n of SUBS) s.append(opt(n, subName(n), (value?.sub ?? 'M') === n));
+    s.disabled = !value;
+    const map = kind === 'start' ? plan().starts : plan().moves;
+    const upd = () => {
+      if (!z.value) delete map[id];
+      else map[id] = { zone: Number(z.value), sub: s.value };
+      render();
+    };
+    z.addEventListener('change', upd);
+    s.addEventListener('change', upd);
+    sel.append(z, s);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn pick'; b.textContent = '📍';
+    b.setAttribute('aria-label', `${p.name} ${name} 위치를 코트에서 지정`);
+    b.title = `${name} 위치를 코트에서 지정`;
+    const on = pick?.kind === kind && pick.id === id;
+    b.setAttribute('aria-pressed', String(on));
+    b.addEventListener('click', () => { pick = on ? null : { kind, id }; selected = id; render(); });
+    line.append(sel, b);
+    return line;
+  }
+
+  function renderMoves() {
+    const body = $('moveBody');
+    body.textContent = '';
+    const c = onCourt();
+    for (const zone of [4, 3, 2, 5, 6, 1]) {
+      const id = c[zone];
+      const p = byId.get(id);
+      const box = document.createElement('div');
+      box.className = 'mv';
+      if (selected === id || pick?.id === id) box.dataset.active = '';
+      const head = document.createElement('div');
+      head.className = 'who2';
+      const nm = document.createElement('button');
+      nm.type = 'button';
+      nm.textContent = label(p);
+      nm.title = '선택하면 코트에서 경로를 강조';
+      nm.addEventListener('click', () => { selected = selected === id ? null : id; render(); });
+      head.append(nm);
+      head.insertAdjacentHTML('beforeend', `<span class="pos">${p.pos}</span><span class="base">로테이션 ${zone}번 (${FRONT.has(zone) ? '전위' : '후위'})</span>`);
+      box.append(head);
+      // 시작: 정하지 않으면 로테이션 구역 중앙 (선택 상자에 그 값을 보여 준다)
+      const st = plan().starts[id];
+      const startLine = posLine(id, p, 'start', st ?? { zone, sub: 'M' }, false);
+      box.append(startLine);
+      box.append(posLine(id, p, 'move', plan().moves[id], true));
+      body.append(box);
+    }
+  }
+
+  function renderChain() {
+    const ids = courtIds();
+    const fill = (sel, value, filter) => {
+      const s = $(sel);
+      s.textContent = '';
+      s.append(opt('', '선택', !value));
+      for (const id of ids) {
+        const p = byId.get(id);
+        if (filter && !filter(p)) continue;
+        s.append(opt(id, `${label(p)} ${p.pos}`, value === id));
+      }
+    };
+    // 코트에 없는 선수는 비운다 (로테이션·교체 뒤)
+    for (const k of ['receiver', 'setter', 'attacker']) if (S.chain[k] && !ids.includes(S.chain[k])) S.chain[k] = '';
+    fill('receiver', S.chain.receiver);
+    fill('setter', S.chain.setter);
+    fill('attacker', S.chain.attacker, (p) => p.pos !== 'L');
+    $('setType').value = S.chain.setType;
+    $('atkType').value = S.chain.atkType;
+    zonePicker('setToPick', 'setTo', S.chain.setTo);
+    zonePicker('atkToPick', 'atkTo', S.chain.atkTo);
+    const recv = S.scenario === 'serve' ? '리시브' : '디그';
+    $('receiverLabel').textContent = recv;
+    $('chainTitle').textContent = `${recv} → 세트 → 공격`;
+  }
+
+  function renderWho() {
+    const box = $('whoBox');
+    const ids = courtIds();
+    if (!selected || !ids.includes(selected)) {
+      box.innerHTML = '<p class="empty" style="margin:0">코트에서 선수를 누르면 그 선수의 경로를 강조하고 위치·역할을 보여 줍니다.</p>';
+      return;
+    }
+    const p = byId.get(selected);
+    const pos = playerPos(selected, 1);
+    const mv = plan().moves[selected];
+    const roles = [];
+    const recv = S.scenario === 'serve' ? '리시브' : '디그';
+    if (S.chain.receiver === selected) roles.push(`② ${recv} 담당 (낙하 ${fmtZ(S.opp.to)})`);
+    if (S.chain.setter === selected) roles.push(`③ 세트: ${S.chain.setType} → ${fmtZ(S.chain.setTo)}`);
+    if (S.chain.attacker === selected) roles.push(`④ 공격: ${S.chain.atkType} → 상대 ${fmtZ(S.chain.atkTo)}`);
+    const POS = { S: '세터', OH: '아웃사이드 히터', OP: '아포짓', MB: '미들 블로커', L: '리베로' };
+    box.textContent = '';
+    const head = document.createElement('div');
+    head.className = 'who';
+    head.innerHTML = `<span class="chip"${p.pos === 'L' ? ' data-libero' : ''}>${p.no}</span><div><strong></strong><div class="hint" style="margin:0"></div></div>`;
+    head.querySelector('strong').textContent = p.name;
+    head.querySelector('.hint').textContent = `${POS[p.pos]} (${p.pos})`;
+    const dl = document.createElement('dl');
+    dl.className = 'facts';
+    const add = (k, v) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); };
+    add('로테이션', `${pos.zone}번 (${FRONT.has(pos.zone) ? '전위' : '후위'})`);
+    add('시작', fmtZ(pos.start));
+    add('이동', mv ? `${fmtZ(pos.start)} → ${fmtZ(mv)}` : '그대로');
+    add('역할', roles.length ? roles.join(' / ') : '–');
+    const btns = document.createElement('div');
+    btns.className = 'whoBtns';
+    for (const [kind, text] of [['start', '📍 시작 위치 지정'], ['move', '📍 이동 위치 지정']]) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn pick'; b.textContent = text;
+      const on = pick?.kind === kind && pick.id === selected;
+      b.setAttribute('aria-pressed', String(on));
+      b.addEventListener('click', () => { pick = on ? null : { kind, id: selected }; render(); });
+      btns.append(b);
+    }
+    const clear = document.createElement('button');
+    clear.type = 'button'; clear.className = 'btn'; clear.textContent = '선택 해제';
+    clear.addEventListener('click', () => { selected = null; pick = null; render(); });
+    btns.append(clear);
+    box.append(head, dl, btns);
+  }
+
+  function renderTabs() {
+    const box = $('favTabs');
+    box.textContent = '';
+    if (!favs.length) {
+      box.innerHTML = '<span class="empty">★ 즐겨찾기에 저장하면 여기 상황 탭으로 보입니다.</span>';
+      return;
+    }
+    // 오래된 것부터 상황 1, 2 …
+    [...favs].reverse().forEach((f, k) => {
+      const i = favs.length - 1 - k;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(i === activeFav));
+      b.innerHTML = `<strong>상황 ${k + 1}</strong><small></small>`;
+      b.querySelector('small').textContent = f.name;
+      b.title = f.name;
+      b.addEventListener('click', () => loadFav(i));
+      box.append(b);
+    });
+  }
+
+  function loadFav(i) {
+    S = migrate(JSON.parse(JSON.stringify(favs[i].state)));
+    activeFav = i;
+    pick = null;
+    anim = 0;
+    render();
+    setPlaying(true);
+  }
+
+  /* ---------------------------------------------------------------- 즐겨찾기 (샘플: localStorage) */
+  const FAV_KEY = 'vd.sim.favorites';
+  const loadFavs = () => { try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; } };
+  const saveFavs = (list) => { try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch { /* 저장 불가 (사생활 보호 모드 등) */ } };
+  let favs = loadFavs();
+
+  function renderFavs() {
+    const ul = $('favList');
+    ul.textContent = '';
+    if (!favs.length) { ul.innerHTML = '<li class="empty">저장한 설정이 없습니다.</li>'; return; }
+    favs.forEach((f, i) => {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.className = 'name'; name.textContent = f.name;
+      const time = document.createElement('time');
+      time.textContent = new Date(f.savedAt).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const load = document.createElement('button');
+      load.type = 'button'; load.className = 'btn'; load.textContent = '불러오기';
+      load.addEventListener('click', () => loadFav(i));
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn'; del.textContent = '삭제';
+      del.setAttribute('aria-label', `${f.name} 삭제`);
+      del.addEventListener('click', () => { favs.splice(i, 1); if (activeFav === i) activeFav = -1; else if (activeFav > i) activeFav--; saveFavs(favs); render(); });
+      li.append(name, time, load, del);
+      ul.append(li);
+    });
+  }
+
+  $('favSave').addEventListener('click', () => {
+    const name = $('favName').value.trim() || `P${S.rotation} ${S.scenario === 'serve' ? '리시브' : '수비'} ${new Date().toLocaleTimeString('ko-KR')}`;
+    const i = favs.findIndex((f) => f.name === name);
+    const entry = { name, savedAt: new Date().toISOString(), state: JSON.parse(JSON.stringify(S)) };
+    if (i >= 0) { favs[i] = entry; activeFav = i; } else { favs.unshift(entry); activeFav = 0; }
+    saveFavs(favs);
+    $('favName').value = '';
+    render();
+  });
+
+  /* ---------------------------------------------------------------- 이벤트 */
+  $('libero').addEventListener('change', (e) => { S.libero = e.target.value; render(); });
+  $('liberoOn').addEventListener('change', (e) => { S.liberoOn = e.target.checked; render(); });
+  for (const b of $('scenarioSeg').children) b.addEventListener('click', () => { S.scenario = b.dataset.v; render(); });
+  $('serveType').addEventListener('change', (e) => { S.opp.serveType = e.target.value; render(); });
+  $('serveFrom').addEventListener('change', (e) => { S.opp.serveFrom = Number(e.target.value); render(); });
+  $('attackType').addEventListener('change', (e) => { S.opp.attackType = e.target.value; render(); });
+  $('attackFrom').addEventListener('change', (e) => { S.opp.attackFrom = Number(e.target.value); render(); });
+  for (const k of ['receiver', 'setter', 'attacker', 'setType', 'atkType'])
+    $(k).addEventListener('change', (e) => { S.chain[k] = e.target.value; render(); });
+  // 지금 로테이션의 시작·이동 위치만 초기화
+  $('resetMoves').addEventListener('click', () => { S.plan[S.rotation] = { starts: {}, moves: {} }; pick = null; render(); });
+
+  $('subBtn').addEventListener('click', () => {
+    const out = $('subOut').value, inn = $('subIn').value;
+    if (!out || !inn) return;
+    if (S.libero === out) S.libero = inn;
+    else {
+      const z = Object.keys(S.lineup).find((k) => S.lineup[k] === out);
+      if (z) S.lineup[z] = inn;
+    }
+    // 교체 선수가 모든 로테이션의 시작·이동 위치를 이어받는다
+    for (const pl of Object.values(S.plan))
+      for (const map of [pl.starts, pl.moves])
+        if (map[out]) { map[inn] = map[out]; delete map[out]; }
+    if (selected === out) selected = inn;
+    S.subs.push({ out, in: inn, rotation: S.rotation });
+    render();
+  });
+
+  // 재생: ① 서브 → ② 리시브 → ③ 세트 → ④ 공격, 각 1초 (속도 배율)
+  let last = 0;
+  function frame(now) {
+    if (!playing) return;
+    // 첫 프레임 시각이 시작 시각보다 앞설 수 있다 → 음수 방지
+    const dt = Math.max(0, (now - last) / 1000);
+    last = now;
+    anim = (anim ?? 0) + dt * speed;
+    if (anim >= 4) {
+      if (repeat) anim = 0;
+      else { anim = 4; playing = false; }
+    }
+    paintPlayback();
+    if (playing) requestAnimationFrame(frame);
+  }
+  function setPlaying(on) {
+    playing = on;
+    if (on) {
+      if (anim == null || anim >= 4) anim = 0;
+      last = performance.now();
+      requestAnimationFrame(frame);
+    }
+    paintPlayback();
+  }
+  function paintPlayback() {
+    const t = anim ?? 4;
+    $('playBtn').textContent = playing ? '❚❚ 일시정지' : '▶ 재생';
+    $('tSlider').value = String(Math.round(t * 100));
+    $('tNow').textContent = `${t.toFixed(1)}s`;
+    [...$('phaseMarks').children].forEach((m, k) => {
+      if (anim != null && Math.min(3, Math.floor(t)) === k) m.dataset.on = '';
+      else delete m.dataset.on;
+    });
+    drawCourt();
+  }
+  $('playBtn').addEventListener('click', () => setPlaying(!playing));
+  $('restartBtn').addEventListener('click', () => { anim = 0; if (!playing) setPlaying(true); else paintPlayback(); });
+  $('repeatBtn').addEventListener('click', (e) => { repeat = !repeat; e.currentTarget.setAttribute('aria-pressed', String(repeat)); });
+  $('angleBtn').addEventListener('click', (e) => { showAngle = !showAngle; e.currentTarget.setAttribute('aria-pressed', String(showAngle)); drawCourt(); });
+  for (const b of $('speedSeg').children)
+    b.addEventListener('click', () => {
+      speed = Number(b.dataset.v);
+      for (const x of $('speedSeg').children) x.setAttribute('aria-pressed', String(x === b));
+    });
+  $('tSlider').addEventListener('input', (e) => { playing = false; anim = Number(e.target.value) / 100; paintPlayback(); });
+
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pick) { pick = null; render(); } });
+
+  // 테마 전환 (기본은 시스템 설정)
+  $('themeBtn').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+
+  function render() {
+    renderLineup();
+    renderRotation();
+    renderSubs();
+    renderOpp();
+    renderMoves();
+    renderChain();
+    renderFavs();
+    renderTabs();
+    renderWho();
+    const banner = $('pickBanner');
+    if (pick) {
+      const what = pick.kind === 'move' ? `${label(byId.get(pick.id))} 이동 위치` : pick.kind === 'start' ? `${label(byId.get(pick.id))} 시작 위치` : pick.kind === 'oppTo' ? '상대 서브·공격 낙하 지점' : pick.kind === 'setTo' ? '세트 위치' : '우리 공격 방향 (위 코트)';
+      banner.textContent = `${what}: 코트의 칸(A~D) 이나 가운데 원(중앙)을 누르세요. Esc 로 취소`;
+      banner.dataset.on = '';
+    } else delete banner.dataset.on;
+    paintPlayback();
+  }
+
+  // 시작: 리시브 담당·세터·공격수 기본값
+  S.chain.receiver = 'PKM-99';
+  S.chain.setter = 'HSB-92';
+  S.chain.attacker = 'LLM-90';
+  // 예시: P1 리시브 대형 (세터는 1번 앞쪽에 숨고, 리시브 3명이 한 줄)
+  S.plan = {
+    1: {
+      starts: {
+        'HSB-92': { zone: 1, sub: 'B' },
+        'SHJ-01': { zone: 4, sub: 'C' },
+        'CMH-88': { zone: 3, sub: 'B' },
+        'LLM-90': { zone: 9, sub: 'A' },
+        'HSB-98': { zone: 7, sub: 'D' },
+        'PKM-99': { zone: 8, sub: 'A' },
+      },
+      moves: {
+        'HSB-92': { zone: 2, sub: 'C' },
+        'LLM-90': { zone: 4, sub: 'D' },
+        'PKM-99': { zone: 5, sub: 'B' },
+        'CMH-88': { zone: 3, sub: 'M' },
+      },
+    },
+  };
+  selected = 'HSB-92';
+  render();
+})();
+</script>
+</body>
+</html>

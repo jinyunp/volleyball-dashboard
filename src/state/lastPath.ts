@@ -1,10 +1,10 @@
-// 탭(대회·경기·팀·선수)마다 마지막으로 본 화면을 기억한다. 필터·범위·선택이 모두 URL 에 있으므로 URL 을 저장한다.
+// 탭(대회·경기·팀·선수·시뮬레이션)마다 마지막으로 본 화면을 기억한다. 필터·범위·선택이 모두 URL 에 있으므로 URL 을 저장한다.
 // 이 브라우저 localStorage (편의 기능 — 없어도 기본 화면으로 동작)
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 
-export type Section = 'c' | 'm' | 't' | 'p';
-export const SECTIONS: Section[] = ['c', 'm', 't', 'p'];
+export type Section = 'c' | 'm' | 't' | 'p' | 's';
+export const SECTIONS: Section[] = ['c', 'm', 't', 'p', 's'];
 const KEY = 'vd.lastPath';
 
 export function sectionOf(pathname: string): Section | null {

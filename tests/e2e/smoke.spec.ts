@@ -527,8 +527,8 @@ test('관리자: 설정 저장, 토큰 마스킹, GIS 는 /admin 에서만', asy
   await page.goto('/admin');
   await expect(page.getByRole('heading', { name: '데이터 관리' })).toBeVisible();
   await expect.poll(() => page.locator('script[src*="accounts.google.com/gsi"]').count()).toBe(1);
-  // 메뉴에는 관리자 링크가 없다
-  await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(4);
+  // 메뉴에는 관리자 링크가 없다 (대회·경기·팀·선수·시뮬레이션)
+  await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(5);
 
   const TOKEN = 'github_pat_E2E_SHOULD_NOT_APPEAR_123456';
   await page
@@ -555,5 +555,80 @@ test('관리자: 설정 저장, 토큰 마스킹, GIS 는 /admin 에서만', asy
 
   await page.getByRole('button', { name: '토큰 지우기' }).click();
   await expect(page.getByTestId('token-state')).toContainText('저장된 토큰 없음');
+  await context.close();
+});
+
+// 전술 시뮬레이션 /s: 현대캐피탈 명단, 시작·이동 위치(중앙 포함), 선수 강조, 로테이션별 계획, 교체, 즐겨찾기
+test('시뮬레이션: 위치 지정·선수 강조·로테이션·교체·즐겨찾기', async ({ browser }) => {
+  const context = await browser.newContext({
+    locale: 'ko-KR',
+    viewport: { width: 1360, height: 1100 },
+  });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await page
+    .getByRole('navigation', { name: '주요 메뉴' })
+    .getByRole('link', { name: '시뮬레이션' })
+    .click();
+  await expect(page).toHaveURL(/\/s$/);
+  const court = page.getByTestId('sim-court');
+  await expect(court).toBeVisible();
+  // 기본 라인업: 1번 자리는 세터, 코트에 6명
+  await expect(court.locator('[data-testid^="sim-player-"]')).toHaveCount(6);
+
+  // 선수 강조: 위치 카드에서 1번 자리 선수를 고르면 그 선수만 강조
+  const moves = page.getByRole('region', { name: '우리 선수 위치 (아래 코트)' });
+  const first = moves.getByRole('button', { name: /선택 \(코트에서 경로 강조\)/ }).last();
+  await first.click();
+  await expect(court.locator('[data-testid^="sim-player-"][data-focus]')).toHaveCount(1);
+  await expect(page.getByRole('region', { name: '선택 선수' })).toContainText('세터');
+
+  // 시작 위치: 📍 → 1번 중앙 원
+  await moves
+    .getByRole('button', { name: /시작 위치를 코트에서 지정/ })
+    .last()
+    .click();
+  await expect(page.getByRole('status')).toContainText('시작 위치');
+  await court.getByTestId('cell-1M').click();
+  await expect(page.getByRole('region', { name: '선택 선수' })).toContainText('1 중앙');
+  // 이동 위치: 선택 상자로 2 C
+  const moveZone = moves.getByLabel(/이동 구역$/).last();
+  await moveZone.selectOption('2');
+  await moves
+    .getByLabel(/이동 세부구역$/)
+    .last()
+    .selectOption('C');
+  await expect(page.getByRole('region', { name: '선택 선수' })).toContainText('2C');
+
+  // 로테이션마다 따로: P6 에서는 비어 있고 P1 으로 오면 그대로
+  const rot = page.getByRole('group', { name: '로테이션' });
+  await rot.getByRole('button', { name: 'P6' }).click();
+  await rot.getByRole('button', { name: 'P1' }).click();
+  await expect(moves.getByLabel(/이동 구역$/).last()).toHaveValue('2');
+
+  // 교체 기록
+  const sub = page.getByRole('region', { name: '선수 교체' });
+  await sub.getByRole('button', { name: '교체' }).click();
+  await expect(sub).toContainText('⇢');
+
+  // 즐겨찾기 → 상황 탭, 새로 고침 뒤에도 남는다
+  await page.getByLabel('즐겨찾기 이름').fill('P1 리시브 테스트');
+  await page.getByRole('button', { name: '저장', exact: true }).click();
+  await expect(page.getByRole('tab', { name: /상황 1/ })).toHaveAttribute('aria-selected', 'true');
+  await page.reload();
+  await page.getByRole('tab', { name: /상황 1/ }).click();
+  await expect(
+    page
+      .getByRole('region', { name: '우리 선수 위치 (아래 코트)' })
+      .getByLabel(/이동 구역$/)
+      .last(),
+  ).toHaveValue('2');
+
+  // 재생
+  await page.getByTestId('sim-play').click();
+  await expect(page.getByTestId('sim-play')).toHaveText(/재생|일시정지/);
+  expect(errors).toEqual([]);
   await context.close();
 });

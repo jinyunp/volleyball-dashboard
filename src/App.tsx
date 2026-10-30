@@ -12,6 +12,7 @@ const CompetitionPage = lazy(() => import('./pages/competition/CompetitionPage')
 const MatchPage = lazy(() => import('./pages/match/MatchPage'));
 const TeamPage = lazy(() => import('./pages/team/TeamPage'));
 const PlayerPage = lazy(() => import('./pages/player/PlayerPage'));
+const SimulationPage = lazy(() => import('./pages/simulation/SimulationPage'));
 const AdminPage = lazy(() => import('./pages/admin/AdminPage'));
 
 // 개발 모드에서만: 배포 빌드에서는 import.meta.env.DEV = false 라 코드째 빠진다
@@ -44,6 +45,7 @@ export function AppRoutes() {
         <Route path="m/:matchId?" element={<MatchPage />} />
         <Route path="t/:teamCode?" element={<TeamPage />} />
         <Route path="p/:playerId?" element={<PlayerPage />} />
+        <Route path="s" element={<SimulationPage />} />
         <Route path="admin" element={<AdminPage />} />
         {DevComponentsPage && <Route path="dev/components" element={<DevComponentsPage />} />}
         <Route path="*" element={<NotFoundPage />} />

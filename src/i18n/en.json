@@ -17,7 +17,8 @@
     "team": "Team",
     "player": "Player",
     "viewMatch": "View match",
-    "label": "Main menu"
+    "label": "Main menu",
+    "simulation": "Simulation"
   },
   "theme": {
     "light": "Light",
@@ -490,6 +491,51 @@
         "what": "The starting combinations used most often at the start of a set. Grouped by S · OP · OH · OH, then split by MB pair.",
         "formula": "Rotated so the setter is in position 1, standard layout (front OP · MB · OH, back OH · MB · S). If positions are exactly OP 1 · OH 2 · MB 2 they are placed by position and their order relative to each other (the OH/MB that comes first after the setter is front row), otherwise (e.g. an OH starting in the opposite spot) by the spot they actually stand in. Share = sets with the combination ÷ all sets",
         "read": "Click a combination to show it on the court. Expand 'Show MB pairs' under a combination for the share of each MB pair. Court MBs are the most used MB pair in that combination. Only the set filter applies."
+      },
+      "simFavorites": {
+        "what": "Save the current setup (lineup, rotation, opponent play, positions, roles) under a name.",
+        "formula": "",
+        "read": "Saved setups also appear as situation tabs above the court. Saved in this browser only."
+      },
+      "simPlayer": {
+        "what": "Rotation zone, start/move positions and roles of the selected player.",
+        "formula": "",
+        "read": "The player's path and their ball path segments are highlighted on the court."
+      },
+      "simLineup": {
+        "what": "Place players in the six zones of rotation P1.",
+        "formula": "1 = server (back right), 2·3·4 = front row, 5·6 = back row",
+        "read": "Choosing a player already in another zone swaps the two."
+      },
+      "simRotation": {
+        "what": "Players rotate clockwise when the rotation changes.",
+        "formula": "P1 → P6 → P5 → P4 → P3 → P2 (setter position order)",
+        "read": "Position plans are saved per rotation."
+      },
+      "simSub": {
+        "what": "Substitute players regardless of rotation.",
+        "formula": "",
+        "read": "The incoming player takes over the zone, positions in every rotation and roles."
+      },
+      "simCourt": {
+        "what": "Top = opponent, bottom = our team. Opponent play, our start/move positions and the ball path.",
+        "formula": "Zones 4 3 2 / 7 8 9 / 5 6 1 (each team's view, top = net); sub-zones A = endline right, B = net right, C = net left, D = endline left",
+        "read": "Playback shows ①–④ one second each; players move during the first 1.5 seconds."
+      },
+      "simOpp": {
+        "what": "Opponent serve or attack: type, origin and landing spot on our court.",
+        "formula": "",
+        "read": ""
+      },
+      "simMoves": {
+        "what": "Each player's start before the play and move during the play.",
+        "formula": "Zone 1–9 + sub-zone A–D or center",
+        "read": "Without a start, the player starts at the center of the rotation zone."
+      },
+      "simChain": {
+        "what": "Who receives (digs), sets and attacks, and where.",
+        "formula": "",
+        "read": "The attack is hit from the attacker's move position."
       }
     },
     "standings": {
@@ -798,6 +844,33 @@
     },
     "lineup": {
       "title": "Typical starting lineup"
+    },
+    "simFavorites": {
+      "title": "Favorites"
+    },
+    "simPlayer": {
+      "title": "Selected player"
+    },
+    "simLineup": {
+      "title": "Starting lineup (rotation P1)"
+    },
+    "simRotation": {
+      "title": "Rotation"
+    },
+    "simSub": {
+      "title": "Substitution"
+    },
+    "simCourt": {
+      "title": "Court"
+    },
+    "simOpp": {
+      "title": "Opponent play (top court)"
+    },
+    "simMoves": {
+      "title": "Our positions (bottom court)"
+    },
+    "simChain": {
+      "title": "Our play"
     }
   },
   "warn": {
@@ -1016,6 +1089,156 @@
       "SPO": "Semi-playoff",
       "PO": "Playoff",
       "CH": "Championship"
+    }
+  },
+  "sim": {
+    "title": "Tactics simulation",
+    "noTeam": "No {{team}} roster. Update the data and open this page again.",
+    "net": "Net",
+    "opp": "Top: opponent",
+    "ours": "Bottom: {{team}}",
+    "courtAria": "Simulation court",
+    "slot": "Zone {{n}}",
+    "slotServe": "Zone {{n}} (serve)",
+    "lineupHint": "{{team}} players only. Put the setter in zone 1 for rotation P1.",
+    "libero": "Libero",
+    "liberoAuto": "Libero replaces back-row MB",
+    "none": "None",
+    "rotationHint": "Players rotate automatically.",
+    "setterAt": "Setter in {{n}}",
+    "subHint": "Substitute at any time. The incoming player takes over the spot, positions and roles.",
+    "subOut": "OUT",
+    "subIn": "IN",
+    "subDo": "Substitute",
+    "subEmpty": "No substitutions",
+    "subLog": "P{{rot}} · {{out}} ⇢ {{in}}",
+    "scenario": "Situation",
+    "scenarioServe": "Serve",
+    "scenarioAttack": "Attack",
+    "badgeServe": "Opponent serve → our reception",
+    "badgeAttack": "Opponent attack → our defense",
+    "kind": "Type",
+    "serveFrom": "Serve from",
+    "attackFrom": "Attack from",
+    "landing": "Landing",
+    "zone": "Zone",
+    "subZone": "Sub-zone",
+    "center": "Center",
+    "pickOnCourt": "Pick on court",
+    "start": "Start",
+    "move": "Move",
+    "stay": "Stay",
+    "slotRow": "Rotation zone {{n}} ({{row}})",
+    "front": "front",
+    "back": "back",
+    "movesHint": "Set each player's start (before the play) and move (during the play). Press 📍 and click a cell (A–D) or the center circle on the bottom court. Without a start, the player starts at the center of the rotation zone. Saved per rotation.",
+    "receive": "Reception",
+    "dig": "Dig",
+    "set": "Set",
+    "setType": "Set type",
+    "setTo": "Set at",
+    "attack": "Attack",
+    "attackShot": "Shot",
+    "attackTo": "Attack to",
+    "choose": "Choose",
+    "chain": "{{first}} → set → attack",
+    "favName": "Favorite name",
+    "favPlaceholder": "e.g. P1 reception - jump serve from 1",
+    "favSave": "Save",
+    "favHint": "Saved in this browser only.",
+    "favEmpty": "No saved setups.",
+    "favLoad": "Load",
+    "favDelete": "Delete",
+    "favDeleteAria": "Delete {{name}}",
+    "favDefault": "P{{rot}} {{what}}",
+    "situation": "Situation {{n}}",
+    "tabs": "Saved situations",
+    "tabsEmpty": "★ Saved favorites appear here as situation tabs.",
+    "whoEmpty": "Click a player on the court to highlight their path and see positions and roles.",
+    "whoRotation": "Rotation",
+    "whoStart": "Start",
+    "whoMove": "Move",
+    "whoRole": "Role",
+    "pickStart": "📍 Pick start",
+    "pickMove": "📍 Pick move",
+    "pickAria": "Pick {{name}} on the court",
+    "deselect": "Deselect",
+    "selectAria": "Select {{name}} (highlight path)",
+    "roleReceive": "② {{what}} (landing {{spot}})",
+    "roleSet": "③ Set: {{type}} → {{spot}}",
+    "roleAttack": "④ Attack: {{type}} → opponent {{spot}}",
+    "resetPositions": "Reset positions",
+    "play": "▶ Play",
+    "pause": "❚❚ Pause",
+    "restart": "↺ Restart",
+    "repeat": "⟲ Repeat",
+    "angle": "◢ Attack angle",
+    "speed": "Speed",
+    "timeline": "Playback position",
+    "seconds": "{{s}}s",
+    "phaseServe": "① Serve",
+    "phaseOppAttack": "① Opp. attack",
+    "phaseReceive": "② Reception",
+    "phaseDig": "② Dig",
+    "phaseSet": "③ Set",
+    "phaseAttack": "④ Attack",
+    "legendStart": "○ Start",
+    "legendMove": "● Move (dashed = path)",
+    "legendBall": "Ball path ① serve/attack ② reception/dig ③ set ④ attack",
+    "legendFocus": "Click a player to highlight their path",
+    "oppLabel": "Opp. {{type}}",
+    "startLabel": "Start {{spot}}",
+    "moveLabel": "Move {{spot}}",
+    "pickBanner": "{{what}}: click a cell (A–D) or the center circle. Esc to cancel",
+    "pickWhat": {
+      "start": "{{who}} start",
+      "move": "{{who}} move",
+      "oppTo": "Opponent landing",
+      "setTo": "Set position",
+      "attackTo": "Our attack direction (top court)"
+    },
+    "serveType": {
+      "jump": "Jump serve",
+      "jumpFloat": "Jump float",
+      "float": "Float"
+    },
+    "attackType": {
+      "open": "Open",
+      "quick": "Quick",
+      "slide": "Slide",
+      "back": "Back row",
+      "pipe": "Pipe"
+    },
+    "setTypes": {
+      "high": "High ball",
+      "quickA": "A quick",
+      "quickB": "B quick",
+      "quickC": "C quick",
+      "back": "Back set",
+      "pipe": "Pipe",
+      "slide": "Slide"
+    },
+    "shot": {
+      "cross": "Cross",
+      "line": "Line",
+      "tip": "Tip",
+      "tool": "Tool",
+      "roll": "Roll shot"
+    },
+    "fromZone": {
+      "1": "1 (right)",
+      "2": "2 (right side)",
+      "3": "3 (middle)",
+      "4": "4 (left side)",
+      "5": "5 (left)",
+      "6": "6 (middle)",
+      "7": "7",
+      "9": "9"
+    },
+    "fromZoneAttack": {
+      "1": "1 (back right)",
+      "5": "5 (back left)",
+      "6": "6 (pipe)"
     }
   }
 }

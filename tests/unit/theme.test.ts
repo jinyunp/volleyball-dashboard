@@ -26,7 +26,8 @@ describe('tokens.css', () => {
   it('라이트·다크가 같은 토큰을 모두 정의한다', () => {
     const light = names(block(":root[data-theme='light']"));
     const dark = names(block(":root[data-theme='dark']"));
-    expect(light.length).toBe(18);
+    // 기본 18 + 전술 시뮬레이션 코트 5 (--sim-*)
+    expect(light.length).toBe(23);
     expect(dark).toEqual(light);
   });
 });

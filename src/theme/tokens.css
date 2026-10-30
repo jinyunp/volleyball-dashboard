@@ -20,6 +20,12 @@
   --serious: #ec835a;
   --critical: #d03b3b;
   --neutral: #b9b8b0;
+  /* 전술 시뮬레이션 코트 (실내 코트: 주황 바닥, 남색 바깥) */
+  --sim-court: #f08a3c;
+  --sim-court-out: #2b4a8b;
+  --sim-on-court: #ffffff;
+  --sim-halo: rgba(0, 0, 0, 0.45);
+  --sim-focus: #fab219;
 }
 
 :root[data-theme='dark'] {
@@ -42,4 +48,9 @@
   --serious: #ec835a;
   --critical: #d03b3b;
   --neutral: #5a5955;
+  --sim-court: #b65a1c;
+  --sim-court-out: #1d2f57;
+  --sim-on-court: #f0efec;
+  --sim-halo: rgba(0, 0, 0, 0.6);
+  --sim-focus: #fab219;
 }
