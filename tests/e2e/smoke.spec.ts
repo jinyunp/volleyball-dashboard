@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { FakeRepo } from '../unit/sync/fakeServer';
 
 // M0 완료 기준: 언어·테마 토글이 새로고침 후에도 유지 / OS 다크 모드에서 처음 열면 다크.
 
@@ -558,8 +559,126 @@ test('관리자: 설정 저장, 토큰 마스킹, GIS 는 /admin 에서만', asy
   await context.close();
 });
 
-// 전술 시뮬레이션 /s: 현대캐피탈 명단, 시작·이동 위치(중앙 포함), 선수 강조, 로테이션별 계획, 교체, 즐겨찾기
-test('시뮬레이션: 위치 지정·선수 강조·로테이션·교체·즐겨찾기', async ({ browser }) => {
+// 전술 시뮬레이션 /s. 관리자 = GitHub 토큰·저장소가 설정된 브라우저 (편집·반영), 그 외 = 보기 전용
+const ADMIN_INIT = () => {
+  localStorage.setItem(
+    'vd.admin.settings',
+    JSON.stringify({ rootFolderId: '', repo: 'o/r', branch: 'main' }),
+  );
+  localStorage.setItem('vd.admin.githubToken', 'github_pat_E2E_FAKE_TOKEN');
+};
+
+/** GitHub API 를 가짜 저장소로 (CORS 포함) */
+async function routeGitHub(page: Page, repo: FakeRepo) {
+  await page.route('https://api.github.com/**', async (route) => {
+    const req = route.request();
+    const cors = {
+      'access-control-allow-origin': '*',
+      'access-control-allow-headers': '*',
+      'access-control-allow-methods': 'GET, POST, PATCH, PUT, DELETE, OPTIONS',
+    };
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    const res = repo.handle(new URL(req.url()), {
+      method: req.method(),
+      body: req.postData() ?? undefined,
+      headers: req.headers(),
+    });
+    await route.fulfill({
+      status: res.status,
+      headers: { ...cors, 'content-type': res.headers.get('content-type') ?? 'application/json' },
+      body: await res.text(),
+    });
+  });
+}
+
+test('시뮬레이션 (관리자): 위치 지정·선수 강조·로테이션·교체·저장 → 반영', async ({ browser }) => {
+  const context = await browser.newContext({
+    locale: 'ko-KR',
+    viewport: { width: 1360, height: 1100 },
+  });
+  await context.addInitScript(ADMIN_INIT);
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  const repo = new FakeRepo();
+  await routeGitHub(page, repo);
+
+  await page.goto('/');
+  await page
+    .getByRole('navigation', { name: '주요 메뉴' })
+    .getByRole('link', { name: '시뮬레이션' })
+    .click();
+  await expect(page).toHaveURL(/\/s$/);
+  const bar = page.getByTestId('sim-admin-bar');
+  await expect(bar).toContainText('관리자 편집');
+  await expect(page.getByTestId('sim-publish')).toBeDisabled();
+  const court = page.getByTestId('sim-court');
+  await expect(court.locator('[data-testid^="sim-player-"]')).toHaveCount(6);
+
+  // 선수 강조
+  const moves = page.getByRole('region', { name: '우리 선수 위치 (아래 코트)' });
+  await moves
+    .getByRole('button', { name: /선택 \(코트에서 경로 강조\)/ })
+    .last()
+    .click();
+  await expect(court.locator('[data-testid^="sim-player-"][data-focus]')).toHaveCount(1);
+  await expect(page.getByRole('region', { name: '선택 선수' })).toContainText('세터');
+
+  // 시작 위치: 📍 → 1번 중앙 원 (그 자리에 선 선수가 클릭을 막지 않는다)
+  await moves
+    .getByRole('button', { name: /시작 위치를 코트에서 지정/ })
+    .last()
+    .click();
+  await court.getByTestId('cell-1M').click();
+  await expect(page.getByRole('region', { name: '선택 선수' })).toContainText('1 중앙');
+  await moves
+    .getByLabel(/이동 구역$/)
+    .last()
+    .selectOption('2');
+  await moves
+    .getByLabel(/이동 세부구역$/)
+    .last()
+    .selectOption('C');
+  await expect(page.getByRole('region', { name: '선택 선수' })).toContainText('2C');
+
+  // 로테이션마다 따로
+  const rot = page.getByRole('group', { name: '로테이션' });
+  await rot.getByRole('button', { name: 'P6' }).click();
+  await rot.getByRole('button', { name: 'P1' }).click();
+  await expect(moves.getByLabel(/이동 구역$/).last()).toHaveValue('2');
+
+  // 교체
+  const sub = page.getByRole('region', { name: '선수 교체' });
+  await sub.getByRole('button', { name: '교체' }).click();
+  await expect(sub).toContainText('⇢');
+
+  // 저장 → 반영 전 (이 브라우저 초안)
+  await page.getByLabel('즐겨찾기 이름').fill('P1 리시브 테스트');
+  await page.getByRole('button', { name: '저장', exact: true }).click();
+  await expect(page.getByRole('tab', { name: /상황 1/ })).toHaveAttribute('aria-selected', 'true');
+  await expect(bar).toContainText('반영되지 않은 변경');
+  expect(repo.files.has('public/data/simulation.json')).toBe(false);
+
+  // 반영 → 커밋 1개
+  await page.getByTestId('sim-publish').click();
+  await expect(bar).toContainText('반영했습니다');
+  const doc = JSON.parse(repo.files.get('public/data/simulation.json')!);
+  expect(doc.schemaVersion).toBe(1);
+  expect(doc.favorites.map((f: { name: string }) => f.name)).toEqual(['P1 리시브 테스트']);
+  expect(repo.commits.get(repo.ref)!.message).toMatch(/^data: simulation .* KST \(1\)$/);
+  await expect(page.getByTestId('sim-publish')).toBeDisabled();
+
+  // 보기 모드 미리보기: 설정 카드 대신 상황 정보
+  await bar.getByRole('button', { name: '보기 모드로 미리보기' }).click();
+  await expect(page.getByRole('region', { name: '초기 라인업 (P1 로테이션)' })).toHaveCount(0);
+  await expect(page.getByTestId('sim-info')).toBeVisible();
+  expect(errors).toEqual([]);
+  await context.close();
+});
+
+test('시뮬레이션 (일반 사용자): 반영된 상황·선수 선택·로테이션만, 편집 없음, 새 반영 자동 갱신', async ({
+  browser,
+}) => {
   const context = await browser.newContext({
     locale: 'ko-KR',
     viewport: { width: 1360, height: 1100 },
@@ -567,68 +686,63 @@ test('시뮬레이션: 위치 지정·선수 강조·로테이션·교체·즐�
   const page = await context.newPage();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
-  await page
-    .getByRole('navigation', { name: '주요 메뉴' })
-    .getByRole('link', { name: '시뮬레이션' })
-    .click();
-  await expect(page).toHaveURL(/\/s$/);
-  const court = page.getByTestId('sim-court');
-  await expect(court).toBeVisible();
-  // 기본 라인업: 1번 자리는 세터, 코트에 6명
-  await expect(court.locator('[data-testid^="sim-player-"]')).toHaveCount(6);
-
-  // 선수 강조: 위치 카드에서 1번 자리 선수를 고르면 그 선수만 강조
-  const moves = page.getByRole('region', { name: '우리 선수 위치 (아래 코트)' });
-  const first = moves.getByRole('button', { name: /선택 \(코트에서 경로 강조\)/ }).last();
-  await first.click();
-  await expect(court.locator('[data-testid^="sim-player-"][data-focus]')).toHaveCount(1);
-  await expect(page.getByRole('region', { name: '선택 선수' })).toContainText('세터');
-
-  // 시작 위치: 📍 → 1번 중앙 원
-  await moves
-    .getByRole('button', { name: /시작 위치를 코트에서 지정/ })
-    .last()
-    .click();
-  await expect(page.getByRole('status')).toContainText('시작 위치');
-  await court.getByTestId('cell-1M').click();
-  await expect(page.getByRole('region', { name: '선택 선수' })).toContainText('1 중앙');
-  // 이동 위치: 선택 상자로 2 C
-  const moveZone = moves.getByLabel(/이동 구역$/).last();
-  await moveZone.selectOption('2');
-  await moves
-    .getByLabel(/이동 세부구역$/)
-    .last()
-    .selectOption('C');
-  await expect(page.getByRole('region', { name: '선택 선수' })).toContainText('2C');
-
-  // 로테이션마다 따로: P6 에서는 비어 있고 P1 으로 오면 그대로
-  const rot = page.getByRole('group', { name: '로테이션' });
-  await rot.getByRole('button', { name: 'P6' }).click();
-  await rot.getByRole('button', { name: 'P1' }).click();
-  await expect(moves.getByLabel(/이동 구역$/).last()).toHaveValue('2');
-
-  // 교체 기록
-  const sub = page.getByRole('region', { name: '선수 교체' });
-  await sub.getByRole('button', { name: '교체' }).click();
-  await expect(sub).toContainText('⇢');
-
-  // 즐겨찾기 → 상황 탭, 새로 고침 뒤에도 남는다
-  await page.getByLabel('즐겨찾기 이름').fill('P1 리시브 테스트');
-  await page.getByRole('button', { name: '저장', exact: true }).click();
+  // 관리자가 반영한 파일 (개발 데이터 경로)
+  let favorites = [
+    {
+      name: '상대 1번 점프 서브',
+      savedAt: '2026-10-30T03:00:00.000Z',
+      state: {
+        rotation: 1,
+        scenario: 'serve',
+        opp: { serveType: 'float', serveFrom: 1, to: { zone: 5, sub: 'M' } },
+      },
+    },
+  ];
+  await page.route('**/data-dev/simulation.json', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ schemaVersion: 1, updatedAt: new Date().toISOString(), favorites }),
+    }),
+  );
+  await page.goto('/s');
+  await expect(page.getByTestId('sim-admin-bar')).toHaveCount(0);
+  await expect(page.getByText('관리자가 반영한 상황을 봅니다')).toBeVisible();
+  // 상황 1 이 자동으로 열린다
   await expect(page.getByRole('tab', { name: /상황 1/ })).toHaveAttribute('aria-selected', 'true');
-  await page.reload();
-  await page.getByRole('tab', { name: /상황 1/ }).click();
+  await expect(page.getByTestId('sim-info')).toContainText('플로터');
+  await expect(page.getByTestId('sim-info')).toContainText('5 중앙');
+  // 편집 카드·저장·위치 지정 없음
+  for (const name of [
+    '초기 라인업 (P1 로테이션)',
+    '선수 교체',
+    '우리 선수 위치 (아래 코트)',
+    '상대 플레이 (위 코트)',
+  ]) {
+    await expect(page.getByRole('region', { name })).toHaveCount(0);
+  }
+  await expect(page.getByLabel('즐겨찾기 이름')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '위치 초기화' })).toHaveCount(0);
+  // 선수 선택(강조)과 로테이션은 된다
+  const court = page.getByTestId('sim-court');
+  await court.locator('[data-testid^="sim-player-"] [role="button"]').first().click();
+  await expect(court.locator('[data-testid^="sim-player-"][data-focus]')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: /위치 지정/ })).toHaveCount(0);
+  await page.getByRole('group', { name: '로테이션' }).getByRole('button', { name: 'P6' }).click();
   await expect(
-    page
-      .getByRole('region', { name: '우리 선수 위치 (아래 코트)' })
-      .getByLabel(/이동 구역$/)
-      .last(),
-  ).toHaveValue('2');
-
-  // 재생
-  await page.getByTestId('sim-play').click();
-  await expect(page.getByTestId('sim-play')).toHaveText(/재생|일시정지/);
+    page.getByRole('group', { name: '로테이션' }).getByRole('button', { name: 'P6' }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  // 관리자가 새로 반영하면 새로 고침 없이 (창으로 돌아올 때·주기적으로) 목록이 바뀐다
+  // (관리자가 저장한 새 상황은 목록 앞에 들어간다 → 탭은 오래된 것부터 상황 1, 2)
+  favorites = [
+    { ...favorites[0]!, name: 'P6 수비', savedAt: '2026-10-30T04:00:00.000Z' },
+    ...favorites,
+  ];
+  // 창으로 돌아오면 다시 받는다 (그 밖에는 30초마다)
+  await page.evaluate(() => window.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.getByRole('tab', { name: /상황 2/ })).toBeVisible();
+  // 보고 있던 상황은 그대로
+  await expect(page.getByRole('tab', { name: /상황 1/ })).toHaveAttribute('aria-selected', 'true');
   expect(errors).toEqual([]);
   await context.close();
 });

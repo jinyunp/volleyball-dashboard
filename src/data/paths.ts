@@ -12,5 +12,8 @@ const versioned = (path: string, v: string) => `${DATA_BASE}/${path}?v=${encodeU
 export const competitionUrl = (id: string, v: string): string =>
   versioned(`competitions/${encodeURIComponent(id)}.json`, v);
 
+/** 전술 시뮬레이션 즐겨찾기 (관리자가 반영). 자주 바뀌므로 항상 최신 (cache: no-store) */
+export const simulationUrl = (): string => `${DATA_BASE}/simulation.json`;
+
 export const matchUrl = (id: string, v: string): string =>
   versioned(`matches/${encodeURIComponent(id)}.json`, v);

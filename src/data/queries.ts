@@ -1,13 +1,15 @@
 // 팀원 화면 데이터 로더 (TanStack Query). index.generatedAt 이 캐시 버전이다.
 import { useQueries, useQuery } from '@tanstack/react-query';
+import type { SimDoc } from '../engine/simulation';
 import type { CompetitionDoc, DataIndex, MatchDoc } from '../engine/types';
 import { DataNotFoundError, fetchJson, SchemaMismatchError } from './fetchJson';
-import { competitionUrl, indexUrl, matchUrl } from './paths';
+import { competitionUrl, indexUrl, matchUrl, simulationUrl } from './paths';
 
 export const queryKeys = {
   index: ['index'] as const,
   competition: (id: string, v: string) => ['competition', id, v] as const,
   match: (id: string, v: string) => ['match', id, v] as const,
+  simulation: ['simulation'] as const,
 };
 
 /** 없음·형식 불일치는 다시 시도해도 같으므로 재시도하지 않는다 */
@@ -90,5 +92,31 @@ export function useCompetitions(ids: string[]) {
       data: results.every((r) => r.data) ? results.map((r) => r.data!) : undefined,
       error: results.find((r) => r.error)?.error ?? null,
     }),
+  });
+}
+
+/** 다른 사용자 화면이 새로 고침 없이 반영되도록 다시 확인하는 간격 (관리자 반영 → 배포 약 1분) */
+export const SIMULATION_REFRESH_MS = 30_000;
+
+/**
+ * 전술 시뮬레이션 즐겨찾기 (관리자가 반영한 것). 파일이 아직 없으면 빈 목록.
+ * 창으로 돌아올 때와 SIMULATION_REFRESH_MS 마다 다시 받는다.
+ */
+export function useSimulationDoc() {
+  return useQuery({
+    queryKey: queryKeys.simulation,
+    queryFn: async (): Promise<SimDoc | null> => {
+      try {
+        return await fetchJson<SimDoc>(simulationUrl(), { cache: 'no-store' });
+      } catch (e) {
+        if (e instanceof DataNotFoundError) return null;
+        throw e;
+      }
+    },
+    // 앱 기본값(5분 동안 새로 받지 않음)과 달리 항상 최신: 창으로 돌아오면 바로, 그 밖에는 주기적으로
+    staleTime: 0,
+    refetchInterval: SIMULATION_REFRESH_MS,
+    refetchOnWindowFocus: true,
+    retry,
   });
 }

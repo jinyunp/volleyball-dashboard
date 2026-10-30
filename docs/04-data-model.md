@@ -16,11 +16,13 @@ public/data/
 ├─ index.json                       # DataIndex — 모든 화면이 처음 불러옴 (no-store 로 fetch)
 ├─ manifest.json                    # SyncManifest — 관리자 동기화 전용 (팀원 화면은 안 씀)
 ├─ competitions/{competitionId}.json# CompetitionDoc — 대회 화면
-└─ matches/{matchId}.json           # MatchDoc — 경기·팀·선수 화면
+├─ matches/{matchId}.json           # MatchDoc — 경기·팀·선수 화면
+└─ simulation.json                  # SimDoc — 전술 시뮬레이션 즐겨찾기 (관리자가 시뮬레이션 화면에서 반영)
 ```
 
 - 모든 JSON 은 `schemaVersion: 1` 을 가진다. 구조를 바꾸면 숫자를 올리고, 앱은 모르는 버전이면 "관리자에게 업데이트 요청" 안내를 띄운다.
 - 캐시: `index.json` 은 `cache: 'no-store'`, 나머지는 `?v=${index.generatedAt}` 쿼리를 붙여 불러온다.
+- `simulation.json` (`SimDoc`, `src/engine/simulation.ts`): `{ schemaVersion: 1, updatedAt, favorites: [{ name, savedAt, state }] }`. `state` 는 불러올 때 `readSimState` 로 검증(모르는 선수·값은 기본값). 데이터 동기화는 이 파일을 건드리지 않는다. `cache: 'no-store'` 로 30초마다·창으로 돌아올 때 다시 받는다.
 - 용량 예상: MatchDoc 약 80~120KB. 시즌 300경기여도 경기 화면은 필요한 파일만 받는다. (Cloudflare Pages 제한: 파일당 25MiB, 사이트당 2만 개)
 
 ## 3. 식별자 규칙

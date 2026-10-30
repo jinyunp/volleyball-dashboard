@@ -298,3 +298,44 @@ export function readSimState(
       : [],
   };
 }
+
+/* ------------------------------------------------------------------ 공유 즐겨찾기 (public/data/simulation.json) */
+
+/** 저장한 상황 하나. state 는 불러올 때 readSimState 로 검증한다 */
+export interface SimFavorite {
+  name: string;
+  savedAt: string;
+  state: unknown;
+}
+
+/** 관리자가 반영한 즐겨찾기 묶음 (모든 사용자가 읽는다) */
+export interface SimDoc {
+  schemaVersion: 1;
+  updatedAt: string;
+  favorites: SimFavorite[];
+}
+
+/** 즐겨찾기 목록 검증: 이름·시각이 있는 항목만 */
+export function readSimFavorites(raw: unknown): SimFavorite[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(
+      (f): f is Record<string, unknown> =>
+        isObj(f) && typeof f.name === 'string' && f.name.trim() !== '',
+    )
+    .map((f) => ({
+      name: String(f.name).trim(),
+      savedAt: typeof f.savedAt === 'string' ? f.savedAt : new Date(0).toISOString(),
+      state: f.state,
+    }));
+}
+
+/** 반영할 문서 */
+export function makeSimDoc(favorites: SimFavorite[], now: Date): SimDoc {
+  return { schemaVersion: 1, updatedAt: now.toISOString(), favorites };
+}
+
+/** 두 목록이 같은지 (관리자 화면의 "반영되지 않은 변경") */
+export function sameFavorites(a: SimFavorite[], b: SimFavorite[]): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}

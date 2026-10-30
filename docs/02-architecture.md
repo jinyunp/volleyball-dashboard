@@ -135,6 +135,10 @@ client.requestAccessToken();
 ```
 스크립트: `https://accounts.google.com/gsi/client` (관리자 페이지에서만 로드).
 
+### 4.1 전술 시뮬레이션 반영 — `src/sync/simulation.ts`
+
+관리자가 시뮬레이션 화면(`/s`)에서 [반영] 을 누르면 즐겨찾기 전체를 `public/data/simulation.json` 커밋 1개로 올린다 (같은 GitHub 토큰·저장소 설정, Drive 는 쓰지 않음). 커밋 → Cloudflare 자동 배포(약 1분) → 다른 사용자 화면은 `useSimulationDoc` 이 30초마다·창으로 돌아올 때 다시 받아 새로 고침 없이 반영. 관리자 화면은 반영 즉시 반영된 상태로 보인다. 서버가 없으므로 배포 시간보다 빠른 반영은 하지 않는다 (필요하면 Cloudflare KV + Pages Functions 를 추가해야 한다).
+
 ## 5. GitHub 커밋 — `src/sync/github.ts`
 
 Git Data API 로 여러 파일을 **커밋 1개**에 담는다.

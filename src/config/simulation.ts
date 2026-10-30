@@ -21,7 +21,7 @@ export const ATTACK_FROM_ZONES = [4, 3, 2, 5, 6, 1] as const;
 /** 재생: ① 서브·공격 ② 리시브·디그 ③ 세트 ④ 공격, 구간마다 1초. 선수 이동은 처음 1.5초 */
 export const SIM_PHASES = 4;
 export const SIM_MOVE_SECONDS = 1.5;
-/** 즐겨찾기 저장 키 (이 브라우저 localStorage) */
+/** 예전 버전(개인 저장)의 즐겨찾기 키. 관리자 초안으로 옮긴 뒤 지운다 */
 export const SIM_FAVORITES_KEY = 'vd.sim.favorites.v1';
 
 export type ServeType = (typeof SERVE_TYPES)[number];

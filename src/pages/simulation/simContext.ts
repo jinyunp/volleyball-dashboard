@@ -9,7 +9,12 @@ export type SimPick =
 
 export interface SimCtx {
   s: SimState;
+  /** 관리자 편집 중 (아니면 보기 전용: 즐겨찾기·선수 선택·로테이션만) */
+  canEdit: boolean;
+  /** 설정 바꾸기 (관리자 편집 중에만) */
   update: (fn: (s: SimState) => SimState) => void;
+  /** 로테이션 보기 (모든 사용자) */
+  setRotation: (r: number) => void;
   /** 대상 팀 명단 (등번호순) */
   players: PlayerMeta[];
   player: (id: string | null | undefined) => PlayerMeta | undefined;

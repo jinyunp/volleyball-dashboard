@@ -493,9 +493,9 @@
         "read": "Click a combination to show it on the court. Expand 'Show MB pairs' under a combination for the share of each MB pair. Court MBs are the most used MB pair in that combination. Only the set filter applies."
       },
       "simFavorites": {
-        "what": "Save the current setup (lineup, rotation, opponent play, positions, roles) under a name.",
+        "what": "Situations saved and published by the admin.",
         "formula": "",
-        "read": "Saved setups also appear as situation tabs above the court. Saved in this browser only."
+        "read": "Admin: saved situations reach everyone only after Publish. Until then they exist only in this browser."
       },
       "simPlayer": {
         "what": "Rotation zone, start/move positions and roles of the selected player.",
@@ -536,6 +536,11 @@
         "what": "Who receives (digs), sets and attacks, and where.",
         "formula": "",
         "read": "The attack is hit from the attacker's move position."
+      },
+      "simInfo": {
+        "what": "The situation being shown: opponent play, who receives (digs), sets and attacks, substitutions.",
+        "formula": "",
+        "read": "Only the admin can change the setup."
       }
     },
     "standings": {
@@ -871,6 +876,9 @@
     },
     "simChain": {
       "title": "Our play"
+    },
+    "simInfo": {
+      "title": "Situation"
     }
   },
   "warn": {
@@ -1145,7 +1153,7 @@
     "favName": "Favorite name",
     "favPlaceholder": "e.g. P1 reception - jump serve from 1",
     "favSave": "Save",
-    "favHint": "Saved in this browser only.",
+    "favHint": "Saved situations reach other users only after you press Publish.",
     "favEmpty": "No saved setups.",
     "favLoad": "Load",
     "favDelete": "Delete",
@@ -1239,6 +1247,22 @@
       "1": "1 (back right)",
       "5": "5 (back left)",
       "6": "6 (pipe)"
-    }
+    },
+    "favView": "View",
+    "favEmptyView": "No situations published yet.",
+    "adminEdit": "Admin editing",
+    "adminPreview": "Previewing view mode (what others see)",
+    "dirty": "You have unpublished changes.",
+    "clean": "Everything is published.",
+    "publish": "Publish",
+    "publishing": "Publishing…",
+    "published": "Published. Other users' screens update without reloading once deployed (about a minute).",
+    "publishError": "Could not publish: {{error}}",
+    "commitLink": "View commit",
+    "discard": "Discard changes",
+    "discardConfirm": "Discard unpublished changes and go back to the published state?",
+    "previewView": "Preview view mode",
+    "backToEdit": "Back to editing",
+    "viewNote": "Showing situations published by the admin. Click a player to see their path, or change the rotation. New publications appear automatically."
   }
 }

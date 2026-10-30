@@ -116,60 +116,70 @@ function SpotPicker({
 
 export function FavoritesCard({
   favorites,
+  active,
   onSave,
   onLoad,
   onDelete,
 }: {
   favorites: SimFavorite[];
+  /** 지금 보고 있는 상황 이름 */
+  active: string | null;
   onSave: (name: string) => void;
   onLoad: (i: number) => void;
   onDelete: (i: number) => void;
 }) {
   const { t, i18n } = useTranslation();
+  const { canEdit } = useSim();
   const [name, setName] = useState('');
   return (
     <Card title={t('card.simFavorites.title')} k="card.simFavorites">
-      <form
-        className={styles.row}
-        onSubmit={(e) => {
-          e.preventDefault();
-          onSave(name.trim());
-          setName('');
-        }}
-      >
-        <input
-          className={styles.grow}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder={t('sim.favPlaceholder')}
-          aria-label={t('sim.favName')}
-        />
-        <button type="submit" className={styles.primary}>
-          {t('sim.favSave')}
-        </button>
-      </form>
-      <p className={styles.hint}>{t('sim.favHint')}</p>
+      {canEdit && (
+        <>
+          <form
+            className={styles.row}
+            onSubmit={(e) => {
+              e.preventDefault();
+              onSave(name.trim());
+              setName('');
+            }}
+          >
+            <input
+              className={styles.grow}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={t('sim.favPlaceholder')}
+              aria-label={t('sim.favName')}
+            />
+            <button type="submit" className={styles.primary}>
+              {t('sim.favSave')}
+            </button>
+          </form>
+          <p className={styles.hint}>{t('sim.favHint')}</p>
+        </>
+      )}
       {favorites.length === 0 ? (
-        <p className={styles.empty}>{t('sim.favEmpty')}</p>
+        <p className={styles.empty}>{canEdit ? t('sim.favEmpty') : t('sim.favEmptyView')}</p>
       ) : (
         <ul className={styles.favList}>
           {favorites.map((f, i) => (
-            <li key={`${f.name}-${f.savedAt}`}>
+            <li key={`${f.name}-${f.savedAt}`} data-active={f.name === active || undefined}>
               <span className={styles.favName}>{f.name}</span>
               <time className={styles.muted}>
                 {new Date(f.savedAt).toLocaleString(i18n.resolvedLanguage, FAV_TIME)}
               </time>
               <button type="button" className={styles.btn} onClick={() => onLoad(i)}>
-                {t('sim.favLoad')}
+                {canEdit ? t('sim.favLoad') : t('sim.favView')}
               </button>
-              <button
-                type="button"
-                className={styles.btn}
-                aria-label={t('sim.favDeleteAria', { name: f.name })}
-                onClick={() => onDelete(i)}
-              >
-                {t('sim.favDelete')}
-              </button>
+              {canEdit && (
+                <button
+                  type="button"
+                  className={styles.btn}
+                  aria-label={t('sim.favDeleteAria', { name: f.name })}
+                  onClick={() => onDelete(i)}
+                >
+                  {t('sim.favDelete')}
+                </button>
+              )}
             </li>
           ))}
         </ul>
@@ -239,21 +249,22 @@ export function PlayerCard() {
           <dd>{roles.length ? roles.join(' / ') : '–'}</dd>
         </dl>
         <div className={styles.row}>
-          {PLAN_KINDS.map((kind) => {
-            const pick = { kind, id: selected };
-            const on = samePick(ctx.pick, pick);
-            return (
-              <button
-                key={kind}
-                type="button"
-                className={styles.btn}
-                aria-pressed={on}
-                onClick={() => ctx.setPick(on ? null : pick)}
-              >
-                {t(kind === 'start' ? 'sim.pickStart' : 'sim.pickMove')}
-              </button>
-            );
-          })}
+          {ctx.canEdit &&
+            PLAN_KINDS.map((kind) => {
+              const pick = { kind, id: selected };
+              const on = samePick(ctx.pick, pick);
+              return (
+                <button
+                  key={kind}
+                  type="button"
+                  className={styles.btn}
+                  aria-pressed={on}
+                  onClick={() => ctx.setPick(on ? null : pick)}
+                >
+                  {t(kind === 'start' ? 'sim.pickStart' : 'sim.pickMove')}
+                </button>
+              );
+            })}
           <button
             type="button"
             className={styles.btn}
@@ -367,7 +378,7 @@ export function RotationCard() {
         value={ctx.s.rotation}
         onChange={(r) => {
           ctx.setPick(null);
-          ctx.update((st) => ({ ...st, rotation: r }));
+          ctx.setRotation(r);
         }}
       />
       {sz && sz !== ctx.s.rotation && <p className={styles.hint}>{t('sim.setterAt', { n: sz })}</p>}
@@ -683,6 +694,62 @@ export function ChainCard() {
           label={t('sim.attackTo')}
         />
       </div>
+    </Card>
+  );
+}
+
+/* ------------------------------------------------------------------ 상황 정보 (보기 전용) */
+
+export function InfoCard() {
+  const { t } = useTranslation();
+  const ctx = useSim();
+  const { s } = ctx;
+  const serve = s.scenario === 'serve';
+  const first = serve ? t('sim.receive') : t('sim.dig');
+  const from = serve ? s.opp.serveFrom : s.opp.attackFrom;
+  const fromText =
+    !serve && [1, 5, 6].includes(from)
+      ? t(`sim.fromZoneAttack.${from}`)
+      : t(`sim.fromZone.${from}`);
+  return (
+    <Card title={t('card.simInfo.title')} k="card.simInfo">
+      <dl className={styles.facts} data-testid="sim-info">
+        <dt>{t('sim.scenario')}</dt>
+        <dd>{serve ? t('sim.badgeServe') : t('sim.badgeAttack')}</dd>
+        <dt>{t('sim.kind')}</dt>
+        <dd>
+          {serve ? t(`sim.serveType.${s.opp.serveType}`) : t(`sim.attackType.${s.opp.attackType}`)}
+        </dd>
+        <dt>{serve ? t('sim.serveFrom') : t('sim.attackFrom')}</dt>
+        <dd>{fromText}</dd>
+        <dt>{t('sim.landing')}</dt>
+        <dd>{ctx.spotText(s.opp.to)}</dd>
+      </dl>
+      <hr className={styles.sep} />
+      <dl className={styles.facts}>
+        <dt>{first}</dt>
+        <dd>{ctx.label(s.chain.receiver)}</dd>
+        <dt>{t('sim.set')}</dt>
+        <dd>
+          {`${ctx.label(s.chain.setter)} · ${t(`sim.setTypes.${s.chain.setType}`)} → ${ctx.spotText(s.chain.setTo)}`}
+        </dd>
+        <dt>{t('sim.attack')}</dt>
+        <dd>
+          {`${ctx.label(s.chain.attacker)} · ${t(`sim.shot.${s.chain.attackShot}`)} → ${ctx.spotText(s.chain.attackTo)}`}
+        </dd>
+      </dl>
+      {s.subs.length > 0 && (
+        <>
+          <hr className={styles.sep} />
+          <ul className={styles.log}>
+            {s.subs.map((x, i) => (
+              <li key={i}>
+                {t('sim.subLog', { rot: x.rotation, out: ctx.label(x.out), in: ctx.label(x.in) })}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </Card>
   );
 }

@@ -5,22 +5,26 @@ import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { Segmented } from '../../components/Segmented';
 import { SIM_PHASES, SIM_TEAM_NAME } from '../../config/simulation';
-import { useIndex } from '../../data/queries';
+import { useIndex, useSimulationDoc } from '../../data/queries';
 import {
   courtLineup,
   defaultSimState,
+  readSimFavorites,
   readSimState,
+  sameFavorites,
   type SimSpot,
   type SimState,
 } from '../../engine/simulation';
+import { adminGitHub, isSimAdmin, publishSimulation } from '../../sync/simulation';
 import type { DataIndex, PlayerMeta } from '../../engine/types';
 import { usePlayerDisplayName } from '../../i18n/playerName';
 import { useTeamDisplayName } from '../../i18n/teamName';
 import { PageShell } from '../PageShell';
-import { loadFavorites, saveFavorites, type SimFavorite } from './favorites';
+import { clearDraft, loadDraft, saveDraft, type SimFavorite } from './favorites';
 import {
   ChainCard,
   FavoritesCard,
+  InfoCard,
   LineupCard,
   MovesCard,
   OppCard,
@@ -77,8 +81,32 @@ function SimBody({ teamName, players }: { teamName: string; players: PlayerMeta[
   const [s, setS] = useState<SimState>(base);
   const [pick, setPick] = useState<SimPick>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [favorites, setFavorites] = useState<SimFavorite[]>(() => loadFavorites());
-  const [activeFav, setActiveFav] = useState(-1);
+  // 관리자(토큰·저장소가 설정된 브라우저)만 편집. 관리자는 보기 모드로 미리 볼 수 있다
+  const admin = useMemo(() => isSimAdmin(), []);
+  const [editMode, setEditMode] = useState(admin);
+  const canEdit = admin && editMode;
+  // 반영된 목록 (모든 사용자) + 방금 반영해 아직 배포 전인 목록
+  const doc = useSimulationDoc();
+  const [justPublished, setJustPublished] = useState<{ list: SimFavorite[]; at: string } | null>(
+    null,
+  );
+  const remote = useMemo(() => readSimFavorites(doc.data?.favorites), [doc.data]);
+  const published =
+    justPublished && (!doc.data || doc.data.updatedAt < justPublished.at)
+      ? justPublished.list
+      : remote;
+  // 관리자 초안 (반영 전, 이 브라우저)
+  const [draft, setDraft] = useState<SimFavorite[] | null>(() => (admin ? loadDraft() : null));
+  const favorites = canEdit ? (draft ?? published) : published;
+  const dirty = admin && draft !== null && !sameFavorites(draft, published);
+  const [pub, setPub] = useState<
+    | { state: 'idle' }
+    | { state: 'busy' }
+    | { state: 'done'; url: string }
+    | { state: 'error'; message: string }
+  >({ state: 'idle' });
+  /** 지금 보고 있는 상황 (이름) */
+  const [activeName, setActiveName] = useState<string | null>(null);
 
   // 재생
   const [anim, setAnim] = useState<number | null>(null);
@@ -129,10 +157,13 @@ function SimBody({ teamName, players }: { teamName: string; players: PlayerMeta[
   const court = useMemo(() => courtLineup(s, positionOf), [s, positionOf]);
   const ctx: SimCtx = {
     s,
+    canEdit,
     update: (fn) => {
+      if (!canEdit) return;
       setS(fn);
-      setActiveFav(-1);
+      setActiveName(null);
     },
+    setRotation: (r) => setS((st) => ({ ...st, rotation: r })),
     players,
     player: (id) => (id ? byId.get(id) : undefined),
     positionOf,
@@ -150,31 +181,65 @@ function SimBody({ teamName, players }: { teamName: string; players: PlayerMeta[
       v ? (v.sub === 'M' ? `${v.zone} ${t('sim.center')}` : `${v.zone}${v.sub}`) : '–',
   };
 
+  const setList = (next: SimFavorite[]) => {
+    setDraft(next);
+    saveDraft(next);
+  };
   const saveFav = (name: string) => {
     const what = s.scenario === 'serve' ? t('sim.receive') : t('sim.dig');
     const n = name || t('sim.favDefault', { rot: s.rotation, what });
     const entry: SimFavorite = { name: n, savedAt: new Date().toISOString(), state: s };
     const i = favorites.findIndex((f) => f.name === n);
-    const next = i >= 0 ? favorites.map((f, k) => (k === i ? entry : f)) : [entry, ...favorites];
-    setFavorites(next);
-    saveFavorites(next);
-    setActiveFav(i >= 0 ? i : 0);
+    setList(i >= 0 ? favorites.map((f, k) => (k === i ? entry : f)) : [entry, ...favorites]);
+    setActiveName(n);
   };
-  const loadFav = (i: number) => {
-    const f = favorites[i];
-    if (!f) return;
-    setS(readSimState(f.state, base, (id) => byId.has(id)));
-    setActiveFav(i);
-    setPick(null);
-    setAnim(0);
-    setPlaying(true);
-  };
+  const loadFav = useCallback(
+    (list: SimFavorite[], i: number) => {
+      const f = list[i];
+      if (!f) return;
+      setS(readSimState(f.state, base, (id) => byId.has(id)));
+      setActiveName(f.name);
+      setPick(null);
+      setAnim(0);
+      setPlaying(true);
+    },
+    [base, byId],
+  );
   const deleteFav = (i: number) => {
-    const next = favorites.filter((_, k) => k !== i);
-    setFavorites(next);
-    saveFavorites(next);
-    setActiveFav((a) => (a === i ? -1 : a > i ? a - 1 : a));
+    const gone = favorites[i]?.name;
+    setList(favorites.filter((_, k) => k !== i));
+    if (gone === activeName) setActiveName(null);
   };
+  const publish = async () => {
+    const github = adminGitHub();
+    if (!github || !draft) return;
+    setPub({ state: 'busy' });
+    try {
+      const now = new Date();
+      const res = await publishSimulation(github, draft, now);
+      setJustPublished({ list: draft, at: now.toISOString() });
+      clearDraft();
+      setDraft(null);
+      setPub({ state: 'done', url: res.url });
+      void doc.refetch();
+    } catch (e) {
+      // http 래퍼가 오류 메시지에서 토큰을 지운다
+      setPub({ state: 'error', message: (e as Error).message });
+    }
+  };
+  const discard = () => {
+    if (!window.confirm(t('sim.discardConfirm'))) return;
+    clearDraft();
+    setDraft(null);
+  };
+
+  // 보기 모드: 반영된 상황이 오면 상황 1(가장 오래된 것)을 자동으로 연다
+  const autoOpened = useRef(false);
+  useEffect(() => {
+    if (canEdit || autoOpened.current || published.length === 0) return;
+    autoOpened.current = true;
+    loadFav(published, published.length - 1);
+  }, [canEdit, published, loadFav]);
 
   const at = anim ?? SIM_PHASES;
   const phase = anim == null ? -1 : Math.min(SIM_PHASES - 1, Math.floor(at));
@@ -192,26 +257,92 @@ function SimBody({ teamName, players }: { teamName: string; players: PlayerMeta[
     <SimContext.Provider value={ctx}>
       <div className={styles.page}>
         <h1 className="sr-only">{t('sim.title')}</h1>
+        {admin ? (
+          <div
+            className={styles.adminBar}
+            data-dirty={dirty || undefined}
+            data-testid="sim-admin-bar"
+          >
+            <strong>{editMode ? t('sim.adminEdit') : t('sim.adminPreview')}</strong>
+            <span className={styles.adminStatus} role="status">
+              {pub.state === 'busy'
+                ? t('sim.publishing')
+                : pub.state === 'error'
+                  ? t('sim.publishError', { error: pub.message })
+                  : dirty
+                    ? t('sim.dirty')
+                    : pub.state === 'done'
+                      ? t('sim.published')
+                      : t('sim.clean')}
+              {pub.state === 'done' && !dirty && (
+                <>
+                  {' '}
+                  <a href={pub.url} target="_blank" rel="noreferrer">
+                    {t('sim.commitLink')}
+                  </a>
+                </>
+              )}
+            </span>
+            <span className={styles.grow} />
+            <button
+              type="button"
+              className={styles.btn}
+              aria-pressed={!editMode}
+              onClick={() => {
+                setEditMode((v) => !v);
+                setPick(null);
+              }}
+            >
+              {editMode ? t('sim.previewView') : t('sim.backToEdit')}
+            </button>
+            {editMode && (
+              <>
+                <button
+                  type="button"
+                  className={styles.btn}
+                  disabled={!dirty || pub.state === 'busy'}
+                  onClick={discard}
+                >
+                  {t('sim.discard')}
+                </button>
+                <button
+                  type="button"
+                  className={styles.primary}
+                  disabled={!dirty || pub.state === 'busy'}
+                  onClick={() => void publish()}
+                  data-testid="sim-publish"
+                >
+                  {t('sim.publish')}
+                </button>
+              </>
+            )}
+          </div>
+        ) : (
+          <p className={styles.viewNote}>{t('sim.viewNote')}</p>
+        )}
         <div className={styles.layout}>
           {/* 왼쪽 */}
           <div className={styles.col}>
             <FavoritesCard
               favorites={favorites}
+              active={activeName}
               onSave={saveFav}
-              onLoad={loadFav}
+              onLoad={(i) => loadFav(favorites, i)}
               onDelete={deleteFav}
             />
             <PlayerCard />
-            <LineupCard />
+            {canEdit && <LineupCard />}
             <RotationCard />
-            <SubCard />
+            {canEdit && <SubCard />}
           </div>
 
           {/* 가운데: 상황 탭 + 코트 */}
           <div className={`${styles.col} ${styles.courtCol}`}>
             <div className={styles.tabs} role="tablist" aria-label={t('sim.tabs')}>
               {favorites.length === 0 ? (
-                <span className={styles.empty}>{t('sim.tabsEmpty')}</span>
+                <span className={styles.empty}>
+                  {canEdit ? t('sim.tabsEmpty') : t('sim.favEmptyView')}
+                </span>
               ) : (
                 // 오래된 것부터 상황 1, 2 …
                 [...favorites]
@@ -222,9 +353,9 @@ function SimBody({ teamName, players }: { teamName: string; players: PlayerMeta[
                       key={`${f.name}-${f.savedAt}`}
                       type="button"
                       role="tab"
-                      aria-selected={i === activeFav}
+                      aria-selected={f.name === activeName}
                       title={f.name}
-                      onClick={() => loadFav(i)}
+                      onClick={() => loadFav(favorites, i)}
                     >
                       <strong>{t('sim.situation', { n: k + 1 })}</strong>
                       <small>{f.name}</small>
@@ -236,19 +367,21 @@ function SimBody({ teamName, players }: { teamName: string; players: PlayerMeta[
               title={t('card.simCourt.title')}
               k="card.simCourt"
               actions={
-                <button
-                  type="button"
-                  className={styles.btn}
-                  onClick={() => {
-                    setPick(null);
-                    ctx.update((st) => ({
-                      ...st,
-                      plan: { ...st.plan, [st.rotation]: { starts: {}, moves: {} } },
-                    }));
-                  }}
-                >
-                  {t('sim.resetPositions')}
-                </button>
+                canEdit && (
+                  <button
+                    type="button"
+                    className={styles.btn}
+                    onClick={() => {
+                      setPick(null);
+                      ctx.update((st) => ({
+                        ...st,
+                        plan: { ...st.plan, [st.rotation]: { starts: {}, moves: {} } },
+                      }));
+                    }}
+                  >
+                    {t('sim.resetPositions')}
+                  </button>
+                )
               }
             >
               <div className={styles.badges}>
@@ -347,11 +480,17 @@ function SimBody({ teamName, players }: { teamName: string; players: PlayerMeta[
             </Card>
           </div>
 
-          {/* 오른쪽 */}
+          {/* 오른쪽: 관리자는 설정, 보기 모드는 상황 정보 */}
           <div className={styles.col}>
-            <OppCard />
-            <MovesCard />
-            <ChainCard />
+            {canEdit ? (
+              <>
+                <OppCard />
+                <MovesCard />
+                <ChainCard />
+              </>
+            ) : (
+              <InfoCard />
+            )}
           </div>
         </div>
       </div>

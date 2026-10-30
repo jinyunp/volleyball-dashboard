@@ -600,3 +600,34 @@
   stroke: var(--ink);
   stroke-width: 0.4;
 }
+
+/* 관리자 막대 (편집·반영) / 보기 모드 안내 */
+.adminBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13px;
+}
+.adminBar[data-dirty] {
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+}
+.adminStatus {
+  color: var(--ink-2);
+}
+.adminStatus a {
+  color: var(--team-home);
+}
+.viewNote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.favList li[data-active] .favName {
+  font-weight: 700;
+}

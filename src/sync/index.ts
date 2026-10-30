@@ -5,3 +5,4 @@ export * from './drive';
 export * from './github';
 export * from './pipeline';
 export * from './settings';
+export * from './simulation';

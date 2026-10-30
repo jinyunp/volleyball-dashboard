@@ -38,6 +38,8 @@ export const paths = {
   manifest: `${DATA_PREFIX}manifest.json`,
   match: (id: string) => `${DATA_PREFIX}matches/${id}.json`,
   competition: (id: string) => `${DATA_PREFIX}competitions/${id}.json`,
+  /** 전술 시뮬레이션 즐겨찾기 (관리자가 시뮬레이션 화면에서 반영. 데이터 동기화는 건드리지 않는다) */
+  simulation: `${DATA_PREFIX}simulation.json`,
 };
 
 /** Drive 폴더 ID → 대회 ID (docs/04 §3) */
