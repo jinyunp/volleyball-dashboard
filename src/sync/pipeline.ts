@@ -40,6 +40,8 @@ export const paths = {
   competition: (id: string) => `${DATA_PREFIX}competitions/${id}.json`,
   /** 전술 시뮬레이션 즐겨찾기 (관리자가 시뮬레이션 화면에서 반영. 데이터 동기화는 건드리지 않는다) */
   simulation: `${DATA_PREFIX}simulation.json`,
+  /** 선수·팀 이름표 (관리자 화면 '선수 정보' 카드에서 반영. 데이터 동기화는 건드리지 않는다) */
+  names: `${DATA_PREFIX}names.json`,
 };
 
 /** Drive 폴더 ID → 대회 ID (docs/04 §3) */

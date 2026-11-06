@@ -541,6 +541,16 @@
         "what": "The situation being shown: opponent play, who receives (digs), sets and attacks, substitutions.",
         "formula": "",
         "read": "Only the admin can change the setup."
+      },
+      "adminAccess": {
+        "what": "The email and group columns of the access sheet decide who can enter the site and what they see.",
+        "formula": "Admin = all + /admin + simulation editing · Coaching staff/players = full view · External = no simulation · Not listed = blocked",
+        "read": "After editing the sheet: Read sheet → Apply access. Only email hashes are stored in the repository."
+      },
+      "adminNames": {
+        "what": "Finds each player by registration code in the player info sheet and sets the Korean and English names. The team list tab holds team names.",
+        "formula": "Code match → sheet name · not in sheet → previous estimated name → original (vsm) name",
+        "read": "After editing the sheet: Read sheet → Apply names. Korean screens use the Korean name, English screens the English name."
       }
     },
     "standings": {
@@ -879,6 +889,12 @@
     },
     "simInfo": {
       "title": "Situation"
+    },
+    "adminAccess": {
+      "title": "Access"
+    },
+    "adminNames": {
+      "title": "Player info"
     }
   },
   "warn": {
@@ -888,7 +904,14 @@
     "DUPLICATE_MATCH": "Multiple files map to the same match. Using the latest: {{files}}",
     "PARSE_ERROR": "Could not read file: {{file}} ({{reason}})",
     "RALLY_WITHOUT_SERVE": "{{n}} rally(ies) have no serve recorded.",
-    "UNKNOWN_VERSION": "Unknown file version ({{version}}). Some values may be wrong."
+    "UNKNOWN_VERSION": "Unknown file version ({{version}}). Some values may be wrong.",
+    "ACCESS_NO_HEADER": "The first row of the sheet has no \"{{column}}\" column.",
+    "ACCESS_BAD_EMAIL": "Row {{row}}: not an email ({{value}}). Skipped.",
+    "ACCESS_UNKNOWN_ROLE": "Row {{row}}: unknown group \"{{value}}\", set to external (no simulation).",
+    "ACCESS_DUPLICATE": "Row {{row}}: duplicate email ({{value}}). Only the first row is used.",
+    "NAMES_NO_TEAM_TAB": "No \"팀목록\" tab: team names use the built-in table.",
+    "NAMES_NO_CODE": "{{sheet}} row {{row}}: no registration code, skipped.",
+    "NAMES_DUPLICATE": "{{sheet}} row {{row}}: code {{value}} already listed. Only the first row is used."
   },
   "admin": {
     "title": "Data management",
@@ -942,7 +965,11 @@
     "error": "Failed: {{message}}",
     "runConfirm": "Apply {{added}} added · {{changed}} changed · {{removed}} removed. Continue?",
     "uploadProgress": "Uploading to GitHub {{done}}/{{total}}",
-    "working": "Checking…"
+    "working": "Checking…",
+    "accessSheet": "Access sheet (optional)",
+    "accessSheetPlaceholder": "Empty = find by name \"권한관리\"",
+    "playerSheet": "Player info sheet (optional)",
+    "playerSheetPlaceholder": "Empty = find by name \"선수정보\""
   },
   "page": {
     "empty": "This page is not built yet.",
@@ -1264,5 +1291,36 @@
     "previewView": "Preview view mode",
     "backToEdit": "Back to editing",
     "viewNote": "Showing situations published by the admin. Click a player to see their path, or change the rotation. New publications appear automatically."
+  },
+  "access": {
+    "deniedTitle": "No access",
+    "denied": "You do not have access to this page. Ask the analyst to change your role in the access sheet.",
+    "description": "Reads the access sheet in Drive (user list tab) and applies who can sign in and with which role.",
+    "preview": "Read sheet",
+    "publish": "Apply access",
+    "publishConfirm": "Apply access for {{n}} people? Emails not in the list will be blocked.",
+    "done": "Applied. Takes effect in about a minute.",
+    "count": "{{n}} people · admin {{admin}} · full view {{member}} · external {{external}}",
+    "fixedAdmins": "The 2 fixed admins are always admins regardless of the sheet.",
+    "sheetNotFound": "Could not find the \"{{name}}\" sheet in Drive. Enter the sheet URL in settings.",
+    "colRow": "Row",
+    "colName": "Name",
+    "colEmail": "Email",
+    "colLabel": "Group",
+    "colRole": "Access",
+    "role": {
+      "admin": "Admin (all + manage/edit)",
+      "member": "Full view",
+      "external": "View without simulation"
+    }
+  },
+  "names": {
+    "description": "Reads the player info sheet in Drive (team list + one tab per team) and sets player and team names (Korean/English).",
+    "preview": "Read sheet",
+    "publish": "Apply names",
+    "publishConfirm": "Apply names for {{n}} players?",
+    "done": "Applied. Names change on screen in about a minute.",
+    "count": "{{teams}} teams · {{players}} players · {{missing}} without a Korean name (original name shown)",
+    "sheetNotFound": "Could not find the \"{{name}}\" sheet in Drive. Enter the sheet URL in settings."
   }
 }

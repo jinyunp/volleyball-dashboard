@@ -88,3 +88,26 @@ raw vsm JSON
 | `incomplete` | 어느 팀도 3세트를 이기지 못함 | 승패·승점에서 제외, 세트·점수 득실과 모든 기록 지표에는 포함. 순위표 아래에 "미확정 경기 n건" 표시 |
 
 경기 화면 상단에는 경고 문구만 띄운다 (docs/06 §7). 순위표 처리 방식은 `docs/09-open-questions.md` 에서 확정한다.
+
+## 8. 선수·팀 이름표 — `public/data/names.json`
+
+Drive 의 구글 시트 **`선수정보`** 가 화면 이름(KO/EN)의 기준이다. `/admin` → **선수 정보** 카드 → 시트 읽기 → 이름 반영 (커밋 1개, 약 1분).
+
+| 탭 | 열 | 쓰임 |
+|---|---|---|
+| `팀목록` | 원본팀명 · 한국어팀명 · 영문팀명 · 선수 수 | 원본팀명(vsm 팀 이름, 대소문자·공백 무시) → KO/EN 팀 이름 |
+| 팀별 탭 (예: `현대캐피탈`) | 소속팀 · 등번호 · 등록코드 · 한국어이름 · 영문이름 | **등록코드**(vsm `players[].code`)로 선수를 찾는다. 이적해도 코드가 같다 |
+
+- 화면 이름 순서: 시트 → 추정 표(`src/config/playerNames.ts`, `teamNames.ts`) → 원본 vsm 이름. 한국어 화면은 한국어이름, 영어 화면은 영문이름. 빈칸이면 다음 순서로 넘어간다.
+- 등번호·소속팀은 참고용(마지막 경기 기준). 경기 기록의 등번호는 vsm 값을 그대로 쓴다.
+- 같은 등록코드가 두 번 나오면 먼저 나온 행만 쓰고 경고. 등록코드가 빈 행은 건너뛴다.
+- 시트는 여러 탭이라 Drive 에서 xlsx 로 내보내 읽는다 (`src/sync/xlsx.ts`). 처음 내용은 `scripts/build-player-sheet.py` 로 반영된 데이터에서 만들었다 (`python3 scripts/build-player-sheet.py . 선수정보.xlsx`).
+
+```ts
+interface NamesDoc {
+  schemaVersion: 1; updatedAt: string;
+  teams: Record<string /* 원본팀명 대문자 */, { ko?: string; en?: string }>;
+  players: Record<string /* 등록코드 */, { ko?: string; en?: string; team?: string; number?: number }>;
+}
+```
+

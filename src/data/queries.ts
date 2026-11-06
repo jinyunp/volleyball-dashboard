@@ -3,13 +3,15 @@ import { useQueries, useQuery } from '@tanstack/react-query';
 import type { SimDoc } from '../engine/simulation';
 import type { CompetitionDoc, DataIndex, MatchDoc } from '../engine/types';
 import { DataNotFoundError, fetchJson, SchemaMismatchError } from './fetchJson';
-import { competitionUrl, indexUrl, matchUrl, simulationUrl } from './paths';
+import type { NamesDoc } from '../names/roster';
+import { competitionUrl, indexUrl, matchUrl, namesUrl, simulationUrl } from './paths';
 
 export const queryKeys = {
   index: ['index'] as const,
   competition: (id: string, v: string) => ['competition', id, v] as const,
   match: (id: string, v: string) => ['match', id, v] as const,
   simulation: ['simulation'] as const,
+  names: ['names'] as const,
 };
 
 /** 없음·형식 불일치는 다시 시도해도 같으므로 재시도하지 않는다 */
@@ -117,6 +119,26 @@ export function useSimulationDoc() {
     staleTime: 0,
     refetchInterval: SIMULATION_REFRESH_MS,
     refetchOnWindowFocus: true,
+    retry,
+  });
+}
+
+/**
+ * 선수·팀 이름표 (관리자가 선수정보 시트에서 반영한 것). 파일이 없으면 null → 추정 표·원본 이름.
+ * 화면 전체가 같은 캐시를 쓴다 (usePlayerDisplayName / useTeamDisplayName).
+ */
+export function useNamesDoc() {
+  return useQuery({
+    queryKey: queryKeys.names,
+    queryFn: async (): Promise<NamesDoc | null> => {
+      try {
+        return await fetchJson<NamesDoc>(namesUrl(), { cache: 'no-store' });
+      } catch (e) {
+        if (e instanceof DataNotFoundError) return null;
+        throw e;
+      }
+    },
+    staleTime: 5 * 60_000,
     retry,
   });
 }

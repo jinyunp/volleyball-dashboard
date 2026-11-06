@@ -15,6 +15,7 @@ import {
   type SimSpot,
   type SimState,
 } from '../../engine/simulation';
+import { useAccess } from '../../access/useAccess';
 import { adminGitHub, isSimAdmin, publishSimulation } from '../../sync/simulation';
 import type { DataIndex, PlayerMeta } from '../../engine/types';
 import { usePlayerDisplayName } from '../../i18n/playerName';
@@ -81,8 +82,10 @@ function SimBody({ teamName, players }: { teamName: string; players: PlayerMeta[
   const [s, setS] = useState<SimState>(base);
   const [pick, setPick] = useState<SimPick>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  // 관리자(토큰·저장소가 설정된 브라우저)만 편집. 관리자는 보기 모드로 미리 볼 수 있다
-  const admin = useMemo(() => isSimAdmin(), []);
+  // 관리자 역할 + 토큰·저장소가 설정된 브라우저만 편집. 관리자는 보기 모드로 미리 볼 수 있다
+  // (이 화면은 RequireRole 안에서만 그려지므로 역할은 이미 확인된 상태)
+  const { role } = useAccess();
+  const admin = useMemo(() => isSimAdmin(role), [role]);
   const [editMode, setEditMode] = useState(admin);
   const canEdit = admin && editMode;
   // 반영된 목록 (모든 사용자) + 방금 반영해 아직 배포 전인 목록

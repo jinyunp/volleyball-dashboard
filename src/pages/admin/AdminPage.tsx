@@ -27,16 +27,26 @@ import {
   loadSettings,
   parseFolderId,
   parseRepo,
+  parseSheetId,
   readToken,
   saveSettings,
   saveToken,
   type AdminSettings,
 } from '../../sync/settings';
+import { AccessCard } from './AccessCard';
+import { NamesCard } from './NamesCard';
 import styles from './admin.module.css';
 
 export default function AdminPage() {
   const { t } = useTranslation();
-  const ids = { folder: useId(), repo: useId(), branch: useId(), token: useId() };
+  const ids = {
+    folder: useId(),
+    repo: useId(),
+    branch: useId(),
+    token: useId(),
+    sheet: useId(),
+    players: useId(),
+  };
   const clientId = googleClientId();
   const google = useMemo(() => (clientId ? createGoogleTokenProvider(clientId) : null), [clientId]);
   const index = useIndex();
@@ -59,10 +69,9 @@ export default function AdminPage() {
   const repoOk = !!parseRepo(settings.repo);
   const ready = !!google && signedIn && tokenSaved && repoOk && !!settings.rootFolderId;
   const secrets = () => [readToken(), google?.secretForRedaction()];
-  const fail = (e: unknown) =>
-    setError(
-      t('admin.error', { message: redact(e instanceof Error ? e.message : String(e), secrets()) }),
-    );
+  const errorText = (e: unknown) =>
+    t('admin.error', { message: redact(e instanceof Error ? e.message : String(e), secrets()) });
+  const fail = (e: unknown) => setError(errorText(e));
 
   function deps(): SyncDeps {
     const repo = parseRepo(settings.repo)!;
@@ -133,7 +142,12 @@ export default function AdminPage() {
             className={styles.form}
             onSubmit={(e) => {
               e.preventDefault();
-              const next = { ...settings, rootFolderId: parseFolderId(settings.rootFolderId) };
+              const next = {
+                ...settings,
+                rootFolderId: parseFolderId(settings.rootFolderId),
+                accessSheetId: parseSheetId(settings.accessSheetId),
+                playerSheetId: parseSheetId(settings.playerSheetId),
+              };
               saveSettings(next);
               setSettings(loadSettings());
               if (tokenInput.trim()) {
@@ -164,6 +178,20 @@ export default function AdminPage() {
               id={ids.branch}
               value={settings.branch}
               onChange={(e) => setSettings({ ...settings, branch: e.target.value })}
+            />
+            <label htmlFor={ids.sheet}>{t('admin.accessSheet')}</label>
+            <input
+              id={ids.sheet}
+              value={settings.accessSheetId}
+              placeholder={t('admin.accessSheetPlaceholder')}
+              onChange={(e) => setSettings({ ...settings, accessSheetId: e.target.value })}
+            />
+            <label htmlFor={ids.players}>{t('admin.playerSheet')}</label>
+            <input
+              id={ids.players}
+              value={settings.playerSheetId}
+              placeholder={t('admin.playerSheetPlaceholder')}
+              onChange={(e) => setSettings({ ...settings, playerSheetId: e.target.value })}
             />
             <label htmlFor={ids.token}>{t('admin.token')}</label>
             <input
@@ -319,6 +347,22 @@ export default function AdminPage() {
             </div>
           )}
         </Card>
+
+        <AccessCard
+          ready={!!google && signedIn && tokenSaved && repoOk}
+          sheetId={settings.accessSheetId}
+          drive={() => createDrive(createHttp({ secrets }), google!)}
+          github={() => deps().github}
+          errorText={errorText}
+        />
+
+        <NamesCard
+          ready={!!google && signedIn && tokenSaved && repoOk}
+          sheetId={settings.playerSheetId}
+          drive={() => createDrive(createHttp({ secrets }), google!)}
+          github={() => deps().github}
+          errorText={errorText}
+        />
 
         <Card
           title={t('card.adminWarnings.title')}

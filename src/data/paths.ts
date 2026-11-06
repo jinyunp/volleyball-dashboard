@@ -15,5 +15,8 @@ export const competitionUrl = (id: string, v: string): string =>
 /** 전술 시뮬레이션 즐겨찾기 (관리자가 반영). 자주 바뀌므로 항상 최신 (cache: no-store) */
 export const simulationUrl = (): string => `${DATA_BASE}/simulation.json`;
 
+/** 선수정보 시트에서 만든 이름표 (docs/04 §8). 항상 최신을 받는다 */
+export const namesUrl = (): string => `${DATA_BASE}/names.json`;
+
 export const matchUrl = (id: string, v: string): string =>
   versioned(`matches/${encodeURIComponent(id)}.json`, v);

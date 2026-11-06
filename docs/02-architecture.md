@@ -163,7 +163,7 @@ Git Data API 로 여러 파일을 **커밋 1개**에 담는다.
 
 | 위협 | 대응 |
 |---|---|
-| 외부인이 사이트 열람 | Cloudflare Access 가 사이트 전체(관리자 화면 포함)를 막는다. 등록된 이메일만 OTP 로 입장 |
+| 외부인이 사이트 열람 | Cloudflare Access(OTP 로그인) + 앞단 함수가 권한관리 시트 목록에 없는 이메일을 모든 경로에서 403 (§6.1) |
 | 미리보기 URL 로 우회 | Access 애플리케이션에 `<project>.pages.dev` 와 `*.<project>.pages.dev` 를 모두 등록 |
 | 저장소 유출 | GitHub 저장소 비공개. 원본 vsm 은 저장소에 넣지 않는다 (테스트 픽스처 1개는 예외, 비공개 저장소 전제) |
 | GitHub 토큰 유출 | fine-grained 토큰, **이 저장소 1개 + Contents 읽기·쓰기만**, 만료 기한 설정(예: 90일). 분석관 브라우저 localStorage 에만 저장. 코드·환경변수에 넣지 않음 |
@@ -171,6 +171,31 @@ Git Data API 로 여러 파일을 **커밋 1개**에 담는다.
 | Google OAuth 클라이언트 ID | 공개되어도 되는 값 (승인된 출처로 제한). `VITE_GOOGLE_CLIENT_ID` 환경변수 |
 
 > Cloudflare Pages 의 `/data/*.json` 은 Access 뒤에 있으므로 URL 을 알아도 로그인 없이는 받을 수 없다.
+
+## 6.1 접근 권한 — 권한관리 시트 (`src/access`, `functions/_middleware.ts`)
+
+누가 들어오고 무엇을 보는지는 Drive 의 구글 시트 **`권한관리`** (탭 `사용자목록`: 번호·이름·이메일·등록일자·구분) 로 정한다.
+
+```
+권한관리 시트 ──(/admin "시트 읽기 → 권한 반영")──▶ access/access.json 커밋 (이메일은 sha256 해시만)
+                                                      │ Cloudflare 자동 배포 (약 1분)
+요청 ─▶ Cloudflare Access (OTP 로그인) ─▶ functions/_middleware.ts ─▶ 정적 파일
+                                           이메일 → 역할 → 경로 허용?
+```
+
+| 구분 (시트) | 역할 | 볼 수 있는 것 |
+|---|---|---|
+| `관리자` | admin | 전체 + `/admin` + 시뮬레이션 편집·반영 (GitHub 토큰이 설정된 브라우저) |
+| `코칭스텝`, `선수` | member | 전체 열람 (시뮬레이션 포함, 편집 불가) |
+| `외부` | external | 시뮬레이션(`/s`, `/data/simulation.json`) 제외 열람 |
+| 그 밖의 값·빈칸 | external | 관리자 화면에 경고 |
+| 목록에 없음 | — | 403 (모든 경로) |
+
+- **고정 관리자 2명** (`src/config/access.ts` `FIXED_ADMIN_HASHES`): 시트 내용과 상관없이 항상 관리자. 시트가 비거나 잘못 반영돼도 `/admin` 에 들어가 고칠 수 있다.
+- 실제 차단은 앞단 함수(서버)가 한다. 화면은 `/api/me` 로 역할을 받아 메뉴를 숨기고(`useAccess`), 막힌 화면은 "권한 없음" 안내만 보인다. 개발 서버(`npm run dev`)에는 앞단 함수가 없어 관리자로 본다.
+- 로그인 이메일: 기본은 Access 가 붙이는 `Cf-Access-Authenticated-User-Email` 헤더. `src/config/access.ts` `ACCESS_JWT` 에 팀 도메인·AUD(공개값)를 넣으면 `Cf-Access-Jwt-Assertion` 서명까지 검증한다 (권장).
+- `access/` 는 `public/` 밖이라 정적 파일로 나가지 않고, 함수 번들에만 들어간다.
+- Access 정책은 "누구나 OTP 로 로그인"(Everyone) 으로 넓히고, 실제 허용은 시트가 정한다. 무료 플랜 좌석(50명)은 로그인한 사람마다 쓰이므로, 목록에 없는 사람이 로그인했다면 Zero Trust → 사용자에서 지운다.
 
 ## 7. 로컬 개발
 

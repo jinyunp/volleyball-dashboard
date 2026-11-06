@@ -26,7 +26,16 @@ export interface Drive {
   listChildren(folderId: string): Promise<DriveFile[]>;
   download(fileId: string): Promise<string>;
   readCompetitions(rootId: string): Promise<DriveCompetition[]>;
+  /** 이름이 정확히 같은 구글 시트 (가장 최근 수정). 없으면 null */
+  findSheetByName(name: string): Promise<DriveFile | null>;
+  /** 구글 시트 첫 번째 탭을 CSV 로 */
+  exportSheetCsv(fileId: string): Promise<string>;
+  /** 구글 시트 전체(모든 탭)를 xlsx 로 */
+  exportSheetXlsx(fileId: string): Promise<ArrayBuffer>;
 }
+
+const SHEET = 'application/vnd.google-apps.spreadsheet';
+const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 const isRateLimit = (e: unknown) =>
   e instanceof HttpError &&
@@ -107,5 +116,39 @@ export function createDrive(http: Http, tokens: TokenProvider): Drive {
     return out;
   }
 
-  return { listChildren, download, readCompetitions };
+  async function findSheetByName(name: string): Promise<DriveFile | null> {
+    const q = new URLSearchParams({
+      q: `name = '${name.replace(/'/g, "\\'")}' and mimeType = '${SHEET}' and trashed = false`,
+      fields: 'files(id,name,mimeType,modifiedTime)',
+      orderBy: 'modifiedTime desc',
+      pageSize: '10',
+      supportsAllDrives: 'true',
+      includeItemsFromAllDrives: 'true',
+    });
+    const body = (await (await call(`${DRIVE_API}?${q}`)).json()) as { files?: DriveFile[] };
+    return body.files?.[0] ?? null;
+  }
+
+  async function exportSheetCsv(fileId: string): Promise<string> {
+    const res = await call(
+      `${DRIVE_API}/${encodeURIComponent(fileId)}/export?mimeType=${encodeURIComponent('text/csv')}`,
+    );
+    return res.text();
+  }
+
+  async function exportSheetXlsx(fileId: string): Promise<ArrayBuffer> {
+    const res = await call(
+      `${DRIVE_API}/${encodeURIComponent(fileId)}/export?mimeType=${encodeURIComponent(XLSX)}`,
+    );
+    return res.arrayBuffer();
+  }
+
+  return {
+    listChildren,
+    download,
+    readCompetitions,
+    findSheetByName,
+    exportSheetCsv,
+    exportSheetXlsx,
+  };
 }

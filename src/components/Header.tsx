@@ -1,18 +1,20 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { canSimulate } from '../access/rules';
+import { useAccess } from '../access/useAccess';
 import { LANGUAGES, toAppLanguage } from '../i18n';
 import { formatKst } from '../i18n/format';
 import { lastPath, sectionOf, type Section } from '../state/lastPath';
 import { useThemeStore } from '../theme/theme';
 import styles from './Header.module.css';
 
-const NAV: { section: Section; key: string }[] = [
+const NAV: { section: Section; key: string; simulation?: boolean }[] = [
   { section: 'c', key: 'nav.competition' },
   { section: 'm', key: 'nav.match' },
   { section: 't', key: 'nav.team' },
   { section: 'p', key: 'nav.player' },
-  { section: 's', key: 'nav.simulation' },
+  { section: 's', key: 'nav.simulation', simulation: true },
 ];
 
 interface HeaderProps {
@@ -25,6 +27,10 @@ export function Header({ generatedAt }: HeaderProps) {
   const lang = toAppLanguage(i18n.resolvedLanguage);
   const theme = useThemeStore((s) => s.theme);
   const toggleTheme = useThemeStore((s) => s.toggle);
+
+  const access = useAccess();
+  // 외부 사용자에게는 시뮬레이션 메뉴를 보이지 않는다 (역할 확인 전에도 숨김)
+  const nav = NAV.filter((n) => !n.simulation || (!access.loading && canSimulate(access.role)));
 
   const { pathname } = useLocation();
   const current = sectionOf(pathname);
@@ -55,7 +61,7 @@ export function Header({ generatedAt }: HeaderProps) {
 
         <nav className={styles.nav} aria-label={t('nav.label')}>
           {/* 탭마다 마지막으로 본 화면으로 (필터·선택 유지) */}
-          {NAV.map((item) => (
+          {nav.map((item) => (
             <Link
               key={item.section}
               to={lastPath(item.section)}

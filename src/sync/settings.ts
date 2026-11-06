@@ -9,9 +9,19 @@ export interface AdminSettings {
   /** owner/repo */
   repo: string;
   branch: string;
+  /** '권한관리' 구글 시트 ID. 비우면 Drive 에서 이름으로 찾는다 */
+  accessSheetId: string;
+  /** '선수정보' 구글 시트 ID. 비우면 Drive 에서 이름으로 찾는다 */
+  playerSheetId: string;
 }
 
-export const DEFAULT_SETTINGS: AdminSettings = { rootFolderId: '', repo: '', branch: 'main' };
+export const DEFAULT_SETTINGS: AdminSettings = {
+  rootFolderId: '',
+  repo: '',
+  branch: 'main',
+  accessSheetId: '',
+  playerSheetId: '',
+};
 
 const store = (): Storage | null => {
   try {
@@ -39,6 +49,8 @@ export function saveSettings(s: AdminSettings): void {
       rootFolderId: s.rootFolderId.trim(),
       repo: s.repo.trim(),
       branch: s.branch.trim() || 'main',
+      accessSheetId: parseSheetId(s.accessSheetId ?? ''),
+      playerSheetId: parseSheetId(s.playerSheetId ?? ''),
     }),
   );
 }
@@ -46,6 +58,12 @@ export function saveSettings(s: AdminSettings): void {
 /** Drive 폴더 주소를 붙여넣어도 ID 만 뽑는다 */
 export function parseFolderId(input: string): string {
   const m = input.match(/folders\/([A-Za-z0-9_-]+)/);
+  return (m ? m[1]! : input).trim();
+}
+
+/** 시트 주소(docs.google.com/spreadsheets/d/<ID>/...)를 붙여넣어도 ID 만 뽑는다 */
+export function parseSheetId(input: string): string {
+  const m = input.match(/spreadsheets\/d\/([A-Za-z0-9_-]+)/);
   return (m ? m[1]! : input).trim();
 }
 

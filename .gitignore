@@ -12,3 +12,6 @@ playwright-report/
 2026 Friendlymatch/
 *.vsm
 !tests/fixtures/*.vsm
+
+# wrangler 로컬 빌드 산출물
+.wrangler/

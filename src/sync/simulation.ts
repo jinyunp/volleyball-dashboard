@@ -1,6 +1,7 @@
 // 전술 시뮬레이션 즐겨찾기 반영 (관리자 전용): public/data/simulation.json 을 커밋 1개로 올린다.
-// 관리자 = 이 브라우저에 GitHub 토큰과 저장소가 설정된 사람 (데이터 동기화와 같은 기준, docs/02 §6).
+// 관리자 = 권한관리 시트·고정 관리자로 '관리자' 역할이고, 이 브라우저에 GitHub 토큰과 저장소가 설정된 사람 (docs/02 §6·§7).
 // 커밋 → Cloudflare 자동 배포(약 1분) → 다른 사용자 화면은 useSimulationDoc 이 다시 받아 반영.
+import { canAdmin, type Role } from '../access/rules';
 import { makeSimDoc, type SimFavorite } from '../engine/simulation';
 import { createGitHub, type CommitResult, type GitHub } from './github';
 import { createHttp } from './http';
@@ -8,8 +9,8 @@ import { paths } from './pipeline';
 import { hasToken, loadSettings, parseRepo, readToken } from './settings';
 
 /** 이 브라우저가 시뮬레이션을 편집·반영할 수 있는지 */
-export function isSimAdmin(): boolean {
-  return hasToken() && !!parseRepo(loadSettings().repo);
+export function isSimAdmin(role: Role | null): boolean {
+  return canAdmin(role) && hasToken() && !!parseRepo(loadSettings().repo);
 }
 
 /** 관리자 설정으로 GitHub 클라이언트. 설정이 없으면 null */

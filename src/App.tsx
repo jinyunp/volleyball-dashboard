@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Outlet, Route, Routes } from 'react-router';
+import { canAdmin, canSimulate } from './access/rules';
+import { RequireRole } from './access/RequireRole';
 import { Header } from './components/Header';
 import { useIndex } from './data/queries';
 import { useFilterUrlSync } from './state/filterStore';
@@ -45,8 +47,22 @@ export function AppRoutes() {
         <Route path="m/:matchId?" element={<MatchPage />} />
         <Route path="t/:teamCode?" element={<TeamPage />} />
         <Route path="p/:playerId?" element={<PlayerPage />} />
-        <Route path="s" element={<SimulationPage />} />
-        <Route path="admin" element={<AdminPage />} />
+        <Route
+          path="s"
+          element={
+            <RequireRole allow={canSimulate}>
+              <SimulationPage />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="admin"
+          element={
+            <RequireRole allow={canAdmin}>
+              <AdminPage />
+            </RequireRole>
+          }
+        />
         {DevComponentsPage && <Route path="dev/components" element={<DevComponentsPage />} />}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
