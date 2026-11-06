@@ -195,7 +195,9 @@ Git Data API 로 여러 파일을 **커밋 1개**에 담는다.
 - 실제 차단은 앞단 함수(서버)가 한다. 화면은 `/api/me` 로 역할을 받아 메뉴를 숨기고(`useAccess`), 막힌 화면은 "권한 없음" 안내만 보인다. 개발 서버(`npm run dev`)에는 앞단 함수가 없어 관리자로 본다.
 - 로그인 이메일: 기본은 Access 가 붙이는 `Cf-Access-Authenticated-User-Email` 헤더. `src/config/access.ts` `ACCESS_JWT` 에 팀 도메인·AUD(공개값)를 넣으면 `Cf-Access-Jwt-Assertion` 서명까지 검증한다 (권장).
 - `access/` 는 `public/` 밖이라 정적 파일로 나가지 않고, 함수 번들에만 들어간다.
-- Access 정책은 "누구나 OTP 로 로그인"(Everyone) 으로 넓히고, 실제 허용은 시트가 정한다. 무료 플랜 좌석(50명)은 로그인한 사람마다 쓰이므로, 목록에 없는 사람이 로그인했다면 Zero Trust → 사용자에서 지운다.
+- **PIN 은 Access 정책에 있는 이메일에만 간다.** `/admin` 권한 반영은 커밋 다음에 `POST /api/admin/access-policy`(`functions/api/admin/access-policy.ts`, 관리자만)를 불러 정책 include 를 "정책에 있던 고정 관리자 이메일 + 시트 이메일"로 바꾼다. Everyone 같은 규칙은 뺀다. 고정 관리자가 정책에 하나도 없으면 바꾸지 않는다(관리자 잠김 방지).
+- 이 함수만 비밀값을 쓴다: Pages 비밀 `CF_API_TOKEN`(권한 **Access: Apps and Policies 편집** 하나), 일반 변수 `CF_ACCOUNT_ID`, `CF_ACCESS_POLICY_ID` (애플리케이션 전용 정책이면 `CF_ACCESS_APP_ID` 도). 응답·오류에 토큰을 싣지 않는다.
+- 로그인 방법은 One-time PIN 하나만 켠다 (Cloudflare 계정 로그인은 끈다).
 
 ## 7. 로컬 개발
 

@@ -5,10 +5,12 @@ import { Card } from '../../components/Card';
 import type { SheetWarning } from '../../access/rules';
 import type { Drive } from '../../sync/drive';
 import type { GitHub } from '../../sync/github';
+import type { PolicySyncResponse } from '../../access/policy';
 import {
   AccessSheetNotFoundError,
   publishAccess,
   readAccessSheet,
+  syncAccessPolicy,
   type AccessSheetRead,
 } from '../../sync/access';
 import styles from './admin.module.css';
@@ -27,11 +29,13 @@ export function AccessCard({ ready, sheetId, drive, github, errorText }: Props) 
   const [busy, setBusy] = useState(false);
   const [read, setRead] = useState<AccessSheetRead | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const [policy, setPolicy] = useState<PolicySyncResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function onPreview() {
     setError(null);
     setDone(null);
+    setPolicy(null);
     setBusy(true);
     try {
       setRead(await readAccessSheet(drive(), sheetId));
@@ -55,6 +59,8 @@ export function AccessCard({ ready, sheetId, drive, github, errorText }: Props) 
     try {
       const r = await publishAccess(github(), read.users);
       setDone(r.url);
+      // 사이트 권한(커밋) 다음에 PIN 받을 사람(Access 정책)을 맞춘다
+      setPolicy(await syncAccessPolicy(read.users));
       setRead(null);
     } catch (e) {
       setError(errorText(e));
@@ -101,6 +107,14 @@ export function AccessCard({ ready, sheetId, drive, github, errorText }: Props) 
       {done && (
         <div className={styles.done} role="status">
           <p>{t('access.done')}</p>
+          {policy && (
+            <p className={policy.ok ? undefined : styles.error} data-testid="access-policy">
+              <span aria-hidden="true">{policy.ok ? '✓ ' : '⚠ '}</span>
+              {policy.ok
+                ? t('access.policyOk', policy)
+                : t(`access.policyError.${policy.error}`, { detail: policy.detail ?? '' })}
+            </p>
+          )}
           <a href={done} target="_blank" rel="noreferrer">
             {t('admin.viewCommit')}
           </a>

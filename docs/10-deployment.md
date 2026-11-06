@@ -62,7 +62,13 @@
 ### 1-5. 팀원 등록과 안내
 
 1. Drive 의 **`권한관리`** 시트(`사용자목록` 탭)에 이름·이메일·등록일자·구분(`관리자`/`코칭스텝`/`선수`/`외부`)을 적는다 → `/admin` → **접근 권한** 카드 → 시트 읽기 → 권한 반영 (약 1분 뒤 적용, docs/02 §6.1). 고친 내용은 `수정이력` 탭에 남긴다.
-   - Access 정책 `Team` 은 한 번만 **Everyone (누구나 OTP)** 로 바꿔 둔다. 그 뒤로 허용 목록은 시트가 정한다.
+   - 반영하면 Cloudflare Access 정책 `Team` 의 이메일 목록도 자동으로 시트와 같아진다 (목록에 있는 이메일에만 PIN 이 간다).
+   - 처음 한 번 설정 (docs/02 §6.1):
+     1. Access 애플리케이션 → 로그인 방법: **One-time PIN 만** (Cloudflare 해제), Instant Auth 켜기.
+     2. 정책 `Team` 포함 규칙: Everyone 을 지우고 **Emails** 에 고정 관리자 2명 이메일.
+     3. Cloudflare → 내 프로필 → API 토큰 → 토큰 만들기 → 사용자 지정: 권한 `계정 / Access: Apps and Policies / 편집`, 계정 = 이 계정 하나.
+     4. Workers & Pages → `hyundai-volley` → 설정 → 변수 및 비밀(프로덕션): `CF_API_TOKEN`(**비밀/암호화**), `CF_ACCOUNT_ID`(대시보드 주소의 계정 ID), `CF_ACCESS_POLICY_ID`(Access → 정책 → `Team` 주소 끝의 ID). 저장 후 **다시 배포**.
+     5. `/admin` 권한 반영 → 카드에 "PIN 받을 사람도 맞췄습니다" 가 나오면 끝.
    - 고정 관리자 2명은 시트와 상관없이 항상 관리자다 (`src/config/access.ts`).
 2. 안내문 예시:
 

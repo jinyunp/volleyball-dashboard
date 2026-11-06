@@ -105,3 +105,24 @@ describe('역할 판정', () => {
     expect(canAdmin('member')).toBe(false);
   });
 });
+
+describe('Access 정책 이메일', () => {
+  it('고정 관리자는 남기고, Everyone 등은 빼고, 시트 이메일로 바꾼다', async () => {
+    const { buildPolicyInclude } = await import('../../src/access/policy');
+    const r = await buildPolicyInclude(
+      [
+        { email: { email: 'Jinyoon.Park@gmail.com' } },
+        { email: { email: 'old@example.com' } },
+        { everyone: {} },
+      ],
+      ['new@example.com', 'jinyoon.park@gmail.com', 'NEW@example.com'],
+    );
+    expect(r.include).toEqual([
+      { email: { email: 'jinyoon.park@gmail.com' } },
+      { email: { email: 'new@example.com' } },
+    ]);
+    expect([r.added, r.removed, r.keptAdmins]).toEqual([1, 1, 1]);
+    expect(pathAllowed('/api/admin/access-policy', 'member')).toBe(false);
+    expect(pathAllowed('/api/admin/access-policy', 'admin')).toBe(true);
+  });
+});

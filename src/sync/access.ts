@@ -9,6 +9,7 @@ import {
   type SheetResult,
   type SheetUser,
 } from '../access/rules';
+import type { PolicySyncResponse } from '../access/policy';
 import type { Drive } from './drive';
 import type { CommitResult, GitHub } from './github';
 
@@ -42,4 +43,24 @@ export async function publishAccess(
     [{ path: ACCESS_PATH, content: `${JSON.stringify(doc, null, 1)}\n` }],
     accessCommitMessage(now, users.length),
   );
+}
+
+/**
+ * 시트 이메일을 Cloudflare Access 정책에 넣는다 (PIN 을 받을 수 있는 사람, docs/02 §6.1).
+ * 사이트 앞단 함수가 Cloudflare API 를 부른다. 개발 서버에는 함수가 없어 NOT_CONFIGURED.
+ */
+export async function syncAccessPolicy(users: SheetUser[]): Promise<PolicySyncResponse> {
+  try {
+    const res = await fetch('/api/admin/access-policy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ emails: users.map((u) => u.email) }),
+    });
+    const type = res.headers.get('Content-Type') ?? '';
+    if (!type.includes('application/json')) return { ok: false, error: 'NOT_CONFIGURED' };
+    return (await res.json()) as PolicySyncResponse;
+  } catch {
+    return { ok: false, error: 'NOT_CONFIGURED' };
+  }
 }

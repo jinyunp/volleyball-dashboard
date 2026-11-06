@@ -165,7 +165,7 @@ export function pathAllowed(pathname: string, role: Role | null): boolean {
   if (!role) return false;
   const p = pathname.replace(/\/+$/, '') || '/';
   const under = (base: string) => p === base || p.startsWith(`${base}/`);
-  if (under('/admin') && !canAdmin(role)) return false;
+  if ((under('/admin') || under('/api/admin')) && !canAdmin(role)) return false;
   if ((under('/s') || p === '/data/simulation.json') && !canSimulate(role)) return false;
   // 권한 목록 파일 자체는 누구에게도 보내지 않는다 (정적 파일에 없지만 혹시 몰라)
   if (under('/access')) return false;

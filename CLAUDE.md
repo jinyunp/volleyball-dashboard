@@ -32,7 +32,7 @@ python3 reference/reference_metrics.py tests/fixtures/46_HYUNDAI_vs_TIANJIN.vsm 
 3. **문구는 모두 i18n.** JSX 에 한국어·영어 문자열을 직접 쓰지 않는다. 새 키는 `src/i18n/ko.json`, `en.json` 둘 다에 추가한다.
 4. **모든 카드와 지표 열에 InfoTip.** 툴팁 문구는 `help.<key>.what / .formula / .read`.
 5. **색은 토큰으로만.** `src/theme/tokens.css` 의 CSS 변수. 라이트·다크 둘 다 확인. 색만으로 의미를 전달하지 않는다(아이콘·라벨 병기). 차트 y축은 하나.
-6. **비밀값 금지.** GitHub 토큰은 관리자 브라우저 localStorage 에만. 토큰을 콘솔·에러·커밋에 남기지 않는다. 환경변수는 `VITE_GOOGLE_CLIENT_ID` 하나(공개되어도 되는 값).
+6. **비밀값 금지.** GitHub 토큰은 관리자 브라우저 localStorage 에만. 토큰을 콘솔·에러·커밋에 남기지 않는다. 빌드 환경변수는 `VITE_GOOGLE_CLIENT_ID` 하나(공개되어도 되는 값). 예외 하나: 서버 함수용 Cloudflare API 토큰 `CF_API_TOKEN` 은 Cloudflare Pages 비밀 설정에만 둔다(Access 정책 편집 권한만, docs/02 §6.1). 화면 코드로 보내지 않는다.
 7. **`public/data/` 는 직접 수정하지 않는다.** 관리자 동기화만 쓴다. 개발용 데이터는 `public/data-dev/`(gitignore).
 8. **보류 항목은 추정으로 구현하고 표시한다.** 포지션 매핑(`src/config/positions.ts`), 세부구역 좌표(`src/config/court.ts`), 승점 규칙(`src/config/standings.ts`)은 설정 파일 한 곳에만 둔다. `custom`/`special` 은 보존만 하고 쓰지 않는다.
 9. **미확정 경기**(`MATCH_INCOMPLETE`)는 경기 화면 상단 경고 문구로 알린다.

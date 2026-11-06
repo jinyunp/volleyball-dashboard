@@ -544,7 +544,7 @@
       },
       "adminAccess": {
         "what": "권한관리 시트의 이메일·구분으로 누가 사이트에 들어오고 어떤 화면을 볼지 정합니다.",
-        "formula": "관리자 = 전체 + /admin + 시뮬레이션 편집 · 코칭스텝·선수 = 전체 열람 · 외부 = 시뮬레이션 제외 · 목록에 없음 = 차단",
+        "formula": "관리자 = 전체 + /admin + 시뮬레이션 편집 · 코칭스텝·선수 = 전체 열람 · 외부 = 시뮬레이션 제외 · 목록에 없음 = PIN 이 오지 않음",
         "read": "시트를 고친 뒤 시트 읽기 → 권한 반영. 저장소에는 이메일 대신 해시만 저장됩니다."
       },
       "adminNames": {
@@ -1312,6 +1312,13 @@
       "admin": "관리자 (전체 + 관리·편집)",
       "member": "전체 열람",
       "external": "시뮬레이션 제외 열람"
+    },
+    "policyOk": "PIN 받을 사람(Cloudflare Access 정책)도 맞췄습니다: 총 {{total}}명 (추가 {{added}}, 삭제 {{removed}}, 고정 관리자 {{keptAdmins}}).",
+    "policyError": {
+      "NOT_CONFIGURED": "Cloudflare Access 정책은 바뀌지 않았습니다: 사이트에 Cloudflare API 설정(CF_API_TOKEN 등)이 없습니다 (docs/10 §1-5).",
+      "NO_FIXED_ADMIN": "Cloudflare Access 정책은 바뀌지 않았습니다: 정책에 고정 관리자 이메일이 없습니다. 관리자 두 명의 이메일을 정책에 먼저 넣어 주세요.",
+      "BAD_REQUEST": "Cloudflare Access 정책은 바뀌지 않았습니다: 잘못된 요청입니다.",
+      "CLOUDFLARE_API": "Cloudflare Access 정책을 바꾸지 못했습니다: {{detail}}"
     }
   },
   "names": {

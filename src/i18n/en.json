@@ -544,7 +544,7 @@
       },
       "adminAccess": {
         "what": "The email and group columns of the access sheet decide who can enter the site and what they see.",
-        "formula": "Admin = all + /admin + simulation editing · Coaching staff/players = full view · External = no simulation · Not listed = blocked",
+        "formula": "Admin = all + /admin + simulation editing · Coaching staff/players = full view · External = no simulation · Not listed = no PIN is sent",
         "read": "After editing the sheet: Read sheet → Apply access. Only email hashes are stored in the repository."
       },
       "adminNames": {
@@ -1312,6 +1312,13 @@
       "admin": "Admin (all + manage/edit)",
       "member": "Full view",
       "external": "View without simulation"
+    },
+    "policyOk": "Also updated who can get a PIN (Cloudflare Access policy): {{total}} total (added {{added}}, removed {{removed}}, fixed admins {{keptAdmins}}).",
+    "policyError": {
+      "NOT_CONFIGURED": "Cloudflare Access policy not changed: the site has no Cloudflare API settings (CF_API_TOKEN etc., docs/10 §1-5).",
+      "NO_FIXED_ADMIN": "Cloudflare Access policy not changed: the policy has no fixed admin email. Add the two admin emails to the policy first.",
+      "BAD_REQUEST": "Cloudflare Access policy not changed: bad request.",
+      "CLOUDFLARE_API": "Could not update the Cloudflare Access policy: {{detail}}"
     }
   },
   "names": {
