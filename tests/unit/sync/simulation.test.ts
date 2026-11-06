@@ -67,3 +67,26 @@ describe('readSimFavorites / sameFavorites', () => {
     expect(sameFavorites([fav('a')], [fav('b')])).toBe(false);
   });
 });
+
+describe('GitHub 요청은 브라우저 캐시를 쓰지 않는다', () => {
+  it('ref 읽기·커밋 모두 cache: no-store', async () => {
+    const { createGitHub } = await import('../../../src/sync/github');
+    const { createHttp } = await import('../../../src/sync/http');
+    const seen: (RequestCache | undefined)[] = [];
+    const http = createHttp({
+      transport: async (url, init) => {
+        seen.push(init.cache);
+        if (url.endsWith('/git/blobs')) return Response.json({ sha: 'b' });
+        if (url.includes('/git/ref/')) return Response.json({ object: { sha: 'p' } });
+        if (url.includes('/git/commits/p')) return Response.json({ tree: { sha: 't' } });
+        if (url.endsWith('/git/trees')) return Response.json({ sha: 't2' });
+        if (url.endsWith('/git/commits')) return Response.json({ sha: 'c' });
+        return Response.json({});
+      },
+    });
+    const gh = createGitHub(http, { owner: 'o', repo: 'r', branch: 'main', token: 'x' });
+    await gh.commit([{ path: 'a.json', content: '{}' }], 'm');
+    expect(seen.length).toBeGreaterThan(4);
+    expect(seen.every((c) => c === 'no-store')).toBe(true);
+  });
+});

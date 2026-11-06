@@ -42,8 +42,10 @@ export function createGitHub(http: Http, cfg: RepoConfig): GitHub {
     'X-GitHub-Api-Version': '2022-11-28',
   });
   const json = async <T>(url: string, method = 'GET', body?: unknown): Promise<T> => {
+    // 브라우저 캐시(GitHub 응답은 60초 캐시)를 쓰지 않는다: 낡은 ref 로 커밋하면 422 (fast forward 아님)
     const res = await http.request(url, {
       method,
+      cache: 'no-store',
       headers: { ...headers(), ...(body ? { 'Content-Type': 'application/json' } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
@@ -53,7 +55,10 @@ export function createGitHub(http: Http, cfg: RepoConfig): GitHub {
   async function readFile(path: string): Promise<string | null> {
     const url = `${base}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(cfg.branch)}`;
     try {
-      const res = await http.request(url, { headers: headers('application/vnd.github.raw+json') });
+      const res = await http.request(url, {
+        cache: 'no-store',
+        headers: headers('application/vnd.github.raw+json'),
+      });
       return await res.text();
     } catch (e) {
       if (e instanceof HttpError && e.status === 404) return null;
