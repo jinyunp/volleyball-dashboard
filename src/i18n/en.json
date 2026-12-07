@@ -551,6 +551,11 @@
         "what": "Finds each player by registration code in the player info sheet and sets the Korean and English names. The team list tab holds team names.",
         "formula": "Code match → sheet name · not in sheet → previous estimated name → original (vsm) name",
         "read": "After editing the sheet: Read sheet → Apply names. Korean screens use the Korean name, English screens the English name."
+      },
+      "setterWorksheet": {
+        "what": "Set direction split by setter call group and setter position (rotation). Same layout as the DataVolley Setter Dist. worksheet.",
+        "formula": "Rows = call group (Total · K1/D · K7 · R2=KM · R4=KP), boxes = setter position (all · S1 · S6 · S5 · S4 · S3 · S2). Pick the reception situation with the buttons (the team touch right before the set)",
+        "read": "Darker red = more sets that way in that box (the most used direction is darkest and underlined). Boxes with few sets swing a lot."
       }
     },
     "standings": {
@@ -629,6 +634,28 @@
         "what": "Share of sets started with the combination.",
         "formula": "Sets with the combination ÷ all sets × 100. MB rows use the same denominator, so they add up to the combination share",
         "read": ""
+      }
+    },
+    "worksheet": {
+      "dist": {
+        "what": "Share of the box's sets that went this way.",
+        "formula": "Sets this way ÷ all sets in the box. Setter dumps and sets with no direction count in the denominator",
+        "read": "If the four add up to under 100%, the rest are setter dumps or unrecorded."
+      },
+      "ras": {
+        "what": "Sets this way.",
+        "formula": "Number of sets (E)",
+        "read": "Read it as the sample size behind the share."
+      },
+      "killPct": {
+        "what": "Kill % of the attack right after sets this way.",
+        "formula": "Kills on the next attack ÷ next attacks",
+        "read": "A lot of sets with a low kill % may mean the opponent reads it."
+      },
+      "head": {
+        "what": "Box header: sets · kill % · efficiency.",
+        "formula": "Kill % = kills ÷ attacks, efficiency = (kills − errors − blocked) ÷ attacks. Next attack = the same team's attack right after the set in the same possession",
+        "read": "Read with the per-direction values in the same box."
       }
     }
   },
@@ -895,6 +922,9 @@
     },
     "adminNames": {
       "title": "Player info"
+    },
+    "setterWorksheet": {
+      "title": "Setter call distribution"
     }
   },
   "warn": {
@@ -1329,5 +1359,36 @@
     "done": "Applied. Names change on screen in about a minute.",
     "count": "{{teams}} teams · {{players}} players · {{missing}} without a Korean name (original name shown)",
     "sheetNotFound": "Could not find the \"{{name}}\" sheet in Drive. Enter the sheet URL in settings."
+  },
+  "worksheet": {
+    "bandLabel": "Reception",
+    "band": {
+      "good": "#, +",
+      "goodOk": "#, +, !",
+      "ok": "! only",
+      "poor": "-, /",
+      "transition": "Transition",
+      "all": "All"
+    },
+    "tag": {
+      "good": "Total",
+      "goodOk": "Total",
+      "ok": "R!",
+      "poor": "R-",
+      "transition": "Trans",
+      "all": "All"
+    },
+    "setterAt": "S{{n}}",
+    "target": {
+      "F": "Left",
+      "C": "Quick",
+      "P": "Pipe",
+      "B": "Right"
+    },
+    "dist": "Dist.",
+    "ras": "RAs",
+    "killPct": "#%",
+    "head": "Box header: sets · kill % · efficiency",
+    "heat": "Most used direction in a box is darkest (underlined)"
   }
 }

@@ -40,6 +40,7 @@ import {
   ServeLandingCard,
   SetterCallsCard,
 } from './PlayerCards';
+import { SetterWorksheetCard } from './SetterWorksheetCard';
 
 /** 선수 대시보드에 넣을 수 있는 카드 */
 const WIDGETS = [
@@ -51,6 +52,7 @@ const WIDGETS = [
   'setterChoice',
   'setterCalls',
   'setterRotation',
+  'setterWorksheet',
   'serveLanding',
 ] as const;
 type Widget = (typeof WIDGETS)[number];
@@ -64,6 +66,7 @@ const WIDGET_TITLE: Record<Widget, string> = {
   setterChoice: 'card.setterChoice.title',
   setterCalls: 'card.setterCalls.title',
   setterRotation: 'card.setterRotation.title',
+  setterWorksheet: 'card.setterWorksheet.title',
   serveLanding: 'card.serveLanding.title',
 };
 
@@ -72,7 +75,7 @@ const DEFAULT_WIDGETS: Record<Position, Widget[]> = {
   OH: ['attackMap', 'blockers', 'combos', 'receptionCourt', 'serveLanding'],
   OP: ['attackMap', 'blockers', 'combos', 'serveLanding'],
   MB: ['quick', 'attackMap', 'blockers', 'serveLanding'],
-  S: ['setterChoice', 'setterCalls', 'setterRotation', 'serveLanding'],
+  S: ['setterWorksheet', 'setterChoice', 'setterCalls', 'setterRotation', 'serveLanding'],
   L: ['receptionCourt', 'serveLanding'],
   UNKNOWN: ['attackMap', 'blockers', 'combos', 'receptionCourt', 'serveLanding'],
 };
@@ -304,6 +307,15 @@ function PlayerView({ index, team, info }: { index: DataIndex; team: TeamMeta; i
             key={w}
             dist={setter}
             span={12}
+            filtered={filtered}
+            actions={actions}
+          />
+        );
+      case 'setterWorksheet':
+        return (
+          <SetterWorksheetCard
+            key={w}
+            rallies={pos.rallies}
             filtered={filtered}
             actions={actions}
           />

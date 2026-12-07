@@ -117,6 +117,20 @@
 
 [기준값] 홈 all F55 B23 C14 P6 S2, recGood F12 B8 C7 P1 S2, recPoor F22 B5 C5 P1, 지수 all 73.9 / recGood 84.0 / recPoor 58.9 / transition 66.7.
 
+### 5.1 세터 배분 워크시트 (DataVolley "Setter Dist." 양식)
+
+분석관이 쓰는 DataVolley 워크시트(FDC)를 그대로 옮긴 선수(세터) 카드. 엔진 `setterWorksheet`, `worksheetBox`.
+
+- 대상: 고른 세터의 `E` 전부 (방향 미기록·세터 2단 `S` 포함).
+- **상황(band)**: §5 와 같은 직전 플레이 규칙. R `#`/`+` → `good`, R `!` → `ok`, R 그 외 → `poor`, R 아님 → `transition`. 화면에서 `#,+` / `#,+,!` / `!` / `-,/` / 전환 / 전체 중 고른다.
+- **콜 묶음**: `K1`+`KD` → K1/D, `K7`, `KM` → R2, `KP` → R4 (`src/config/setterWorksheet.ts`). 그 외 콜·콜 없음은 Total 에만 든다.
+- **세터 위치**: 그 랠리의 `rotation` (S1, S6, S5, S4, S3, S2 순으로 표시).
+- 칸 머리: 세트 수 · 다음 공격 성공률 · 다음 공격 효율. "다음 공격" = 같은 공격권에서 세트 바로 다음 플레이가 같은 팀 `A`.
+  - 성공률 = A# ÷ A, 효율 = (A# − A= − A/) ÷ A
+- 방향별(레프트 F · 속공 C · 파이프 P · 라이트 B): Dist. = 그 방향 세트 ÷ 칸 전체 세트 (분모에 S·미기록 포함, 네 칸 합이 100% 보다 작을 수 있다), RAs = 세트 수, #% = 그 방향 다음 공격 성공률.
+- 표시: Dist. 칸 바탕을 빨강 농도로. 칸 하나 안에서 가장 큰 값이 가장 진하다(값 ÷ 그 칸 최댓값).
+- 검산: 방향(F·B·C·P·S) × `good`/`ok`+`poor`/`transition` 세트 수는 §5 `byContext` 의 recGood/recPoor/transition 과 같다.
+
 ## 6. 승리확률 곡선
 
 ### 6.1 랠리 승리확률

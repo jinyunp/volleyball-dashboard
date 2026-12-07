@@ -1,0 +1,101 @@
+/* 세터 배분 워크시트 (DataVolley "Setter Dist." 양식). 색은 토큰만 (src/theme/tokens.css) */
+.scroll {
+  overflow-x: auto;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 1180px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px repeat(7, 1fr);
+  gap: 6px;
+}
+
+.rowlab {
+  display: grid;
+  grid-template-rows: repeat(5, 24px);
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: right;
+}
+
+.rowlab span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.box {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 1.5px solid var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+}
+
+.box td,
+.box th {
+  height: 24px;
+  padding: 0;
+  text-align: center;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.hd td,
+.hd th {
+  background: var(--grid);
+}
+
+.hd .tag {
+  background: var(--muted);
+  color: var(--page);
+  font-weight: 700;
+}
+
+.first .hd .tag {
+  background: var(--ink);
+}
+
+.lab {
+  color: var(--ink-2);
+}
+
+.dist td {
+  font-weight: 600;
+}
+
+/* 가장 많이 간 방향: 색 말고도 밑줄로 구분 (CLAUDE.md 5) */
+.dist td[data-top] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 10px 0 0;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.ramp {
+  display: inline-flex;
+  margin-left: 12px;
+  border: 1px solid var(--border);
+}
+
+.ramp i {
+  display: block;
+  width: 22px;
+  height: 12px;
+}
