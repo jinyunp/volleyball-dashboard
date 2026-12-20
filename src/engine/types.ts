@@ -338,4 +338,5 @@ export interface Filters {
   scoreState?: 'leading' | 'tied' | 'trailing' | 'after20' | 'deuce';
   opponents?: string[]; // 상대 팀 코드
   dateRange?: [string, string]; // 기간 (YYYY-MM-DD)
+  lineup?: string; // 선발 조합 키 (팀 화면, engine/lineup.ts lineupKey)
 }

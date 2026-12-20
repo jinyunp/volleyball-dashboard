@@ -1,11 +1,9 @@
 // 팀·선수 단위 (여러 경기 누적, docs/05 §13). 순수 함수.
 // 경기마다 분석 팀을 home 으로 돌려 놓으면(orient) 경기 단위 함수를 그대로 여러 경기에 쓸 수 있다.
-import { setterDistribution } from './analysis/setterDistribution';
 import { sumBoxes } from './competition';
 import { filterRallies } from './filters';
 import { pct } from './round';
-import { phaseSplit } from './stats/phase';
-import { sideoutBreak } from './stats/sideout';
+import { sideoutBreak, type SideoutBreak } from './stats/sideout';
 import { playerBoxes, teamBoxes } from './stats/computeStats';
 import type {
   Filters,
@@ -85,7 +83,7 @@ export function orientMatch(doc: MatchDoc, side: Side): OrientedMatch {
 /** 경기에 필터 적용 (분석 팀 = home 기준). 세트 필터가 있으면 출전 세트도 그만큼 */
 function filtered(m: OrientedMatch, f: Filters): { rallies: Rally[]; sets: number } {
   const rallies = filterRallies(m.rallies, f, 'home');
-  const sets = f.sets?.length ? f.sets.filter((s) => s <= m.setsPlayed).length : m.setsPlayed;
+  const sets = f.sets?.length ? m.sets.filter((s) => f.sets!.includes(s.set)).length : m.setsPlayed;
   return { rallies, sets };
 }
 
@@ -117,9 +115,8 @@ export interface TeamSummary {
   box: SkillBox;
   sideout: Ratio;
   break: Ratio;
-  /** 페이즈 비교 (G-4). 페이즈 필터와 무관 */
-  phase: ReturnType<typeof phaseSplit>['home'];
-  setter: ReturnType<typeof setterDistribution>['home'];
+  /** 로테이션별 사이드아웃·브레이크 (G-4 페이즈 비교), 1~6 순서 */
+  rotations: SideoutBreak['rotations'];
   trend: TeamTrendPoint[];
   /** 선수별 합산 (경기마다 등번호 → 선수 ID) */
   players: { playerId: string; shirtNumber: number; box: SkillBox }[];
@@ -165,8 +162,7 @@ export function teamSummary(matches: OrientedMatch[], f: Filters): TeamSummary {
     box: sumBoxes(boxes, sets),
     sideout: sob.sideout,
     break: sob.break,
-    phase: phaseSplit(all).home,
-    setter: setterDistribution(all).home,
+    rotations: sob.rotations,
     trend,
     players: [...players].map(([playerId, a]) => ({
       playerId,
@@ -329,27 +325,6 @@ export function serveLandingZones(rallies: Rally[], player = FOCUS): Map<number,
   for (const p of playsOf(rallies, player, 'S')) {
     if (p.endZone === null) continue;
     out.set(p.endZone, (out.get(p.endZone) ?? 0) + 1);
-  }
-  return out;
-}
-
-/** 리시버(선수 ID)별 리시브 구역 (G-5). 경기마다 그 경기 명단으로 등번호 → 선수 ID */
-export function receptionZonesByPlayer(
-  matches: OrientedMatch[],
-  f: Filters,
-): Map<string, Map<number, number>> {
-  const out = new Map<string, Map<number, number>>();
-  for (const m of matches) {
-    const ids = new Map(m.rosters.home.map((p) => [p.shirtNumber, p.id]));
-    for (const r of filtered(m, f).rallies) {
-      for (const p of r.plays) {
-        if (p.skill !== 'R' || p.team !== 'home' || !p.startZone) continue;
-        const id = ids.get(p.player) ?? `${m.team.code}:#${p.player}`;
-        let z = out.get(id);
-        if (!z) out.set(id, (z = new Map()));
-        z.set(p.startZone, (z.get(p.startZone) ?? 0) + 1);
-      }
-    }
   }
   return out;
 }

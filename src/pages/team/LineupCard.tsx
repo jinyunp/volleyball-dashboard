@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { InfoTip } from '../../components/InfoTip';
 import { formatStat } from '../../components/format';
-import type { LineupCombo, LineupSummary } from '../../engine/lineup';
+import { lineupKey, type LineupCombo, type LineupSummary } from '../../engine/lineup';
 import type { PlayerMeta } from '../../engine/types';
 import { usePlayerDisplayName } from '../../i18n/playerName';
 import styles from './lineup.module.css';
@@ -32,15 +32,23 @@ export function LineupCard({
   player,
   description,
   filtered,
+  activeKey,
 }: {
   summary: LineupSummary;
   player: (id: string) => PlayerMeta | undefined;
   description?: string;
   filtered?: boolean;
+  /** 선발 라인업 필터로 고른 조합: 코트에 먼저 보여 준다 (바뀌면 key 로 다시 만든다) */
+  activeKey?: string | null;
 }) {
   const { t } = useTranslation();
   const playerName = usePlayerDisplayName();
-  const [picked, setPicked] = useState(0);
+  const [picked, setPicked] = useState(() =>
+    Math.max(
+      0,
+      summary.combos.findIndex((c) => lineupKey(c) === activeKey),
+    ),
+  );
   // MB 쌍 세부 목록을 펼친 조합 (기본은 모두 접힘)
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const combos = summary.combos;
@@ -104,7 +112,7 @@ export function LineupCard({
               </thead>
               <tbody>
                 {combos.map((c, i) => {
-                  const key = `${c.s}|${c.op}|${c.ohFront}|${c.ohBack}`;
+                  const key = lineupKey(c);
                   return (
                     <ComboRows
                       key={key}

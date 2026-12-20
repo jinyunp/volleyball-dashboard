@@ -54,6 +54,14 @@ describe('필터 ↔ URL 쿼리', () => {
     );
   });
 
+  it('선발 라인업: 왕복하고, 형식이 틀리면 버린다', () => {
+    const lineup = 'H26:A-1|H26:#2|H26:C|H26:D';
+    const out = writeFilterQuery(q('c=c_1'), { lineup });
+    expect(parseFilterQuery(q(out.toString()))).toEqual({ lineup });
+    expect(writeFilterQuery(out, {}).toString()).toBe('c=c_1');
+    expect(parseFilterQuery(q('lineup=abc'))).toEqual({});
+  });
+
   it('normalizeFilters / filterKey: 같은 의미면 같은 키', () => {
     expect(normalizeFilters({ sets: [2, 1], opponents: [], phase: undefined })).toEqual({
       sets: [1, 2],

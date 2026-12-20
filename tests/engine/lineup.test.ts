@@ -2,8 +2,15 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildMatchDoc } from '../../src/engine/build';
-import { assignLineup, lineupCombos, rotateToSetter } from '../../src/engine/lineup';
-import { orientMatch } from '../../src/engine/team';
+import {
+  assignLineup,
+  filterByLineup,
+  lineupCombos,
+  lineupKey,
+  parseLineupKey,
+  rotateToSetter,
+} from '../../src/engine/lineup';
+import { orientMatch, teamSummary } from '../../src/engine/team';
 import type { Position } from '../../src/engine/types';
 
 const doc = buildMatchDoc({
@@ -94,5 +101,45 @@ describe('lineupCombos (기준 경기)', () => {
     expect(run('home', [4]).combos.map((c) => [c.s, c.sets, c.pct])).toEqual([
       ['HYUN26:BJS-06', 1, 100],
     ]);
+  });
+});
+
+describe('filterByLineup (선발 라인업 필터)', () => {
+  for (const side of ['home', 'away'] as const) {
+    it(`${side}: 조합별로 나눈 세트·랠리를 합치면 전체와 같다`, () => {
+      const m = orientMatch(doc, side);
+      const p = new Map(m.rosters.home.map((x) => [x.id, x.position]));
+      const pos = (id: string) => p.get(id);
+      const all = teamSummary([m], {});
+      const parts = lineupCombos([m], {}, pos).combos.map((c) => {
+        const s = teamSummary(filterByLineup([m], lineupKey(c), pos), {});
+        expect(s.sets).toBe(c.sets);
+        return s;
+      });
+      const sum = (f: (s: typeof all) => number) => parts.reduce((a, s) => a + f(s), 0);
+      expect(sum((s) => s.sets)).toBe(all.sets);
+      expect(sum((s) => s.rallies.length)).toBe(all.rallies.length);
+      expect(sum((s) => s.sideout.n)).toBe(all.sideout.n);
+      expect(sum((s) => s.box.attack.n)).toBe(all.box.attack.n);
+    });
+  }
+
+  it('세트 필터와 함께 쓰면 둘 다 맞는 세트만, 없는 조합이면 경기가 빠진다', () => {
+    const m = orientMatch(doc, 'home');
+    const p = new Map(m.rosters.home.map((x) => [x.id, x.position]));
+    const pos = (id: string) => p.get(id);
+    const key = lineupKey(lineupCombos([m], { sets: [4] }, pos).combos[0]!);
+    const only = filterByLineup([m], key, pos);
+    expect(only[0]!.rallies.every((r) => r.set === 4)).toBe(true);
+    expect(teamSummary(only, { sets: [4] }).sets).toBe(1);
+    expect(teamSummary(only, { sets: [1] }).sets).toBe(0);
+    expect(filterByLineup([m], 'A:1|A:2|A:3|A:4', pos)).toEqual([]);
+  });
+
+  it('키 왕복, 잘못된 키는 null', () => {
+    const c = { s: 'A:1', op: 'A:#2', ohFront: 'A:3', ohBack: 'A:4' };
+    expect(parseLineupKey(lineupKey(c))).toEqual(c);
+    expect(parseLineupKey('A:1|A:2|A:3')).toBeNull();
+    expect(parseLineupKey('x|A:2|A:3|A:4')).toBeNull();
   });
 });

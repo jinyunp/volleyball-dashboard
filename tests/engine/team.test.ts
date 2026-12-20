@@ -50,6 +50,7 @@ describe('teamSummary', () => {
     expect(s.box.attack).toEqual(golden.teams.away.attack);
     expect(s.box.reception).toEqual(golden.teams.away.reception);
     expect(s.sideout).toEqual(golden.sideoutBreak.away.sideout);
+    expect(s.rotations).toEqual(golden.sideoutBreak.away.rotations);
     expect(s.trend).toHaveLength(1);
     expect(s.trend[0]!.opponent.code).toBe('HYUN26');
   });
@@ -120,21 +121,5 @@ describe('선수 (경기마다 등번호가 달라도)', () => {
     expect(quickAttack(focusPlayer(m.rallies, 11)).n).toBeGreaterThan(0);
     const zones = serveLandingZones(R16);
     expect([...zones.values()].reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(g16.serve.n);
-  });
-});
-
-describe('receptionZonesByPlayer', () => {
-  it('선수 ID 별 = 기준값 receptionZones (등번호별)', async () => {
-    const { receptionZonesByPlayer } = await import('../../src/engine/team');
-    const m = orientMatch(doc, 'home');
-    const byId = receptionZonesByPlayer([m], {});
-    const shirtOf = new Map(m.rosters.home.map((p) => [p.id, p.shirtNumber]));
-    const got = Object.fromEntries(
-      [...byId].map(([id, z]) => [
-        String(shirtOf.get(id)),
-        Object.fromEntries([...z].map(([k, v]) => [String(k), v])),
-      ]),
-    );
-    expect(got).toEqual(golden.receptionZones.home);
   });
 });

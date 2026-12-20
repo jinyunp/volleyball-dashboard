@@ -69,6 +69,59 @@ export function assignLineup(
   };
 }
 
+/** 선발 조합 키: S|OP|전위 OH|후위 OH 선수 ID. 필터 값과 URL 에 쓴다 */
+export const lineupKey = (c: Pick<LineupCombo, 's' | 'op' | 'ohFront' | 'ohBack'>): string =>
+  [c.s, c.op, c.ohFront, c.ohBack].join('|');
+
+/** 키 → 선수 ID 4개. 형식이 맞지 않으면 null */
+export function parseLineupKey(
+  key: string,
+): Pick<LineupCombo, 's' | 'op' | 'ohFront' | 'ohBack'> | null {
+  const ids = key.split('|');
+  if (ids.length !== 4 || ids.some((id) => !/^[^:]+:.+$/.test(id))) return null;
+  return { s: ids[0]!, op: ids[1]!, ohFront: ids[2]!, ohBack: ids[3]! };
+}
+
+type SetOf = OrientedMatch['sets'][number];
+
+/** 한 세트의 분석 팀(home) 선발 배정. 선발 기록이 맞지 않으면 null */
+function setLineup(
+  m: OrientedMatch,
+  idOf: Map<number, string>,
+  set: SetOf,
+  positionOf: (id: string) => Position | undefined,
+): SetLineup | null {
+  const ids = set.startingLineup.home.map((n) => idOf.get(n) ?? `${m.team.code}:#${n}`);
+  return assignLineup(ids, set.startingRotation.home, positionOf);
+}
+
+const rosterIds = (m: OrientedMatch) => new Map(m.rosters.home.map((p) => [p.shirtNumber, p.id]));
+
+/**
+ * 선발 라인업 필터: 분석 팀(home)이 그 조합으로 시작한 세트만 남긴다 (세트 단위, 세트 중 교체는 그대로 포함).
+ * 맞는 세트가 없는 경기는 뺀다.
+ */
+export function filterByLineup(
+  matches: OrientedMatch[],
+  key: string,
+  positionOf: (id: string) => Position | undefined,
+): OrientedMatch[] {
+  return matches.flatMap((m) => {
+    const idOf = rosterIds(m);
+    const sets = m.sets.filter((set) => {
+      const a = setLineup(m, idOf, set, positionOf);
+      if (!a) return false;
+      const { S, OP, OHf, OHb } = a.slots;
+      return lineupKey({ s: S, op: OP, ohFront: OHf, ohBack: OHb }) === key;
+    });
+    if (!sets.length) return [];
+    const nos = new Set(sets.map((s) => s.set));
+    return [
+      { ...m, sets, setsPlayed: sets.length, rallies: m.rallies.filter((r) => nos.has(r.set)) },
+    ];
+  });
+}
+
 export interface MbPairLine {
   mbFront: string;
   mbBack: string;
@@ -109,17 +162,15 @@ export function lineupCombos(
   >();
   let total = 0;
   for (const m of matches) {
-    const idOf = new Map(m.rosters.home.map((p) => [p.shirtNumber, p.id]));
+    const idOf = rosterIds(m);
     for (const set of m.sets) {
       if (f.sets?.length && !f.sets.includes(set.set)) continue;
-      const shirts = set.startingLineup.home;
-      const ids = shirts.map((n) => idOf.get(n) ?? `${m.team.code}:#${n}`);
-      const a = assignLineup(ids, set.startingRotation.home, positionOf);
+      const a = setLineup(m, idOf, set, positionOf);
       if (!a) continue;
       total++;
       const order = `${m.date}#${set.set}`;
       const { S, OP, OHf, OHb, MBf, MBb } = a.slots;
-      const key = [S, OP, OHf, OHb].join('|');
+      const key = lineupKey({ s: S, op: OP, ohFront: OHf, ohBack: OHb });
       let c = acc.get(key);
       if (!c) {
         c = {

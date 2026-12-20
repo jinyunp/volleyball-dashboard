@@ -21,6 +21,8 @@ export interface FilterBarProps {
   sets?: number[];
   /** 상대팀 후보 */
   opponents?: { code: string; name: string }[];
+  /** 선발 라인업 후보 (팀 화면). value = engine/lineup.ts lineupKey */
+  lineups?: { value: string; label: string }[];
 }
 
 function toggle<T>(list: T[] | undefined, v: T): T[] {
@@ -35,6 +37,7 @@ export function FilterBar({
   rounds = [],
   sets = [1, 2, 3, 4, 5],
   opponents = [],
+  lineups = [],
 }: FilterBarProps) {
   const { t } = useTranslation();
   const filters = useFilterStore((s) => s.filters);
@@ -140,6 +143,17 @@ export function FilterBar({
             { value: '', label: t('filter.all') },
             ...opponents.map((o) => ({ value: o.code, label: o.name })),
           ]}
+        />
+      )}
+
+      {vis.lineup && (
+        <SelectGroup
+          label={t('filter.lineup')}
+          tip="filter.lineup"
+          // 지금 보는 팀의 조합이 아니면 적용되지 않으므로 "전체"로 보인다
+          value={lineups.find((o) => o.value === filters.lineup)?.value ?? ''}
+          onChange={(v) => setFilters({ lineup: v || undefined })}
+          options={[{ value: '', label: t('filter.all') }, ...lineups]}
         />
       )}
 

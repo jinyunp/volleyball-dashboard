@@ -333,7 +333,7 @@ test('대회 화면: 순위표 정렬·리더보드 필터, 375px 가로 스크�
 });
 
 // 팀·선수 화면. Fixture Cup 범위 = 픽스처 경기 1개 → 기준값과 비교
-test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 세터 배분 all = F55 B23 C14 P6 S2, 상대팀 기록', async ({
+test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 자리별 페이즈 비교, 라인업 필터, 상대팀 탭', async ({
   browser,
 }) => {
   const context = await browser.newContext({ locale: 'ko-KR' });
@@ -364,42 +364,43 @@ test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 세터 배분 
     'true',
   );
   expect(await lineup.locator('tbody tr').count()).toBeGreaterThan(mbRows);
-  await expect(team.getByTestId('setter-table').locator('tr[data-context="all"] td')).toHaveText([
-    '55',
-    '23',
-    '14',
-    '6',
-    '2',
-  ]);
-  await expect(
-    team.getByTestId('setter-table').locator('tr[data-context="recGood"] td'),
-  ).toHaveText(['12', '8', '7', '1', '2']);
-  await expect(team.getByTestId('unpredictability')).toContainText('73.9');
-  await expect(team.getByText('61/89')).toBeVisible(); // 사이드아웃 68.5%
-  for (const title of [
-    'KPI 추이',
-    '페이즈 비교',
-    '세터 배분',
-    '로테이션별 세터 배분',
-    '리시버별 리시브',
-    '리시브 구역',
-  ]) {
+  await expect(team.getByText('61/89', { exact: true })).toBeVisible(); // 사이드아웃 68.5%
+  // 페이즈 비교: 전체 → P1 → P6 → P5 → P4 → P3 → P2
+  const phase = team.getByTestId('phase-table').locator('tbody tr');
+  await expect(phase.locator('th')).toHaveText(['전체', 'P1', 'P6', 'P5', 'P4', 'P3', 'P2']);
+  await expect(phase.first()).toContainText('68.5 (61/89)');
+  for (const title of ['페이즈 비교', 'KPI 추이', '리시버별 리시브']) {
     await expect(team.getByRole('heading', { name: title, exact: true })).toBeVisible();
   }
-  await expect(page.getByTestId('opponent-section')).toHaveCount(0);
+  for (const title of ['세터 배분', '로테이션별 세터 배분', '리시브 구역']) {
+    await expect(page.getByRole('heading', { name: title, exact: true })).toHaveCount(0);
+  }
 
-  // 상대팀 TIANJIN(톈진) → 상대 기록 섹션 (기준값 원정 세터 배분 F55 B22 C18 P7 S2, 지수 76.2)
-  await page.getByLabel('상대팀').selectOption('TJ');
+  // 선발 라인업 필터: 2세트짜리 조합 → 2세트만 집계, 초기화하면 4세트
+  const lineupSelect = page.getByRole('combobox', { name: '선발 라인업' });
+  await lineupSelect.selectOption({ index: 1 });
+  await expect(page).toHaveURL(/[?&]lineup=/);
+  await expect(team.getByText('1경기 · 2세트')).toBeVisible();
+  await expect(team.getByText('61/89', { exact: true })).toHaveCount(0);
+
+  // 상대팀 탭: 상대를 고르기 전에는 고르라고 안내, 고르면 상대팀 기록 (우리팀 라인업 필터는 적용 안 함)
+  await page.getByRole('button', { name: '상대팀', exact: true }).click();
+  await expect(page).toHaveURL(/[?&]side=opp/);
+  await page.getByRole('button', { name: '톈진', exact: true }).click();
   const opp = page.getByTestId('opponent-section');
-  await expect(opp.getByRole('heading', { name: '상대팀: 톈진' })).toBeVisible();
-  await expect(opp.getByTestId('setter-table').locator('tr[data-context="all"] td')).toHaveText([
-    '55',
-    '22',
-    '18',
-    '7',
-    '2',
-  ]);
-  await expect(opp.getByTestId('unpredictability')).toContainText('76.2');
+  await expect(opp.getByText('1경기 · 4세트')).toBeVisible();
+  await expect(page.getByTestId('team-section')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '상대팀: 톈진' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(lineupSelect).toHaveValue('');
+
+  // 우리팀으로 돌아오면 고른 라인업이 그대로, 초기화하면 전체
+  await page.getByRole('button', { name: /^우리팀/ }).click();
+  await expect(team.getByText('1경기 · 2세트')).toBeVisible();
+  await page.getByRole('button', { name: '초기화' }).click();
+  await expect(team.getByText('1경기 · 4세트')).toBeVisible();
   await context.close();
 });
 

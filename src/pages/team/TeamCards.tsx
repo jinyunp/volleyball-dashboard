@@ -1,15 +1,12 @@
-// 팀 화면 카드: G-2 KPI 추이, G-4 페이즈 비교, G-5 리시버별 리시브·리시브 구역
-import { useMemo, useState } from 'react';
+// 팀 화면 카드: G-2 KPI 추이, G-4 페이즈 비교, G-5 리시버별 리시브
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Card } from '../../components/Card';
-import { RECEPTION_HALF } from '../../config/court';
+import { byRotationOrder } from '../../config/rotation';
 import { EChart, ratioTip, type EChartOption } from '../../components/charts';
-import { Court } from '../../components/Court';
-import type { CourtHeat } from '../../components/courtMarks';
 import { formatStat } from '../../components/format';
 import { InfoTip } from '../../components/InfoTip';
-import { LabeledSelect } from '../../components/Segmented';
 import { StatValue } from '../../components/StatValue';
 import type { PlayerMeta } from '../../engine/types';
 import type { TeamSummary } from '../../engine/team';
@@ -79,14 +76,26 @@ export function TrendCard({ summary, filtered }: { summary: TeamSummary } & Comm
   );
 }
 
+/** 페이즈 비교: 전체 → P1 → P6 → P5 → P4 → P3 → P2 의 사이드아웃%·브레이크% */
 export function PhaseCard({ summary, filtered }: { summary: TeamSummary } & CommonProps) {
   const { t } = useTranslation();
   const theme = useEchartsTheme();
+  const rows = useMemo(
+    () => [
+      { key: 'all', label: t('filter.all'), sideout: summary.sideout, break: summary.break },
+      ...byRotationOrder(summary.rotations, (r) => r.rotation).map((r) => ({
+        key: String(r.rotation),
+        label: t('filter.rotationN', { n: r.rotation }),
+        sideout: r.sideout,
+        break: r.break,
+      })),
+    ],
+    [summary.sideout, summary.break, summary.rotations, t],
+  );
   const option = useMemo<EChartOption>(() => {
-    const phases = ['sideout', 'breakpoint'] as const;
     const metrics = [
-      { key: 'killPct', label: t('metric.attack.killPct') },
-      { key: 'eff', label: t('metric.attack.eff') },
+      { key: 'sideout', name: t('metric.sideout'), color: theme.color[2] },
+      { key: 'break', name: t('metric.break'), color: theme.color[3] },
     ] as const;
     return {
       grid: { left: 40, right: 12, top: 34, bottom: 28 },
@@ -94,33 +103,57 @@ export function PhaseCard({ summary, filtered }: { summary: TeamSummary } & Comm
       tooltip: {
         trigger: 'item',
         formatter: (p: { seriesIndex: number; dataIndex: number }) => {
-          const ph = summary.phase[phases[p.seriesIndex]!];
-          const m = metrics[p.dataIndex]!;
-          return `${t(`filter.phase.${phases[p.seriesIndex]}`)} · ${m.label} ${formatStat(ph[m.key], true)}% (n=${ph.n})`;
+          const row = rows[p.dataIndex]!;
+          const m = metrics[p.seriesIndex]!;
+          return ratioTip(row.label, m.name, row[m.key]);
         },
       },
-      xAxis: { type: 'category', data: metrics.map((m) => m.label) },
-      yAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
-      series: phases.map((ph, i) => ({
-        name: `${t(`filter.phase.${ph}`)} (n=${summary.phase[ph].n})`,
+      xAxis: { type: 'category', data: rows.map((r) => r.label), axisLabel: { interval: 0 } },
+      yAxis: { type: 'value', min: 0, max: 100, axisLabel: { formatter: '{value}%' } },
+      series: metrics.map((m) => ({
+        name: m.name,
         type: 'bar',
         barMaxWidth: 40,
-        itemStyle: { color: theme.color[2 + i] },
+        itemStyle: { color: m.color },
         label: {
           show: true,
           position: 'top',
+          fontSize: 11,
           color: theme.textStyle.color,
           formatter: (p: { value: number | null }) =>
-            p.value === null ? '' : `${formatStat(p.value, true)}%`,
+            p.value === null ? '' : formatStat(p.value, true),
         },
-        data: metrics.map((m) => summary.phase[ph][m.key]),
+        data: rows.map((r) => r[m.key].pct),
       })),
     };
-  }, [summary.phase, theme, t]);
+  }, [rows, theme, t]);
 
   return (
-    <Card title={t('card.phase.title')} k="card.phase" span={6} filtered={filtered}>
-      <EChart option={option} label={t('card.phase.title')} height={260} />
+    <Card title={t('card.phase.title')} k="card.phase" span={12} filtered={filtered}>
+      <EChart option={option} label={t('card.phase.title')} height={280} />
+      {/* 차트의 텍스트 대안 */}
+      <div className="sr-only">
+        <table data-testid="phase-table">
+          <caption>{t('card.phase.title')}</caption>
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">{t('metric.sideout')}</th>
+              <th scope="col">{t('metric.break')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.key} data-rotation={r.key}>
+                <th scope="row">{r.label}</th>
+                {[r.sideout, r.break].map((x, i) => (
+                  <td key={i}>{`${formatStat(x.pct, true)} (${x.won}/${x.n})`}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </Card>
   );
 }
@@ -210,50 +243,6 @@ export function ReceiversCard({
           </tbody>
         </table>
       </div>
-    </Card>
-  );
-}
-
-export function ReceptionZoneCard({
-  zones,
-  receiverOptions,
-  filtered,
-  teamName,
-}: {
-  zones: Map<string, Map<number, number>>;
-  receiverOptions: { value: string; label: string }[];
-  teamName: string;
-} & CommonProps) {
-  const { t } = useTranslation();
-  const [who, setWho] = useState('');
-  const value = receiverOptions.some((o) => o.value === who) ? who : '';
-  const totals = new Map<number, number>();
-  for (const [id, z] of zones) {
-    if (value && id !== value) continue;
-    for (const [zone, n] of z) totals.set(zone, (totals.get(zone) ?? 0) + n);
-  }
-  const heat: CourtHeat[] = [...totals].map(([zone, v]) => ({
-    half: RECEPTION_HALF,
-    zone,
-    value: v,
-  }));
-  return (
-    <Card
-      title={t('card.receptionZones.title')}
-      k="card.receptionZones"
-      span={6}
-      description={teamName}
-      filtered={filtered}
-      actions={
-        <LabeledSelect
-          label={t('team.receiver')}
-          value={value}
-          onChange={setWho}
-          options={[{ value: '', label: t('filter.all') }, ...receiverOptions]}
-        />
-      }
-    >
-      <Court label={`${t('card.receptionZones.title')} · ${teamName}`} heat={heat} />
     </Card>
   );
 }

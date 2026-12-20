@@ -1,6 +1,8 @@
 // 필터 ↔ URL 쿼리 (docs/06 §2): ?round=1&set=1,2&rot=3&phase=sideout&score=after20&opp=TJ&from=2026-10-01&to=2026-10-31
+// 팀 화면 선발 라인업: ?lineup=세터|OP|전위 OH|후위 OH (선수 ID)
 // 필터와 상관없는 쿼리(예: ?c=대회)는 건드리지 않는다.
 import { compareRounds, parseRound } from '../engine/filters';
+import { parseLineupKey } from '../engine/lineup';
 import type { Filters, Round } from '../engine/types';
 
 export const FILTER_PARAMS = [
@@ -12,6 +14,7 @@ export const FILTER_PARAMS = [
   'opp',
   'from',
   'to',
+  'lineup',
 ] as const;
 
 const PHASES = ['sideout', 'breakpoint'] as const;
@@ -54,6 +57,7 @@ export function parseFilterQuery(params: URLSearchParams): Filters {
   const opp = params.get('opp')?.split(',').filter(Boolean);
   const from = params.get('from') ?? '';
   const to = params.get('to') ?? '';
+  const lineup = params.get('lineup');
   if (rounds) f.rounds = rounds;
   if (sets) f.sets = sets;
   if (rots) f.rotations = rots;
@@ -63,6 +67,7 @@ export function parseFilterQuery(params: URLSearchParams): Filters {
   if (DATE.test(from) || DATE.test(to)) {
     f.dateRange = [DATE.test(from) ? from : '', DATE.test(to) ? to : ''];
   }
+  if (lineup && parseLineupKey(lineup)) f.lineup = lineup;
   return f;
 }
 
@@ -79,6 +84,7 @@ export function writeFilterQuery(params: URLSearchParams, f: Filters): URLSearch
   if (n.opponents) out.set('opp', n.opponents.join(','));
   if (n.dateRange?.[0]) out.set('from', n.dateRange[0]);
   if (n.dateRange?.[1]) out.set('to', n.dateRange[1]);
+  if (n.lineup) out.set('lineup', n.lineup);
   return out;
 }
 
@@ -93,6 +99,7 @@ export function normalizeFilters(f: Filters): Filters {
   if (f.opponents?.length) q.set('opp', f.opponents.join(','));
   if (f.dateRange?.[0]) q.set('from', f.dateRange[0]);
   if (f.dateRange?.[1]) q.set('to', f.dateRange[1]);
+  if (f.lineup) q.set('lineup', f.lineup);
   return parseFilterQuery(q);
 }
 

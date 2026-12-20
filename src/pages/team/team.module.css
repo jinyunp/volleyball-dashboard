@@ -147,22 +147,40 @@
   }
 }
 
-/* 분석 팀 / 상대팀 섹션 */
+/* 보고 있는 팀의 카드 묶음 */
 .section {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.section + .section {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 2px solid var(--border);
+/* 상대팀 탭: 상대팀을 아직 고르지 않았을 때 */
+.pickOpponent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 0;
 }
 
-.sectionHead {
-  margin: 0;
-  font-size: 17px;
+.pickList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pickBtn {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pickBtn:hover {
+  border-color: var(--axis);
 }
 
 .removeBtn {

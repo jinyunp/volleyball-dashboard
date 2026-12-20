@@ -62,7 +62,9 @@
     "to": "To",
     "rotationN": "P{{n}}",
     "setN": "Set {{n}}",
-    "label": "Filters"
+    "label": "Filters",
+    "lineup": "Starting lineup",
+    "lineupOption": "{{names}} ({{n}} sets)"
   },
   "help": {
     "filter": {
@@ -85,6 +87,11 @@
         "what": "Filters rallies by the score before the rally.",
         "formula": "20+ = either team has 20 or more; deuce = both 24+ (14+ in set 5)",
         "read": "Use it to see clutch performance."
+      },
+      "lineup": {
+        "what": "Shows only sets started with the selected combination (S · OP · front OH · back OH).",
+        "formula": "Starting six of the team being viewed, grouped the same way as the starting lineup card",
+        "read": "Applied per set, so substitutes’ actions are included. Swapping front and back OH makes a different combination. Shares in the starting lineup card stay based on all sets."
       }
     },
     "serve": {
@@ -398,9 +405,9 @@
         "read": "Higher means harder to read."
       },
       "phase": {
-        "what": "Attack in side-out (opponent serving) vs break-point (we serve) rallies.",
-        "formula": "Kill % and efficiency by phase",
-        "read": ""
+        "what": "Side-out % (rallies won on opponent serve) and break % (rallies won on our serve), overall and by setter position (P1–P6).",
+        "formula": "Side-out % = share of opponent-serve rallies won; break % = share of own-serve rallies won",
+        "read": "Positions below the overall value are weak spots. Numbers above bars are %; hover a bar for attempts."
       },
       "receivers": {
         "what": "Who receives and how well.",
@@ -1101,10 +1108,15 @@
     "below": "Below average",
     "same": "Same as average",
     "matches": "{{n}} matches",
-    "receiver": "Receiver",
     "loadingMatches": "Loading matches {{done}}/{{total}}",
-    "opponentSection": "Opponent: {{name}}",
-    "ourSection": "{{name}} (analysed team)"
+    "tab": {
+      "label": "Team shown",
+      "us": "Our team: {{name}}",
+      "opp": "Opponent: {{name}}",
+      "oppNone": "Opponent"
+    },
+    "pickOpponent": "Choose an opponent. Their stats from matches against us are shown.",
+    "noLineupSets": "No sets match. Try another starting lineup or change the other filters."
   },
   "player": {
     "pick": "Player",
