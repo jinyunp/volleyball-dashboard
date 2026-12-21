@@ -1,4 +1,4 @@
-// 팀 화면 카드: G-2 KPI 추이, G-4 페이즈 비교, G-5 리시버별 리시브
+// 팀 화면 카드: G-2 최근 기록 추이, G-4 로테이션별 SO%/BP%, G-5 리시브 효율
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -70,13 +70,13 @@ export function TrendCard({ summary, filtered }: { summary: TeamSummary } & Comm
   }, [summary.trend, lang, theme, t]);
 
   return (
-    <Card title={t('card.kpiTrend.title')} k="card.kpiTrend" span={6} filtered={filtered}>
+    <Card title={t('card.kpiTrend.title')} k="card.kpiTrend" span={12} filtered={filtered}>
       <EChart option={option} label={t('card.kpiTrend.title')} height={260} />
     </Card>
   );
 }
 
-/** 페이즈 비교: 전체 → P1 → P6 → P5 → P4 → P3 → P2 의 사이드아웃%·브레이크% */
+/** 로테이션별 SO%/BP%: 전체 → P1 → P6 → P5 → P4 → P3 → P2 의 사이드아웃%·브레이크% */
 export function PhaseCard({ summary, filtered }: { summary: TeamSummary } & CommonProps) {
   const { t } = useTranslation();
   const theme = useEchartsTheme();
@@ -201,7 +201,7 @@ export function ReceiversCard({
     },
   ];
   return (
-    <Card title={t('card.receivers.title')} k="card.receivers" span={6} filtered={filtered}>
+    <Card title={t('card.receivers.title')} k="card.receivers" span={12} filtered={filtered}>
       <div className={styles.scrollX}>
         <table className={styles.table}>
           <thead>

@@ -563,6 +563,11 @@
         "what": "Set direction split by setter call group and setter position (rotation). Same layout as the DataVolley Setter Dist. worksheet.",
         "formula": "Rows = call group (Total · K1/D · K7 · R2=KM · R4=KP), boxes = setter position (all · S1 · S6 · S5 · S4 · S3 · S2). Pick the reception situation with the buttons (the team touch right before the set)",
         "read": "Darker red = more sets that way in that box (the most used direction is darkest and underlined). Boxes with few sets swing a lot."
+      },
+      "startOrder": {
+        "what": "Where the setter starts each set, whether the team starts serving (S) or receiving (R), and when the order changes. S6 = setter in P6, serving first; R1 = setter in P1, receiving first.",
+        "formula": "Order change = different serving order from the previous set. A receiving team rotates once before its first serve, so R1 and S6 are the same order",
+        "read": "Red cells are sets won. After-match changes compare set 1 with set 1 of the previous match in the current selection, so with an opponent selected they compare head-to-head matches. Rotation, phase and score filters are not applied."
       }
     },
     "standings": {
@@ -663,6 +668,13 @@
         "what": "Box header: sets · kill % · efficiency.",
         "formula": "Kill % = kills ÷ attacks, efficiency = (kills − errors − blocked) ÷ attacks. Next attack = the same team's attack right after the set in the same possession",
         "read": "Read with the per-direction values in the same box."
+      }
+    },
+    "team": {
+      "recent": {
+        "what": "Results and opponents of the most recent matches.",
+        "formula": "Bar length = sets won − sets lost (3:0 is the longest)",
+        "read": "Red bars up are wins, grey bars down are losses. The latest match is on the right; click a bar to open it. Only competition, round, opponent and period filters apply."
       }
     }
   },
@@ -826,7 +838,7 @@
       "title": "Rally list"
     },
     "kpiTrend": {
-      "title": "KPI trend"
+      "title": "Recent trend"
     },
     "setterDistribution": {
       "title": "Setter distribution"
@@ -838,10 +850,10 @@
       "title": "Setter unpredictability"
     },
     "phase": {
-      "title": "Phase comparison"
+      "title": "SO% / BP% by rotation"
     },
     "receivers": {
-      "title": "Receivers"
+      "title": "Reception efficiency"
     },
     "receptionZones": {
       "title": "Reception zones"
@@ -932,6 +944,9 @@
     },
     "setterWorksheet": {
       "title": "Setter call distribution"
+    },
+    "startOrder": {
+      "title": "Order"
     }
   },
   "warn": {
@@ -1116,7 +1131,9 @@
       "oppNone": "Opponent"
     },
     "pickOpponent": "Choose an opponent. Their stats from matches against us are shown.",
-    "noLineupSets": "No sets match. Try another starting lineup or change the other filters."
+    "noLineupSets": "No sets match. Try another starting lineup or change the other filters.",
+    "summary": "Summary",
+    "menu": "Team page menu"
   },
   "player": {
     "pick": "Player",
@@ -1402,5 +1419,36 @@
     "killPct": "#%",
     "head": "Box header: sets · kill % · efficiency",
     "heat": "Most used direction in a box is darkest (underlined)"
+  },
+  "startOrder": {
+    "serve": "S{{n}}",
+    "receive": "R{{n}}",
+    "distribution": "Starting position",
+    "serveRow": "Serve (S)",
+    "receiveRow": "Receive (R)",
+    "total": "Total",
+    "when": "When the order changed",
+    "situation": "Situation",
+    "changedCount": "Changed / total",
+    "rate": "Change %",
+    "afterSetWon": "After winning a set",
+    "afterSetLost": "After losing a set",
+    "intoSet": "Going into set {{n}}",
+    "afterMatchWon": "After winning a match (next match, set 1)",
+    "afterMatchLost": "After losing a match (next match, set 1)",
+    "changed": "Changed",
+    "wonSet": "Set won",
+    "lostSet": "Set lost",
+    "legendChanged": "Different order from the previous set",
+    "legendExcluded": "Faded cells are left out by filters",
+    "sheet": "Lineup sheet",
+    "legendCode": "S = serving first, R = receiving first, number = setter position"
+  },
+  "recent": {
+    "title": "Last {{n}} matches",
+    "record": "{{won}}W {{lost}}L",
+    "won": "W",
+    "lost": "L",
+    "none": "TBD"
   }
 }

@@ -1,0 +1,96 @@
+.tile {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.record {
+  margin-left: auto;
+  color: var(--ink);
+}
+
+.chart {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chart li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.col:hover .opp {
+  text-decoration: underline;
+}
+
+.up,
+.down {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 24px;
+}
+
+.up {
+  align-items: flex-end;
+  border-bottom: 1px solid var(--axis);
+}
+
+.bar {
+  width: 45%;
+  max-width: 24px;
+  background: var(--neutral);
+}
+
+.up .bar {
+  border-radius: 3px 3px 0 0;
+}
+
+.down .bar {
+  border-radius: 0 0 3px 3px;
+}
+
+li[data-state='won'] .bar {
+  background: var(--critical);
+}
+
+.result {
+  margin-top: 2px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+li[data-state='won'] .result {
+  font-weight: 700;
+}
+
+.opp {
+  max-width: 100%;
+  color: var(--ink-2);
+  font-size: 10px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}

@@ -67,7 +67,7 @@ export function LineupCard({
     <Card
       title={t('card.lineup.title')}
       k="card.lineup"
-      span={8}
+      span={12}
       description={description}
       filtered={filtered}
     >

@@ -333,9 +333,7 @@ test('대회 화면: 순위표 정렬·리더보드 필터, 375px 가로 스크�
 });
 
 // 팀·선수 화면. Fixture Cup 범위 = 픽스처 경기 1개 → 기준값과 비교
-test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 자리별 페이즈 비교, 라인업 필터, 상대팀 탭', async ({
-  browser,
-}) => {
+test('팀 화면: 대회 범위 → 팀, 요약, 왼쪽 메뉴, 라인업 필터, 상대팀 탭', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'ko-KR' });
   const page = await context.newPage();
   await page.goto('/t/HYUN26');
@@ -365,16 +363,43 @@ test('팀 화면: 대회 범위 → 팀, 대표 선발 라인업, 자리별 페�
   );
   expect(await lineup.locator('tbody tr').count()).toBeGreaterThan(mbRows);
   await expect(team.getByText('61/89', { exact: true })).toBeVisible(); // 사이드아웃 68.5%
-  // 페이즈 비교: 전체 → P1 → P6 → P5 → P4 → P3 → P2
+  // 요약: 최근 경기 그래프 (픽스처 경기는 2:2 미확정, 상대팀 이름), 다른 카드는 메뉴를 눌러야 보인다
+  await expect(team.getByTestId('recent-results').locator('li')).toHaveCount(1);
+  await expect(team.getByTestId('recent-results').locator('li')).toContainText('톈진');
+  await expect(team.getByTestId('phase-table')).toHaveCount(0);
+  const menu = page.getByRole('navigation', { name: '팀 화면 메뉴' });
+  const noOverflow = async () => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+      .toBeLessThanOrEqual(375);
+    await page.setViewportSize({ width: 1280, height: 800 });
+  };
+  await noOverflow();
+  for (const [name, view] of [
+    ['최근 기록 추이', 'trend'],
+    ['리시브 효율', 'reception'],
+    ['로테이션별 SO%/BP%', 'rotation'],
+  ] as const) {
+    await menu.getByRole('button', { name }).click();
+    await expect(page).toHaveURL(new RegExp(`[?&]view=${view}`));
+    await expect(team.getByRole('heading', { name, exact: true })).toBeVisible();
+    await expect(team.getByTestId('recent-results')).toHaveCount(0);
+  }
+  // 로테이션별 SO%/BP%: 전체 → P1 → P6 → P5 → P4 → P3 → P2
   const phase = team.getByTestId('phase-table').locator('tbody tr');
   await expect(phase.locator('th')).toHaveText(['전체', 'P1', 'P6', 'P5', 'P4', 'P3', 'P2']);
   await expect(phase.first()).toContainText('68.5 (61/89)');
-  for (const title of ['페이즈 비교', 'KPI 추이', '리시버별 리시브']) {
-    await expect(team.getByRole('heading', { name: title, exact: true })).toBeVisible();
-  }
-  for (const title of ['세터 배분', '로테이션별 세터 배분', '리시브 구역']) {
-    await expect(page.getByRole('heading', { name: title, exact: true })).toHaveCount(0);
-  }
+  await menu.getByRole('button', { name: '오더' }).click();
+  await expect(team.getByRole('heading', { name: '오더', exact: true })).toBeVisible();
+  // 라인업시트: 경기 1개, 두 팀 줄, S/R 표기. 한 세트에 이긴 팀은 하나
+  const sheet = team.getByTestId('order-sheet');
+  await expect(sheet.locator('table:not([data-empty])')).toHaveCount(1);
+  await expect(sheet.locator('tbody th')).toHaveText(['현대캐피탈', '톈진']);
+  await expect(sheet.locator('td[data-set="1"]')).toHaveText([/^[SR][1-6]/, /^[SR][1-6]/]);
+  await expect(sheet.locator('td[data-set="1"][data-won="true"]')).toHaveCount(1);
+  await noOverflow();
+  await menu.getByRole('button', { name: '요약' }).click();
 
   // 선발 라인업 필터: 2세트짜리 조합 → 2세트만 집계, 초기화하면 4세트
   const lineupSelect = page.getByRole('combobox', { name: '선발 라인업' });

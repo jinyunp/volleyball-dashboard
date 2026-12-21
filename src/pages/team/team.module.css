@@ -209,32 +209,92 @@
   cursor: pointer;
 }
 
-/* 팀 화면 맨 위: 대표 선발 라인업(8칸) + KPI 2×2(4칸). 카드 그리드와 같은 12열 */
-.topRow {
+/* 왼쪽 메뉴 + 고른 화면 */
+.layout {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: 168px minmax(0, 1fr);
   gap: 16px;
+  align-items: start;
 }
 
-.kpiSide {
-  grid-column: span 4;
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   min-width: 0;
 }
 
-.kpiSide > div {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.menu {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.menu button {
+  padding: 10px 12px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: var(--grid);
+}
+
+/* 보고 있는 화면: 배경 + 왼쪽 막대 + 굵은 글씨 */
+.menu button[aria-current='page'] {
+  border-left-color: var(--team-home);
+  background: var(--grid);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 한 줄에 5개: 최근 경기 그래프 + KPI 4개 */
+.topRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2.8fr) repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 
 @media (max-width: 1023px) {
-  .topRow > section {
-    grid-column: span 12;
+  .topRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .kpiSide {
-    grid-column: span 12;
+  .topRow > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .kpiSide > div {
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  /* 모바일: 메뉴를 위에 줄바꿈되는 버튼으로 */
+  .menu {
+    flex-flow: row wrap;
+  }
+
+  .menu button {
+    padding: 8px 10px;
+    border-bottom: 3px solid transparent;
+    border-left: 0;
+  }
+
+  .menu button[aria-current='page'] {
+    border-bottom-color: var(--team-home);
+  }
+
+  .topRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

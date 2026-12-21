@@ -18,6 +18,7 @@ import {
   receivers,
   serveLandingZones,
   setterCallUsage,
+  recentForm,
   teamSummary,
 } from '../../src/engine/team';
 import { fakeMatch } from './helpers/fakeMatches';
@@ -41,6 +42,29 @@ describe('orientRallies: 원정 팀을 home 으로', () => {
     expect(R[0]!.scoreAfter).toEqual([...doc.rallies[0]!.scoreAfter].reverse());
     expect(R[0]!.winner).not.toBe(doc.rallies[0]!.winner);
     expect(orientRallies(doc.rallies, 'home')).toBe(doc.rallies);
+  });
+});
+
+describe('recentForm', () => {
+  it('최근 n 경기만 날짜순, 세트 차와 승패 수 (미확정은 세지 않는다)', () => {
+    const base = orientMatch(doc, 'home');
+    const m = (day: number, won: boolean | null, setsWon: [number, number]) => ({
+      ...base,
+      matchId: `m${day}`,
+      date: `2026-10-0${day}T06:00:00.000Z`,
+      won,
+      setsWon,
+    });
+    const r = recentForm(
+      [m(4, null, [2, 2]), m(1, true, [3, 0]), m(3, false, [1, 3]), m(2, true, [3, 2])],
+      3,
+    );
+    expect([r.won, r.lost]).toEqual([1, 1]);
+    expect(r.matches.map((x) => [x.matchId, x.diff])).toEqual([
+      ['m2', 1],
+      ['m3', -2],
+      ['m4', 0],
+    ]);
   });
 });
 

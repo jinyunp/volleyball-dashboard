@@ -51,6 +51,9 @@ export interface OrientedMatch {
   team: TeamRef;
   opponent: TeamRef;
   setsPlayed: number;
+  /** 분석 팀 기준 경기 승패 (미확정 경기는 null)와 세트 승수 */
+  won: boolean | null;
+  setsWon: [number, number];
   /** 세트별 선발 (분석 팀 = home) */
   sets: SetDoc[];
   rallies: Rally[];
@@ -66,6 +69,8 @@ export function orientMatch(doc: MatchDoc, side: Side): OrientedMatch {
     team: doc.meta[side],
     opponent: doc.meta[opp],
     setsPlayed: doc.sets.length,
+    won: doc.meta.result === 'incomplete' ? null : doc.meta.result === side,
+    setsWon: side === 'home' ? doc.meta.setsWon : swap(doc.meta.setsWon),
     sets:
       side === 'home'
         ? doc.sets
@@ -168,6 +173,32 @@ export function teamSummary(matches: OrientedMatch[], f: Filters): TeamSummary {
       playerId,
       shirtNumber: a.shirtNumber,
       box: sumBoxes(a.boxes),
+    })),
+  };
+}
+
+export interface RecentForm {
+  won: number;
+  lost: number;
+  /** 날짜순 (마지막이 가장 최근). diff = 딴 세트 − 잃은 세트, won = null 이면 승패 미확정 */
+  matches: (Pick<OrientedMatch, 'matchId' | 'date' | 'opponent' | 'won' | 'setsWon'> & {
+    diff: number;
+  })[];
+}
+
+/** 최근 n 경기 승/패 (G-12) */
+export function recentForm(matches: OrientedMatch[], n: number): RecentForm {
+  const last = [...matches].sort((a, b) => a.date.localeCompare(b.date)).slice(-n);
+  return {
+    won: last.filter((m) => m.won === true).length,
+    lost: last.filter((m) => m.won === false).length,
+    matches: last.map(({ matchId, date, opponent, won, setsWon }) => ({
+      matchId,
+      date,
+      opponent,
+      won,
+      setsWon,
+      diff: setsWon[0] - setsWon[1],
     })),
   };
 }

@@ -1,0 +1,183 @@
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1023px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.block {
+  min-width: 0;
+}
+
+.head {
+  margin: 0 0 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dist td,
+.dist thead th {
+  text-align: center;
+}
+
+.dist td {
+  border: 2px solid var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.dist strong {
+  display: block;
+  font-size: 16px;
+}
+
+.code,
+.share {
+  display: block;
+  color: var(--ink-2);
+  font-size: 11px;
+}
+
+.dist tbody th,
+.changes tbody th,
+.matches tbody th {
+  font-weight: 400;
+}
+
+/* 세트 뒤 / 몇 세트 / 경기 뒤 묶음 구분 */
+.changes tbody + tbody tr:first-child > * {
+  border-top: 2px solid var(--axis);
+}
+
+.changes th,
+.changes td {
+  white-space: normal;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--axis);
+  border-radius: 3px;
+}
+
+/* 이긴 세트: 빨간 바탕 + 굵은 글씨 (진 세트는 바탕 없음) */
+.swatch[data-won='true'],
+.cell[data-won='true'] {
+  background: color-mix(in srgb, var(--critical) 38%, var(--surface));
+}
+
+/* 라인업시트: 상대팀마다 한 묶음, 한 줄에 라운드 3개 */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+
+@media (max-width: 1023px) {
+  .group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 좁은 화면에서는 빈 라운드를 접는다 */
+  .box[data-empty] {
+    display: none;
+  }
+}
+
+.box {
+  width: 100%;
+  border: 1.5px solid var(--ink-2);
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.box th,
+.box td {
+  height: 26px;
+  padding: 0 2px;
+  overflow: hidden;
+  border: 1px solid var(--axis);
+  font-weight: 400;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.box thead th {
+  color: var(--ink-2);
+  font-size: 11px;
+}
+
+.box th:first-child {
+  width: 27%;
+}
+
+.box thead th:first-child {
+  background: var(--grid);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.box thead a {
+  color: inherit;
+}
+
+.box[data-empty] {
+  opacity: 0.55;
+}
+
+.box .cell {
+  position: relative;
+}
+
+.box .cell[data-won='true'] {
+  font-weight: 700;
+}
+
+.box .cell[data-excluded] {
+  opacity: 0.35;
+}
+
+.mark {
+  margin-left: 2px;
+  color: var(--ink-2);
+  font-size: 10px;
+  font-weight: 400;
+}

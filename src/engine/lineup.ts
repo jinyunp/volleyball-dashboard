@@ -85,7 +85,7 @@ export function parseLineupKey(
 type SetOf = OrientedMatch['sets'][number];
 
 /** 한 세트의 분석 팀(home) 선발 배정. 선발 기록이 맞지 않으면 null */
-function setLineup(
+export function setLineup(
   m: OrientedMatch,
   idOf: Map<number, string>,
   set: SetOf,
@@ -95,7 +95,9 @@ function setLineup(
   return assignLineup(ids, set.startingRotation.home, positionOf);
 }
 
-const rosterIds = (m: OrientedMatch) => new Map(m.rosters.home.map((p) => [p.shirtNumber, p.id]));
+/** 분석 팀의 그 경기 등번호 → 선수 ID */
+export const rosterIds = (m: OrientedMatch) =>
+  new Map(m.rosters.home.map((p) => [p.shirtNumber, p.id]));
 
 /**
  * 선발 라인업 필터: 분석 팀(home)이 그 조합으로 시작한 세트만 남긴다 (세트 단위, 세트 중 교체는 그대로 포함).
